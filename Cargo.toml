@@ -1,0 +1,10 @@
+[package]
+name = "wurda-morphology"
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0"
+description = "Inflection generator and morphological analyser for Wurda"
+repository = "https://github.com/andskur/wurda-morphology"
+
+[lints.rust]
+unsafe_code = "forbid"
