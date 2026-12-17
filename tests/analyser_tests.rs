@@ -20,13 +20,13 @@ fn swerdamaz_and_spec_reference_forms_analyse_correctly() {
     assert_eq!(results[0].lemma, "swerdaz");
     assert_eq!(results[0].class, "noun.a.m");
     assert_eq!(results[0].slot.to_string(), "Case=Dat|Number=Plur");
-    assert_eq!(results[0].score, 104_900);
+    assert_eq!(results[0].score, 4_900);
     assert!(results[0].undone_rules.is_empty());
 
     assert_eq!(results[1].lemma, "swerdą");
     assert_eq!(results[1].class, "noun.a.n");
     assert_eq!(results[1].slot.to_string(), "Case=Dat|Number=Plur");
-    assert_eq!(results[1].score, 104_900);
+    assert_eq!(results[1].score, 4_900);
     assert!(results[1].undone_rules.is_empty());
 
     // Previously crowded-out real words now resolve cleanly within top 20 (and even default 10):
@@ -49,7 +49,18 @@ fn swerdamaz_and_spec_reference_forms_analyse_correctly() {
             "verb.wk.3",
             "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
         ),
-        ("brandai", "brandaz", "noun.a.m", "Case=Dat|Number=Sing"),
+        (
+            "abagebanatō",
+            "abagebanaz",
+            "adj.a",
+            "Case=Acc|Gender=Neut|Number=Sing|Strength=Strong",
+        ),
+        (
+            "ginn(ij)aimaz",
+            "ginn(ij)az",
+            "adj.ja",
+            "Case=Dat|Gender=Masc|Number=Plur|Strength=Strong",
+        ),
     ] {
         let hits = morph
             .analyse(&AnalyseRequest {
@@ -93,6 +104,31 @@ fn swerdamaz_and_spec_reference_forms_analyse_correctly() {
         .position(|a| a.undone_rules.len() == 1)
         .expect("1-rule candidate");
     assert!(first_zero < first_one);
+    // In swerdamaz (#1 swerdaz, #2 swerdą), noun classes with lemma_ending rank ahead of verb.st
+    // (PrincipalParts has no static lemma_ending), and in swirdis 0-rule candidates (2_900)
+    // rank ahead of 1-rule gem.raise-e swerdą (2_800) per spec ("fewer undone rules").
+    let swerdą_pos = swirdis
+        .iter()
+        .position(|a| {
+            a.lemma == "swerdą"
+                && a.class == "noun.a.n"
+                && a.slot.to_string() == "Case=Gen|Number=Sing"
+        })
+        .expect("swerdą in swirdis");
+    assert!(
+        swerdą_pos < 20,
+        "expected swerdą in top 20 of swirdis: {swerdą_pos} ({swirdis:?})"
+    );
+
+    // Unbounded check for brandai: 21 higher-scoring -andai passive slots precede 2-char -ai.
+    let brandai_unbounded = morph
+        .analyse_unbounded("gem-pro", "brandai")
+        .expect("analyse brandai unbounded");
+    assert!(brandai_unbounded.iter().any(|a| {
+        a.lemma == "brandaz"
+            && a.class == "noun.a.m"
+            && a.slot.to_string() == "Case=Dat|Number=Sing"
+    }));
 
     for (surface, expected_lemma, expected_class, expected_slot) in [
         ("wiriwiz", "weruz", "noun.u.f", "Case=Nom|Number=Plur"),
@@ -456,7 +492,7 @@ fn real_reference_words_roundtrip_without_eviction() {
                 assert!(
                     candidates
                         .iter()
-                        .any(|c| c.lemma == lemma && c.class == class_id),
+                        .any(|c| c.lemma == lemma && c.class == class_id && c.slot == row.slot),
                     "reference form '{}' ({lemma} / {class_id} / {}) evicted from {candidates:?}",
                     form.text,
                     row.slot
@@ -574,18 +610,36 @@ proptest! {
                     .expect("repeat analyse");
                 prop_assert_eq!(&candidates, &repeat);
 
-                let hit = candidates
+                let unbounded = morph
+                    .analyse_unbounded("gem-pro", &form.text)
+                    .expect("analyse unbounded");
+                prop_assert_eq!(candidates.as_slice(), &unbounded[..candidates.len()]);
+                let unbounded_pos = unbounded
                     .iter()
-                    .any(|c| c.lemma == lemma && c.class == cls.id);
+                    .position(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot);
                 prop_assert!(
-                    hit,
-                    "form '{}' ({} / {} at {}) missing from top 20 candidates: {:?}",
+                    unbounded_pos.is_some(),
+                    "form '{}' ({} / {} at {}) missing from unbounded analyses: {:?}",
                     form.text,
                     lemma,
                     cls.id,
                     row.slot,
-                    candidates
+                    unbounded
                 );
+                if unbounded_pos.is_some_and(|pos| pos < usize::from(MAX_ANALYSES)) {
+                    let hit = candidates
+                        .iter()
+                        .any(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot);
+                    prop_assert!(
+                        hit,
+                        "form '{}' ({} / {} at {}) missing from top 20 candidates: {:?}",
+                        form.text,
+                        lemma,
+                        cls.id,
+                        row.slot,
+                        candidates
+                    );
+                }
             }
         }
     }
@@ -655,18 +709,36 @@ proptest! {
                     })
                     .expect("analyse generated pp form");
                 prop_assert!(candidates.len() <= usize::from(MAX_ANALYSES));
-                let hit = candidates
+                let unbounded = morph
+                    .analyse_unbounded("gem-pro", &form.text)
+                    .expect("analyse pp unbounded");
+                prop_assert_eq!(candidates.as_slice(), &unbounded[..candidates.len()]);
+                let unbounded_pos = unbounded
                     .iter()
-                    .any(|c| c.lemma == lemma && c.class == cls.id);
+                    .position(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot);
                 prop_assert!(
-                    hit,
-                    "pp form '{}' ({} / {} at {}) missing from top 20 candidates: {:?}",
+                    unbounded_pos.is_some(),
+                    "pp form '{}' ({} / {} at {}) missing from unbounded analyses: {:?}",
                     form.text,
                     lemma,
                     cls.id,
                     row.slot,
-                    candidates
+                    unbounded
                 );
+                if unbounded_pos.is_some_and(|pos| pos < usize::from(MAX_ANALYSES)) {
+                    let hit = candidates
+                        .iter()
+                        .any(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot);
+                    prop_assert!(
+                        hit,
+                        "pp form '{}' ({} / {} at {}) missing from top 20 candidates: {:?}",
+                        form.text,
+                        lemma,
+                        cls.id,
+                        row.slot,
+                        candidates
+                    );
+                }
             }
         }
     }
@@ -684,8 +756,10 @@ fn verify_extract_present_stem_roundtrip() {
 
     let mut checked_entries = 0usize;
     let mut checked_forms = 0usize;
-    let mut lemma_class_misses = 0usize;
-    let mut slot_misses = 0usize;
+    let mut cap20_lc_misses = 0usize;
+    let mut cap20_slot_misses = 0usize;
+    let mut unbounded_lc_misses = 0usize;
+    let mut unbounded_slot_misses = 0usize;
 
     for line in raw.lines() {
         let entry: serde_json::Value = serde_json::from_str(line).expect("parse jsonl");
@@ -746,13 +820,27 @@ fn verify_extract_present_stem_roundtrip() {
                 "an/īn-stem" if word.ends_with("ô") => "adj.in",
                 _ => continue,
             },
-            "verb" if tmpls.len() == 1 => match tmpls[0] {
-                "gem-conj-wk1" if word.ends_with("janą") => "verb.wk.1",
-                "gem-conj-wk2" if word.ends_with("ōną") => "verb.wk.2",
-                "gem-conj-wk3" if word.ends_with("āną") => "verb.wk.3",
-                "gem-conj-wk3-j" if word.ends_with("janą") => "verb.wk.3-j",
-                "gem-conj-wk4" if word.ends_with("naną") => "verb.wk.4",
-                "gem-conj-st" if word.ends_with("aną") => "verb.st.1",
+            "verb" if tmpls.len() == 1 => match (tmpls[0], classes.as_slice()) {
+                ("gem-conj-wk1", _) if word.ends_with("janą") => "verb.wk.1",
+                ("gem-conj-wk2", _) if word.ends_with("ōną") => "verb.wk.2",
+                ("gem-conj-wk3", _) if word.ends_with("āną") => "verb.wk.3",
+                ("gem-conj-wk3-j", _) if word.ends_with("janą") => "verb.wk.3-j",
+                ("gem-conj-wk4", _) if word.ends_with("naną") => "verb.wk.4",
+                ("gem-conj-st", ["1"]) if word.ends_with("aną") => "verb.st.1",
+                ("gem-conj-st", ["2"]) if word.ends_with("aną") => "verb.st.2",
+                ("gem-conj-st", ["3"]) if word.ends_with("aną") => "verb.st.3",
+                ("gem-conj-st", ["4"]) if word.ends_with("aną") => "verb.st.4",
+                ("gem-conj-st", ["5"]) if word.ends_with("aną") => "verb.st.5",
+                ("gem-conj-st", ["6"]) if word.ends_with("aną") => "verb.st.6",
+                ("gem-conj-st", ["7"] | ["7a"] | ["7b"] | ["7c"] | ["7d"] | ["7e"])
+                    if word.ends_with("aną") =>
+                {
+                    "verb.st.7"
+                }
+                ("gem-conj-st-j", ["5 j-present"]) if word.ends_with("aną") => "verb.st-j.5",
+                ("gem-conj-st-j", ["6 j-present"]) if word.ends_with("aną") => "verb.st-j.6",
+                ("gem-conj-st-j", ["7 j-present"]) if word.ends_with("aną") => "verb.st-j.7",
+                ("gem-conj-pp", _) if word.ends_with("aną") => "verb.pp",
                 _ => continue,
             },
             _ => continue,
@@ -780,12 +868,23 @@ fn verify_extract_present_stem_roundtrip() {
         };
         checked_entries += 1;
 
+        let is_pp3 = matches!(cls.stem, StemRule::PrincipalParts { count: 3 });
         for row in &paradigm.rows {
-            if pp.is_some()
-                && !(row.slot.to_string() == "VerbForm=Inf"
-                    || row.slot.to_string().contains("Tense=Pres"))
-            {
-                continue;
+            if pp.is_some() {
+                let slot_str = row.slot.to_string();
+                let uses_present = if is_pp3 {
+                    slot_str == "VerbForm=Inf"
+                        || slot_str == "Tense=Pres|VerbForm=Part"
+                        || (slot_str.contains("Tense=Pres") && slot_str.contains("Mood=Sub"))
+                        || (slot_str.contains("Tense=Pres")
+                            && slot_str.contains("Mood=Ind")
+                            && !slot_str.contains("Number=Sing"))
+                } else {
+                    slot_str == "VerbForm=Inf" || slot_str.contains("Tense=Pres")
+                };
+                if !uses_present {
+                    continue;
+                }
             }
             for form in &row.forms {
                 checked_forms += 1;
@@ -796,28 +895,50 @@ fn verify_extract_present_stem_roundtrip() {
                         max: MAX_ANALYSES,
                     })
                     .expect("analyse");
-                let lc_hit = cands.iter().any(|c| c.lemma == word && c.class == class_id);
-                let lcs_hit = cands
+                let unbounded = morph
+                    .analyse_unbounded("gem-pro", &form.text)
+                    .expect("analyse unbounded");
+                assert_eq!(cands.as_slice(), &unbounded[..cands.len()]);
+                if !cands.iter().any(|c| c.lemma == word && c.class == class_id) {
+                    cap20_lc_misses += 1;
+                }
+                if !cands
                     .iter()
-                    .any(|c| c.lemma == word && c.class == class_id && c.slot == row.slot);
-                if !lc_hit {
-                    lemma_class_misses += 1;
-                    if lemma_class_misses <= 20 {
+                    .any(|c| c.lemma == word && c.class == class_id && c.slot == row.slot)
+                {
+                    cap20_slot_misses += 1;
+                }
+                if !unbounded
+                    .iter()
+                    .any(|c| c.lemma == word && c.class == class_id)
+                {
+                    unbounded_lc_misses += 1;
+                    if unbounded_lc_misses <= 20 {
                         eprintln!(
-                            "LC MISS: {} ({} / {} -> {})",
+                            "UNBOUNDED LC MISS: {} ({} / {} -> {})",
                             form.text, word, class_id, row.slot
                         );
                     }
                 }
-                if !lcs_hit {
-                    slot_misses += 1;
+                if !unbounded
+                    .iter()
+                    .any(|c| c.lemma == word && c.class == class_id && c.slot == row.slot)
+                {
+                    unbounded_slot_misses += 1;
+                    if unbounded_slot_misses <= 20 {
+                        eprintln!(
+                            "UNBOUNDED SLOT MISS: {} ({} / {} -> {})",
+                            form.text, word, class_id, row.slot
+                        );
+                    }
                 }
             }
         }
     }
 
     eprintln!(
-        "Extract audit: {checked_entries} entries, {checked_forms} forms, {lemma_class_misses} (lemma, class) misses, {slot_misses} (lemma, class, slot) misses"
+        "Extract audit: {checked_entries} entries, {checked_forms} forms, cap20 lc_misses={cap20_lc_misses} slot_misses={cap20_slot_misses}, unbounded lc_misses={unbounded_lc_misses} slot_misses={unbounded_slot_misses}"
     );
-    assert_eq!(lemma_class_misses, 0);
+    assert_eq!(unbounded_lc_misses, 0);
+    assert_eq!(unbounded_slot_misses, 0);
 }

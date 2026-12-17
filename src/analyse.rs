@@ -18,7 +18,6 @@ use crate::{
 const MAX_UNDO_DEPTH: usize = 2;
 const MAX_CANDIDATE_STEMS_PER_ENTRY: usize = 16;
 const RAW_PRE_NFC_MULTIPLIER: usize = 4;
-const PRIMARY_RANK_BONUS: u32 = 100_000;
 
 /// Request parameters for analysing an inflected surface form.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -40,8 +39,7 @@ pub struct Analysis {
     pub class: String,
     /// Inflectional slot corresponding to the matched ending.
     pub slot: Slot,
-    /// Deterministic integer score (`100_000` for the top slot per `(lemma, class)` plus
-    /// `1000 * ending_chars + (900 - 100 * undone_rules)`).
+    /// Deterministic integer score (`1000 * ending_chars + (900 - 100 * undone_rules)`).
     pub score: u32,
     /// Junction rule IDs that had to be undone to recover `lemma`.
     pub undone_rules: Vec<String>,
@@ -171,6 +169,26 @@ pub(crate) fn analyse_form(
     engine: &Morphology,
     req: &AnalyseRequest<'_>,
 ) -> Result<Vec<Analysis>, MorphError> {
+    let cap = if req.max == 0 {
+        usize::from(DEFAULT_MAX_ANALYSES)
+    } else {
+        usize::from(req.max.min(MAX_ANALYSES))
+    };
+    analyse_form_with_cap(engine, req, Some(cap))
+}
+
+pub(crate) fn analyse_form_unbounded(
+    engine: &Morphology,
+    req: &AnalyseRequest<'_>,
+) -> Result<Vec<Analysis>, MorphError> {
+    analyse_form_with_cap(engine, req, None)
+}
+
+fn analyse_form_with_cap(
+    engine: &Morphology,
+    req: &AnalyseRequest<'_>,
+    cap: Option<usize>,
+) -> Result<Vec<Analysis>, MorphError> {
     let (lang, compiled) = engine.find_language_compiled(req.language)?;
 
     let raw_limit = MAX_LEMMA_OR_FORM_CHARS * RAW_PRE_NFC_MULTIPLIER;
@@ -192,12 +210,6 @@ pub(crate) fn analyse_form(
         return Ok(Vec::new());
     }
 
-    let cap = if req.max == 0 {
-        usize::from(DEFAULT_MAX_ANALYSES)
-    } else {
-        usize::from(req.max.min(MAX_ANALYSES))
-    };
-
     let mut ranked = collect_candidates(lang, compiled, &form);
     ranked.sort_by(|a, b| {
         Reverse(a.score)
@@ -210,41 +222,24 @@ pub(crate) fn analyse_form(
             .then_with(|| a.analysis.undone_rules.cmp(&b.analysis.undone_rules))
     });
 
-    // Deduplicate by (class_idx, slot_idx, lemma), prioritizing one slot per distinct
-    // (class_idx, lemma) first so syncretic slots from one class do not crowd other classes out.
+    // Deduplicate by (class_idx, slot_idx, lemma) while preserving descending score
+    // (longer ending first, then fewer undone rules) and tie-breaks, grouping a class+lemma's
+    // syncretic slots together right after its primary slot.
     let mut seen_slot_keys: BTreeSet<(usize, usize, String)> = BTreeSet::new();
-    let mut unique_ordered = Vec::with_capacity(ranked.len());
+    let mut out = Vec::with_capacity(cap.unwrap_or(ranked.len()));
     for cand in ranked {
         let key = (cand.class_idx, cand.slot_idx, cand.analysis.lemma.clone());
         if seen_slot_keys.insert(key) {
-            unique_ordered.push(cand);
-        }
-    }
-
-    let mut seen_lemma_class: BTreeSet<(usize, String)> = BTreeSet::new();
-    let mut primary = Vec::with_capacity(cap);
-    let mut syncretic = Vec::new();
-    for mut cand in unique_ordered {
-        let lc_key = (cand.class_idx, cand.analysis.lemma.clone());
-        if seen_lemma_class.insert(lc_key) {
-            cand.analysis.score = cand.analysis.score.saturating_add(PRIMARY_RANK_BONUS);
-            primary.push(cand.analysis);
-            if primary.len() == cap {
-                return Ok(primary);
+            out.push(cand.analysis);
+            if let Some(limit) = cap
+                && out.len() == limit
+            {
+                break;
             }
-        } else {
-            syncretic.push(cand.analysis);
         }
     }
 
-    for extra in syncretic {
-        primary.push(extra);
-        if primary.len() == cap {
-            break;
-        }
-    }
-
-    Ok(primary)
+    Ok(out)
 }
 
 fn collect_candidates(
@@ -295,7 +290,7 @@ fn evaluate_node_entries(
         let has_lemma_ending = cls.lemma_ending.is_some();
 
         for cand_stem in candidate_stems {
-            if cand_stem.chars().count() < 2 || !stem_matches_glide_class(cls, &cand_stem) {
+            if cand_stem.chars().count() < 2 {
                 continue;
             }
             let glide_score = stem_glide_score(cls, &cand_stem);
@@ -349,16 +344,6 @@ fn is_j_glide_class(cls: &ClassInfo) -> bool {
         || cls.id.starts_with("verb.st-j.")
 }
 
-fn stem_matches_glide_class(cls: &ClassInfo, stem: &str) -> bool {
-    if is_j_glide_class(cls) {
-        return stem.ends_with('j');
-    }
-    if cls.id == "adj.wa" {
-        return stem.ends_with('w');
-    }
-    true
-}
-
 fn stem_glide_score(cls: &ClassInfo, stem: &str) -> u8 {
     if is_j_glide_class(cls) {
         return if stem.ends_with('j') { 2 } else { 0 };
@@ -366,15 +351,7 @@ fn stem_glide_score(cls: &ClassInfo, stem: &str) -> u8 {
     if cls.id == "adj.wa" {
         return if stem.ends_with('w') { 2 } else { 0 };
     }
-    let is_plain_a_or_o = matches!(
-        cls.id.as_str(),
-        "noun.a.m" | "noun.a.n" | "noun.o.f" | "adj.a"
-    );
-    if is_plain_a_or_o && stem.ends_with('j') {
-        0
-    } else {
-        1
-    }
+    1
 }
 
 fn generate_inverse_stems(
