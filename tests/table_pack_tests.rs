@@ -93,8 +93,17 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
         a_neut.slots[11].endings,
         vec![Ending {
             text: "amiz".to_string(),
+            source: None,
+        }]
+    );
+
+    let root_cls = morph.class("gem-pro", "noun.root").expect("noun.root");
+    assert_eq!(
+        root_cls.slots[0].endings,
+        vec![Ending {
+            text: "s".to_string(),
             source: Some(
-                "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:91"
+                "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:389"
                     .to_string()
             ),
         }]

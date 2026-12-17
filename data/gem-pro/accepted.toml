@@ -1,3 +1,56 @@
 format_version = 1
 language = "gem-pro"
-accepted = []
+
+[[accepted]]
+entry_id = "winiz"
+slot = "Case=Gen|Number=Plur"
+wurda_forms = ["winijǫ̂"]
+wiktionary_forms = ["winjǫ̂"]
+reason = "Some light i-stems (winiz, mari) show -jǫ̂ rather than -ijǫ̂ in Wiktionary while others (hugiz) keep -ijǫ̂; deferred to SF-374/SF-376 for lexical or rule handling."
+reviewer = "andskur"
+date = "2026-12-17"
+
+[[accepted]]
+entry_id = "mari"
+slot = "Case=Gen|Number=Plur"
+wurda_forms = ["marijǫ̂"]
+wiktionary_forms = ["marjǫ̂"]
+reason = "Light neuter i-stem mari shows -jǫ̂ rather than -ijǫ̂ in Wiktionary; deferred to SF-374/SF-376."
+reviewer = "andskur"
+date = "2026-12-17"
+
+[[accepted]]
+entry_id = "burgz"
+slot = "Case=Nom|Number=Sing"
+wurda_forms = ["burgs"]
+wiktionary_forms = ["burgz"]
+reason = "noun.root currently emits single Nom Sing -s; preserving the lemma's own -z vs -s vs zero ending requires stem-rule metadata in SF-373/SF-374."
+reviewer = "andskur"
+date = "2026-12-17"
+
+[[accepted]]
+entry_id = "mūs"
+slot = "Case=Voc|Number=Sing"
+wurda_forms = ["mū"]
+wiktionary_forms = ["mūs"]
+reason = "strip_any ['z', 's'] cuts stem-final -s on s-final root nouns (mūs, lūs, gans); requires s-final stem rule or per-lemma overrides in SF-373."
+reviewer = "andskur"
+date = "2026-12-17"
+
+[[accepted]]
+entry_id = "lūs"
+slot = "Case=Voc|Number=Sing"
+wurda_forms = ["lū"]
+wiktionary_forms = ["lūs"]
+reason = "strip_any ['z', 's'] cuts stem-final -s on s-final root nouns (mūs, lūs, gans); requires s-final stem rule or per-lemma overrides in SF-373."
+reviewer = "andskur"
+date = "2026-12-17"
+
+[[accepted]]
+entry_id = "gans"
+slot = "Case=Voc|Number=Sing"
+wurda_forms = ["gan"]
+wiktionary_forms = ["gans"]
+reason = "strip_any ['z', 's'] cuts stem-final -s on s-final root nouns (mūs, lūs, gans); requires s-final stem rule or per-lemma overrides in SF-373."
+reviewer = "andskur"
+date = "2026-12-17"

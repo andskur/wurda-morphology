@@ -2,7 +2,8 @@ use std::collections::BTreeMap;
 
 use wurda_morphology::tablepack::encode_table_pack;
 use wurda_morphology::{
-    ClassInfo, LanguageTable, Morphology, PartOfSpeech, StemRule, TablePackPayload,
+    ClassInfo, LanguageTable, Morphology, PartOfSpeech, RuleAction, RuleMode, StemRule,
+    TablePackPayload,
 };
 
 fn expected_noun_slots() -> Vec<&'static str> {
@@ -35,9 +36,21 @@ fn strip_stem<'a>(lemma: &'a str, stem: &StemRule) -> &'a str {
     }
 }
 
-/// Test-only helper applying table endings plus the declared junction rules for SF-370 reference checks.
-/// Full runtime `Morphology::generate()` arrives in SF-374.
-fn build_slot_forms(class: &ClassInfo, lemma: &str) -> Vec<(&'static str, Vec<String>)> {
+/// Temporary SF-370 stand-in helper simulating stem extraction, slot ending concatenation,
+/// and the declared junction rules (`gem.sievers-ij`, `gem.vocalize-ji`, `gem.raise-e`).
+/// Note: in SF-370, `gem.raise-e` is applied as a replacement on endings that trigger raising
+/// (such as `-is`, `-iwiz`, `-iniz`, `-izō`, `-riz`) so the table output can be checked before
+/// the full `Morphology::generate()` engine lands. All cases below must be re-run through
+/// `Morphology::generate()` in SF-374.
+fn build_slot_forms(
+    morph: &Morphology,
+    class: &ClassInfo,
+    lemma: &str,
+) -> Vec<(&'static str, Vec<String>)> {
+    let rules = morph.rules("gem-pro").expect("gem-pro rules");
+    let c_class: &[&str] = &[
+        "b", "d", "f", "g", "h", "k", "l", "m", "n", "p", "r", "s", "t", "w", "þ", "z",
+    ];
     let stem = strip_stem(lemma, &class.stem);
     let slot_names = expected_noun_slots();
     assert_eq!(class.slots.len(), slot_names.len());
@@ -51,62 +64,114 @@ fn build_slot_forms(class: &ClassInfo, lemma: &str) -> Vec<(&'static str, Vec<St
             assert!(!cs.endings.is_empty());
             let mut forms = Vec::new();
             for ending in &cs.endings {
-                let mut form = format!("{stem}{}", ending.text);
+                let mut joined = format!("{stem}+{}", ending.text);
                 for rule_id in &class.rules {
-                    match rule_id.as_str() {
+                    let rule = rules
+                        .iter()
+                        .find(|r| r.id == *rule_id)
+                        .expect("declared rule must exist");
+                    match rule.id.as_str() {
                         "gem.sievers-ij" => {
-                            if let Some(pos) = form.find("iji") {
-                                form.replace_range(pos..pos + 3, "ī");
+                            let RuleAction::Replace { replace } = &rule.action;
+                            if let Some(pos) = joined.find(&rule.match_pattern) {
+                                joined.replace_range(pos..pos + rule.match_pattern.len(), replace);
                             }
                         }
                         "gem.vocalize-ji" => {
-                            if let Some(pos) = form.find("ji") {
-                                let prev = form[..pos].chars().next_back();
-                                if prev.is_some_and(|c| !matches!(c, 'i' | 'ī')) {
-                                    form.replace_range(pos..pos + 2, "i");
+                            let RuleAction::Replace { replace } = &rule.action;
+                            if let Some(pos) = joined.find(&rule.match_pattern) {
+                                let prev = joined[..pos].chars().next_back();
+                                if prev.is_some_and(|ch| {
+                                    let mut buf = [0u8; 4];
+                                    let s: &str = ch.encode_utf8(&mut buf);
+                                    c_class.contains(&s)
+                                }) {
+                                    joined.replace_range(
+                                        pos..pos + rule.match_pattern.len(),
+                                        replace,
+                                    );
                                 }
                             }
                         }
                         "gem.raise-e" => {
-                            if let Some(pos) = form.rfind('e') {
-                                let tail = &form[pos + 'e'.len_utf8()..];
-                                let next_syl_has_i = tail
+                            let RuleAction::Replace { replace } = &rule.action;
+                            if let Some(pos) = joined.rfind('e') {
+                                let tail = &joined[pos + 'e'.len_utf8()..];
+                                let after_consonants: String = tail
                                     .chars()
-                                    .take_while(|c| {
-                                        !matches!(
-                                            c,
-                                            'a' | 'e'
-                                                | 'o'
-                                                | 'u'
-                                                | 'ā'
-                                                | 'ē'
-                                                | 'ō'
-                                                | 'ū'
-                                                | 'ą'
-                                                | 'ę'
-                                                | 'ǫ'
-                                                | 'ų'
-                                                | 'ô'
-                                                | 'ê'
-                                                | 'ǭ'
-                                        )
+                                    .filter(|c| *c != '+')
+                                    .skip_while(|ch| {
+                                        let mut buf = [0u8; 4];
+                                        let s: &str = ch.encode_utf8(&mut buf);
+                                        c_class.contains(&s)
                                     })
-                                    .any(|c| matches!(c, 'i' | 'ī' | 'j'));
-                                if next_syl_has_i {
-                                    let mut raised = form.clone();
-                                    raised.replace_range(pos..pos + 1, "i");
-                                    form = raised;
+                                    .collect();
+                                if after_consonants
+                                    .chars()
+                                    .next()
+                                    .is_some_and(|c| matches!(c, 'i' | 'ī' | 'j'))
+                                {
+                                    joined.replace_range(pos..pos + 1, replace);
                                 }
                             }
                         }
                         other => panic!("unexpected rule {other}"),
                     }
                 }
-                forms.push(form);
+                forms.push(joined.replace('+', ""));
             }
             (expected_slot, forms)
         })
         .collect()
+}
+
+#[test]
+fn rules_toml_definitions_match_expected_junction_specs() {
+    let morph = Morphology::builtin();
+    let rules = morph.rules("gem-pro").expect("gem-pro rules");
+    assert_eq!(rules.len(), 3);
+
+    let raise_e = &rules[0];
+    assert_eq!(raise_e.id, "gem.raise-e");
+    assert_eq!(raise_e.match_pattern, "e");
+    assert_eq!(raise_e.left_context, "");
+    assert_eq!(raise_e.right_context, "@C* [iīj]");
+    assert_eq!(
+        raise_e.action,
+        RuleAction::Replace {
+            replace: "i".to_string()
+        }
+    );
+    assert_eq!(raise_e.mode, RuleMode::Variant);
+    assert_eq!(raise_e.examples, vec!["swirdis", "birizi", "biridi"]);
+
+    let sievers = &rules[1];
+    assert_eq!(sievers.id, "gem.sievers-ij");
+    assert_eq!(sievers.match_pattern, "ij+i");
+    assert_eq!(sievers.left_context, "");
+    assert_eq!(sievers.right_context, "");
+    assert_eq!(
+        sievers.action,
+        RuleAction::Replace {
+            replace: "ī".to_string()
+        }
+    );
+    assert_eq!(sievers.mode, RuleMode::Replace);
+    assert_eq!(sievers.examples, vec!["abnīs", "hirdī", "hirdīs"]);
+
+    let vocalize = &rules[2];
+    assert_eq!(vocalize.id, "gem.vocalize-ji");
+    assert_eq!(vocalize.match_pattern, "j+i");
+    assert_eq!(vocalize.left_context, "@C");
+    assert_eq!(vocalize.right_context, "");
+    assert_eq!(
+        vocalize.action,
+        RuleAction::Replace {
+            replace: "i".to_string()
+        }
+    );
+    assert_eq!(vocalize.mode, RuleMode::Replace);
+    assert_eq!(vocalize.examples, vec!["hari", "haris", "kunis"]);
 }
 
 #[test]
@@ -150,13 +215,24 @@ fn all_twenty_noun_classes_load_from_builtin_and_runtime_pack() {
         );
         assert!(!class.source.is_empty());
     }
+
+    let accepted = runtime.accepted("gem-pro").expect("accepted");
+    let accepted_ids: Vec<&str> = accepted.iter().map(|a| a.entry_id.as_str()).collect();
+    for required in ["winiz", "mari", "burgz", "mūs", "lūs", "gans"] {
+        assert!(
+            accepted_ids.contains(&required),
+            "accepted.toml must record known difference for {required}"
+        );
+    }
 }
 
 #[test]
 fn noun_classes_match_reference_paradigms() {
     let morph = Morphology::builtin();
 
+    // To be re-run through Morphology::generate() in SF-374.
     let cases: &[(&str, &str, &[&[&str]])] = &[
+        // Source: wiktionary:Reconstruction:Proto-Germanic/dagaz; NounInflectionServiceTest.swift:14-32 (without -ōs/-is variants).
         (
             "noun.a.m",
             "dagaz",
@@ -175,6 +251,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["dagamiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/baką; NounInflectionServiceTest.swift:34-52 (without -is variant).
         (
             "noun.a.n",
             "baką",
@@ -193,6 +270,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["bakamiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/swerdą; docs/spec.md lines 124-137.
         (
             "noun.a.n",
             "swerdą",
@@ -211,6 +289,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["swerdamiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/harjaz; NounInflectionServiceTest.swift:55-73 (without -ōs/-is variants).
         (
             "noun.ja.m",
             "harjaz",
@@ -229,6 +308,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["harjamiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/hirdijaz.
         (
             "noun.ja.m",
             "hirdijaz",
@@ -247,6 +327,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["hirdijamiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/abniją; NounInflectionServiceTest.swift:76-94 (without -īs variant).
         (
             "noun.ja.n",
             "abniją",
@@ -265,6 +346,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["abnijamiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/frijō; NounInflectionServiceTest.swift:98-116.
         (
             "noun.o.f",
             "frijō",
@@ -283,6 +365,9 @@ fn noun_classes_match_reference_paradigms() {
                 &["frijōmiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/sibjō.
+        // Note: Wiktionary tags *sibjō as ō-stem; noun.jo.f has 0 members in the 2026-10-01
+        // extract and is retained as a spec row sharing ō-stem endings (see docs/decisions.md).
         (
             "noun.jo.f",
             "sibjō",
@@ -301,6 +386,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["sibjōmiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/unþī; NounInflectionServiceTest.swift:119-137.
         (
             "noun.i-jo.f",
             "unþī",
@@ -319,6 +405,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["unþijōmiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/algiz; NounInflectionServiceTest.swift:139-161.
         (
             "noun.i.m",
             "algiz",
@@ -337,6 +424,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["algimiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/furdiz; NounInflectionServiceTest.swift:163-185.
         (
             "noun.i.f",
             "furdiz",
@@ -355,6 +443,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["furdimiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/frōkni; NounInflectionServiceTest.swift:187-209.
         (
             "noun.i.n",
             "frōkni",
@@ -373,6 +462,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["frōknimiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/ansuz; NounInflectionServiceTest.swift:211-233.
         (
             "noun.u.m",
             "ansuz",
@@ -391,6 +481,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["ansumiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/weruz (wiriwiz/wiriwǫ̂/wiriwi via gem.raise-e; NounInflectionServiceTest.swift:235-257 lacks e-raising).
         (
             "noun.u.f",
             "weruz",
@@ -409,6 +500,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["werumiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/speru.
         (
             "noun.u.n",
             "speru",
@@ -427,6 +519,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["sperumiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/attô; NounInflectionServiceTest.swift:283-305.
         (
             "noun.an.m",
             "attô",
@@ -445,6 +538,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["attammiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/hertô.
         (
             "noun.an.n",
             "hertô",
@@ -463,6 +557,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["hertammiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/kakǭ; NounInflectionServiceTest.swift:331-352.
         (
             "noun.on.f",
             "kakǭ",
@@ -481,6 +576,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["kakōmiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/gramį̄; NounInflectionServiceTest.swift:354-375.
         (
             "noun.in.f",
             "gramį̄",
@@ -499,13 +595,14 @@ fn noun_classes_match_reference_paradigms() {
                 &["gramīmiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/fadēr; NounInflectionServiceTest.swift:377-398 (old app Voc Sing has fadēr).
         (
             "noun.r",
             "fadēr",
             &[
                 &["fadēr"],
                 &["fadriz"],
-                &["fader", "fadēr"],
+                &["fader"],
                 &["fadriz"],
                 &["faderų"],
                 &["fadrunz"],
@@ -517,13 +614,14 @@ fn noun_classes_match_reference_paradigms() {
                 &["fadrumiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/swestēr.
         (
             "noun.r",
             "swestēr",
             &[
                 &["swestēr"],
                 &["swistriz"],
-                &["swester", "swestēr"],
+                &["swester"],
                 &["swistriz"],
                 &["swesterų"],
                 &["swestrunz"],
@@ -535,6 +633,7 @@ fn noun_classes_match_reference_paradigms() {
                 &["swestrumiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/segaz.
         (
             "noun.z.n",
             "segaz",
@@ -553,11 +652,12 @@ fn noun_classes_match_reference_paradigms() {
                 &["sigizumiz"],
             ],
         ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/rīks; NounInflectionServiceTest.swift:424-452.
         (
             "noun.root",
             "rīks",
             &[
-                &["rīks", "rīkz"],
+                &["rīks"],
                 &["rīkiz"],
                 &["rīk"],
                 &["rīkiz"],
@@ -571,29 +671,11 @@ fn noun_classes_match_reference_paradigms() {
                 &["rīkumiz"],
             ],
         ),
-        (
-            "noun.root",
-            "burgz",
-            &[
-                &["burgs", "burgz"],
-                &["burgiz"],
-                &["burg"],
-                &["burgiz"],
-                &["burgų"],
-                &["burgunz"],
-                &["burgiz"],
-                &["burgǫ̂"],
-                &["burgi"],
-                &["burgumaz"],
-                &["burgē"],
-                &["burgumiz"],
-            ],
-        ),
     ];
 
     for &(class_id, lemma, expected_rows) in cases {
         let class = morph.class("gem-pro", class_id).expect("class exists");
-        let generated = build_slot_forms(class, lemma);
+        let generated = build_slot_forms(morph, class, lemma);
         assert_eq!(generated.len(), expected_rows.len());
         for ((slot, forms), expected_forms) in generated.iter().zip(expected_rows.iter()) {
             let expected_vec: Vec<String> = expected_forms.iter().map(|s| s.to_string()).collect();

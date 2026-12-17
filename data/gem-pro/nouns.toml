@@ -22,7 +22,7 @@ source = "wiktionary:gem-decl-noun"
 "Case=Dat|Number=Sing" = ["ai"]
 "Case=Dat|Number=Plur" = ["amaz"]
 "Case=Ins|Number=Sing" = ["ō"]
-"Case=Ins|Number=Plur" = [{ text = "amiz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:91" }]
+"Case=Ins|Number=Plur" = ["amiz"]
 
 [[class]]
 id = "noun.a.n"
@@ -45,7 +45,7 @@ source = "wiktionary:gem-decl-noun"
 "Case=Dat|Number=Sing" = ["ai"]
 "Case=Dat|Number=Plur" = ["amaz"]
 "Case=Ins|Number=Sing" = ["ō"]
-"Case=Ins|Number=Plur" = [{ text = "amiz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:91" }]
+"Case=Ins|Number=Plur" = ["amiz"]
 
 [[class]]
 id = "noun.ja.m"
@@ -68,7 +68,7 @@ source = "wiktionary:gem-decl-noun"
 "Case=Dat|Number=Sing" = ["ai"]
 "Case=Dat|Number=Plur" = ["amaz"]
 "Case=Ins|Number=Sing" = ["ō"]
-"Case=Ins|Number=Plur" = [{ text = "amiz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:91" }]
+"Case=Ins|Number=Plur" = ["amiz"]
 
 [[class]]
 id = "noun.ja.n"
@@ -91,7 +91,7 @@ source = "wiktionary:gem-decl-noun"
 "Case=Dat|Number=Sing" = ["ai"]
 "Case=Dat|Number=Plur" = ["amaz"]
 "Case=Ins|Number=Sing" = ["ō"]
-"Case=Ins|Number=Plur" = [{ text = "amiz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:91" }]
+"Case=Ins|Number=Plur" = ["amiz"]
 
 [[class]]
 id = "noun.o.f"
@@ -395,10 +395,7 @@ source = "wiktionary:gem-decl-noun"
 [class.slots]
 "Case=Nom|Number=Sing" = ["ēr"]
 "Case=Nom|Number=Plur" = ["riz"]
-"Case=Voc|Number=Sing" = [
-  { text = "er", source = "wiktionary:gem-decl-noun" },
-  { text = "ēr", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:355" },
-]
+"Case=Voc|Number=Sing" = ["er"]
 "Case=Voc|Number=Plur" = ["riz"]
 "Case=Acc|Number=Sing" = ["erų"]
 "Case=Acc|Number=Plur" = ["runz"]
@@ -441,7 +438,6 @@ source = "wiktionary:gem-decl-noun"
 [class.slots]
 "Case=Nom|Number=Sing" = [
   { text = "s", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:389" },
-  { text = "z", source = "wiktionary:gem-decl-noun" },
 ]
 "Case=Nom|Number=Plur" = ["iz"]
 "Case=Voc|Number=Sing" = [""]
