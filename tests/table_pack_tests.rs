@@ -45,7 +45,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert!(!version().is_empty());
 
     let morph = Morphology::builtin();
-    assert_eq!(morph.table_pack_version(), "2026.12.6");
+    assert_eq!(morph.table_pack_version(), "2026.12.7");
 
     let langs = morph.languages();
     assert_eq!(langs.len(), 1);
@@ -65,7 +65,10 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
             strip: "ą".to_string()
         }
     );
-    assert_eq!(a_neut.rules, vec!["gem.raise-e".to_string()]);
+    assert_eq!(
+        a_neut.rules,
+        vec!["gem.raise-e".to_string(), "gem.raise-eu".to_string()]
+    );
     assert_eq!(a_neut.slots.len(), 12);
     assert_eq!(a_neut.slots[0].slot.to_string(), "Case=Nom|Number=Sing");
     assert_eq!(

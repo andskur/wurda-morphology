@@ -7,6 +7,7 @@ use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
 pub mod analyse;
+pub mod compare;
 pub mod error;
 pub mod generate;
 pub mod rules;
@@ -22,6 +23,7 @@ use authoring::compiler as authoring_compiler;
 
 pub use analyse::{AnalyseRequest, Analysis};
 use analyse::{SuffixTrie, build_suffix_index};
+pub use compare::{Difference, DifferenceKind, ReferenceForm};
 pub use error::MorphError;
 pub use generate::GenerateRequest;
 use rules::CompiledRule;
@@ -164,6 +166,27 @@ impl Morphology {
     /// Analyses an inflected surface form into ranked candidate lemmas, classes, and slots.
     pub fn analyse(&self, req: &AnalyseRequest<'_>) -> Result<Vec<Analysis>, MorphError> {
         analyse::analyse_form(self, req)
+    }
+
+    /// Compares a generated paradigm against Wiktionary reference forms slot by slot after NFC.
+    pub fn compare(&self, generated: &Paradigm, reference: &[ReferenceForm]) -> Vec<Difference> {
+        compare::compare_paradigm(generated, reference)
+    }
+
+    /// Drops differences already accounted for in `language`'s `accepted.toml` table.
+    ///
+    /// `entry_id` should use the Lexicon `<lang>/<slug>-<n>` identifier convention.
+    pub fn filter_accepted_differences(
+        &self,
+        language: &str,
+        entry_id: &str,
+        diffs: Vec<Difference>,
+    ) -> Result<Vec<Difference>, MorphError> {
+        let lang = self.find_language(language)?;
+        Ok(diffs
+            .into_iter()
+            .filter(|d| !compare::is_accepted_diff(&lang.accepted, entry_id, d))
+            .collect())
     }
 
     pub(crate) fn find_language_compiled(

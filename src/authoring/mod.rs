@@ -2,6 +2,7 @@
 
 pub mod compiler;
 pub mod data_dir;
+pub mod report;
 
 use core::fmt;
 use std::path::Path;

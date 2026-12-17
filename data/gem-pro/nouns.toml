@@ -7,7 +7,7 @@ pos = "NOUN"
 gender = "Masc"
 lemma_ending = "az"
 stem = { strip = "az" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -30,7 +30,7 @@ pos = "NOUN"
 gender = "Neut"
 lemma_ending = "ą"
 stem = { strip = "ą" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -99,6 +99,7 @@ pos = "NOUN"
 gender = "Fem"
 lemma_ending = "ō"
 stem = { strip = "ō" }
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -231,7 +232,7 @@ pos = "NOUN"
 gender = "Masc"
 lemma_ending = "uz"
 stem = { strip = "uz" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -254,7 +255,7 @@ pos = "NOUN"
 gender = "Fem"
 lemma_ending = "uz"
 stem = { strip = "uz" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -277,7 +278,7 @@ pos = "NOUN"
 gender = "Neut"
 lemma_ending = "u"
 stem = { strip = "u" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -300,7 +301,7 @@ pos = "NOUN"
 gender = "Masc"
 lemma_ending = "ô"
 stem = { strip = "ô" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -323,7 +324,7 @@ pos = "NOUN"
 gender = "Neut"
 lemma_ending = "ô"
 stem = { strip = "ô" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -389,7 +390,7 @@ id = "noun.r"
 pos = "NOUN"
 lemma_ending = "ēr"
 stem = { strip = "ēr" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
@@ -412,7 +413,7 @@ pos = "NOUN"
 gender = "Neut"
 lemma_ending = "az"
 stem = { strip = "az" }
-rules = ["gem.raise-e"]
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
