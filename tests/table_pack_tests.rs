@@ -45,7 +45,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert!(!version().is_empty());
 
     let morph = Morphology::builtin();
-    assert_eq!(morph.table_pack_version(), "2026.12.1");
+    assert_eq!(morph.table_pack_version(), "2026.12.2");
 
     let langs = morph.languages();
     assert_eq!(langs.len(), 1);
@@ -93,12 +93,17 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
         a_neut.slots[11].endings,
         vec![Ending {
             text: "amiz".to_string(),
-            source: Some(
-                "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:91"
-                    .to_string()
-            ),
+            source: None,
         }]
     );
+
+    let root_z = morph.class("gem-pro", "noun.root").expect("noun.root");
+    assert_eq!(root_z.lemma_ending.as_deref(), Some("z"));
+    assert_eq!(root_z.slots[0].endings[0].text, "z");
+
+    let root_s = morph.class("gem-pro", "noun.root.s").expect("noun.root.s");
+    assert_eq!(root_s.lemma_ending.as_deref(), Some("s"));
+    assert_eq!(root_s.slots[0].endings[0].text, "s");
 
     let i_fem = morph.class("gem-pro", "noun.i.f").expect("noun.i.f");
     assert_eq!(i_fem.slots.len(), 12);
@@ -109,7 +114,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert_eq!(st7.subclasses, vec!["7a", "7b", "7c", "7d", "7e"]);
 
     let rules = morph.rules("gem-pro").expect("gem-pro rules");
-    assert_eq!(rules.len(), 1);
+    assert_eq!(rules.len(), 3);
     assert_eq!(rules[0].id, "gem.raise-e");
     assert_eq!(rules[0].right_context, "@C* [iīj]");
 

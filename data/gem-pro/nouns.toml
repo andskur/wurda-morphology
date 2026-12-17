@@ -10,6 +10,20 @@ stem = { strip = "az" }
 rules = ["gem.raise-e"]
 source = "wiktionary:gem-decl-noun"
 
+[class.slots]
+"Case=Nom|Number=Sing" = ["az"]
+"Case=Nom|Number=Plur" = ["ōz", { text = "ōs", source = "wiktionary:gem-decl-noun" }]
+"Case=Voc|Number=Sing" = [""]
+"Case=Voc|Number=Plur" = ["ōz", { text = "ōs", source = "wiktionary:gem-decl-noun" }]
+"Case=Acc|Number=Sing" = ["ą"]
+"Case=Acc|Number=Plur" = ["anz"]
+"Case=Gen|Number=Sing" = ["as", { text = "is", source = "wiktionary:gem-decl-noun" }]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["ai"]
+"Case=Dat|Number=Plur" = ["amaz"]
+"Case=Ins|Number=Sing" = ["ō"]
+"Case=Ins|Number=Plur" = ["amiz"]
+
 [[class]]
 id = "noun.a.n"
 pos = "NOUN"
@@ -31,7 +45,7 @@ source = "wiktionary:gem-decl-noun"
 "Case=Dat|Number=Sing" = ["ai"]
 "Case=Dat|Number=Plur" = ["amaz"]
 "Case=Ins|Number=Sing" = ["ō"]
-"Case=Ins|Number=Plur" = [{ text = "amiz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:91" }]
+"Case=Ins|Number=Plur" = ["amiz"]
 
 [[class]]
 id = "noun.ja.m"
@@ -39,7 +53,22 @@ pos = "NOUN"
 gender = "Masc"
 lemma_ending = "az"
 stem = { strip = "az" }
+rules = ["gem.sievers-ij", "gem.vocalize-ji"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["az"]
+"Case=Nom|Number=Plur" = ["ōz", { text = "ōs", source = "wiktionary:gem-decl-noun" }]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Voc|Number=Plur" = ["ōz", { text = "ōs", source = "wiktionary:gem-decl-noun" }]
+"Case=Acc|Number=Sing" = ["ą"]
+"Case=Acc|Number=Plur" = ["anz"]
+"Case=Gen|Number=Sing" = ["as", { text = "is", source = "wiktionary:gem-decl-noun" }]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["ai"]
+"Case=Dat|Number=Plur" = ["amaz"]
+"Case=Ins|Number=Sing" = ["ō"]
+"Case=Ins|Number=Plur" = ["amiz"]
 
 [[class]]
 id = "noun.ja.n"
@@ -47,7 +76,22 @@ pos = "NOUN"
 gender = "Neut"
 lemma_ending = "ą"
 stem = { strip = "ą" }
+rules = ["gem.sievers-ij", "gem.vocalize-ji"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ą"]
+"Case=Nom|Number=Plur" = ["ō"]
+"Case=Voc|Number=Sing" = ["ą"]
+"Case=Voc|Number=Plur" = ["ō"]
+"Case=Acc|Number=Sing" = ["ą"]
+"Case=Acc|Number=Plur" = ["ō"]
+"Case=Gen|Number=Sing" = ["as", { text = "is", source = "wiktionary:gem-decl-noun" }]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["ai"]
+"Case=Dat|Number=Plur" = ["amaz"]
+"Case=Ins|Number=Sing" = ["ō"]
+"Case=Ins|Number=Plur" = ["amiz"]
 
 [[class]]
 id = "noun.o.f"
@@ -57,6 +101,20 @@ lemma_ending = "ō"
 stem = { strip = "ō" }
 source = "wiktionary:gem-decl-noun"
 
+[class.slots]
+"Case=Nom|Number=Sing" = ["ō"]
+"Case=Nom|Number=Plur" = ["ôz"]
+"Case=Voc|Number=Sing" = ["ō"]
+"Case=Voc|Number=Plur" = ["ôz"]
+"Case=Acc|Number=Sing" = ["ǭ"]
+"Case=Acc|Number=Plur" = ["ōz"]
+"Case=Gen|Number=Sing" = ["ōz"]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["ōi"]
+"Case=Dat|Number=Plur" = ["ōmaz"]
+"Case=Ins|Number=Sing" = ["ō"]
+"Case=Ins|Number=Plur" = ["ōmiz"]
+
 [[class]]
 id = "noun.jo.f"
 pos = "NOUN"
@@ -65,12 +123,41 @@ lemma_ending = "ō"
 stem = { strip = "ō" }
 source = "wiktionary:gem-decl-noun"
 
+[class.slots]
+"Case=Nom|Number=Sing" = ["ō"]
+"Case=Nom|Number=Plur" = ["ôz"]
+"Case=Voc|Number=Sing" = ["ō"]
+"Case=Voc|Number=Plur" = ["ôz"]
+"Case=Acc|Number=Sing" = ["ǭ"]
+"Case=Acc|Number=Plur" = ["ōz"]
+"Case=Gen|Number=Sing" = ["ōz"]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["ōi"]
+"Case=Dat|Number=Plur" = ["ōmaz"]
+"Case=Ins|Number=Sing" = ["ō"]
+"Case=Ins|Number=Plur" = ["ōmiz"]
+
 [[class]]
 id = "noun.i-jo.f"
 pos = "NOUN"
 gender = "Fem"
-stem = { strip_any = ["ō", "ī"] }
+lemma_ending = "ī"
+stem = { strip = "ī" }
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ī"]
+"Case=Nom|Number=Plur" = ["ijôz"]
+"Case=Voc|Number=Sing" = ["ī"]
+"Case=Voc|Number=Plur" = ["ijôz"]
+"Case=Acc|Number=Sing" = ["ijǭ"]
+"Case=Acc|Number=Plur" = ["ijōz"]
+"Case=Gen|Number=Sing" = ["ijōz"]
+"Case=Gen|Number=Plur" = ["ijǫ̂"]
+"Case=Dat|Number=Sing" = ["ijōi"]
+"Case=Dat|Number=Plur" = ["ijōmaz"]
+"Case=Ins|Number=Sing" = ["ijō"]
+"Case=Ins|Number=Plur" = ["ijōmiz"]
 
 [[class]]
 id = "noun.i.m"
@@ -79,6 +166,20 @@ gender = "Masc"
 lemma_ending = "iz"
 stem = { strip = "iz" }
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["iz"]
+"Case=Nom|Number=Plur" = ["īz"]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Voc|Number=Plur" = ["īz"]
+"Case=Acc|Number=Sing" = ["į"]
+"Case=Acc|Number=Plur" = ["inz"]
+"Case=Gen|Number=Sing" = ["īz"]
+"Case=Gen|Number=Plur" = ["ijǫ̂"]
+"Case=Dat|Number=Sing" = ["ī"]
+"Case=Dat|Number=Plur" = ["imaz"]
+"Case=Ins|Number=Sing" = ["ī"]
+"Case=Ins|Number=Plur" = ["imiz"]
 
 [[class]]
 id = "noun.i.f"
@@ -110,13 +211,42 @@ lemma_ending = "i"
 stem = { strip = "i" }
 source = "wiktionary:gem-decl-noun"
 
+[class.slots]
+"Case=Nom|Number=Sing" = ["i"]
+"Case=Nom|Number=Plur" = ["ī"]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Voc|Number=Plur" = ["ī"]
+"Case=Acc|Number=Sing" = ["i"]
+"Case=Acc|Number=Plur" = ["ī"]
+"Case=Gen|Number=Sing" = ["īz"]
+"Case=Gen|Number=Plur" = ["ijǫ̂"]
+"Case=Dat|Number=Sing" = ["ī"]
+"Case=Dat|Number=Plur" = ["imaz"]
+"Case=Ins|Number=Sing" = ["ī"]
+"Case=Ins|Number=Plur" = ["imiz"]
+
 [[class]]
 id = "noun.u.m"
 pos = "NOUN"
 gender = "Masc"
 lemma_ending = "uz"
 stem = { strip = "uz" }
+rules = ["gem.raise-e"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["uz"]
+"Case=Nom|Number=Plur" = ["iwiz"]
+"Case=Voc|Number=Sing" = ["u"]
+"Case=Voc|Number=Plur" = ["iwiz"]
+"Case=Acc|Number=Sing" = ["ų"]
+"Case=Acc|Number=Plur" = ["unz"]
+"Case=Gen|Number=Sing" = ["auz"]
+"Case=Gen|Number=Plur" = ["iwǫ̂"]
+"Case=Dat|Number=Sing" = ["iwi"]
+"Case=Dat|Number=Plur" = ["umaz"]
+"Case=Ins|Number=Sing" = ["ū"]
+"Case=Ins|Number=Plur" = ["umiz"]
 
 [[class]]
 id = "noun.u.f"
@@ -124,7 +254,22 @@ pos = "NOUN"
 gender = "Fem"
 lemma_ending = "uz"
 stem = { strip = "uz" }
+rules = ["gem.raise-e"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["uz"]
+"Case=Nom|Number=Plur" = ["iwiz"]
+"Case=Voc|Number=Sing" = ["u"]
+"Case=Voc|Number=Plur" = ["iwiz"]
+"Case=Acc|Number=Sing" = ["ų"]
+"Case=Acc|Number=Plur" = ["unz"]
+"Case=Gen|Number=Sing" = ["auz"]
+"Case=Gen|Number=Plur" = ["iwǫ̂"]
+"Case=Dat|Number=Sing" = ["iwi"]
+"Case=Dat|Number=Plur" = ["umaz"]
+"Case=Ins|Number=Sing" = ["ū"]
+"Case=Ins|Number=Plur" = ["umiz"]
 
 [[class]]
 id = "noun.u.n"
@@ -132,7 +277,22 @@ pos = "NOUN"
 gender = "Neut"
 lemma_ending = "u"
 stem = { strip = "u" }
+rules = ["gem.raise-e"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Nom|Number=Plur" = ["ū"]
+"Case=Voc|Number=Sing" = ["u"]
+"Case=Voc|Number=Plur" = ["ū"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Acc|Number=Plur" = ["ū"]
+"Case=Gen|Number=Sing" = ["auz"]
+"Case=Gen|Number=Plur" = ["iwǫ̂"]
+"Case=Dat|Number=Sing" = ["iwi"]
+"Case=Dat|Number=Plur" = ["umaz"]
+"Case=Ins|Number=Sing" = ["ū"]
+"Case=Ins|Number=Plur" = ["umiz"]
 
 [[class]]
 id = "noun.an.m"
@@ -140,7 +300,22 @@ pos = "NOUN"
 gender = "Masc"
 lemma_ending = "ô"
 stem = { strip = "ô" }
+rules = ["gem.raise-e"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ô"]
+"Case=Nom|Number=Plur" = ["aniz"]
+"Case=Voc|Number=Sing" = ["ô"]
+"Case=Voc|Number=Plur" = ["aniz"]
+"Case=Acc|Number=Sing" = ["anų"]
+"Case=Acc|Number=Plur" = ["anunz"]
+"Case=Gen|Number=Sing" = ["iniz"]
+"Case=Gen|Number=Plur" = ["anǫ̂"]
+"Case=Dat|Number=Sing" = ["ini"]
+"Case=Dat|Number=Plur" = ["ammaz"]
+"Case=Ins|Number=Sing" = ["inē"]
+"Case=Ins|Number=Plur" = ["ammiz"]
 
 [[class]]
 id = "noun.an.n"
@@ -148,7 +323,22 @@ pos = "NOUN"
 gender = "Neut"
 lemma_ending = "ô"
 stem = { strip = "ô" }
+rules = ["gem.raise-e"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ô"]
+"Case=Nom|Number=Plur" = ["ōnō"]
+"Case=Voc|Number=Sing" = ["ô"]
+"Case=Voc|Number=Plur" = ["ōnō"]
+"Case=Acc|Number=Sing" = ["ô"]
+"Case=Acc|Number=Plur" = ["ōnō"]
+"Case=Gen|Number=Sing" = ["iniz"]
+"Case=Gen|Number=Plur" = ["anǫ̂"]
+"Case=Dat|Number=Sing" = ["ini"]
+"Case=Dat|Number=Plur" = ["ammaz"]
+"Case=Ins|Number=Sing" = ["inē"]
+"Case=Ins|Number=Plur" = ["ammiz"]
 
 [[class]]
 id = "noun.on.f"
@@ -158,6 +348,20 @@ lemma_ending = "ǭ"
 stem = { strip = "ǭ" }
 source = "wiktionary:gem-decl-noun"
 
+[class.slots]
+"Case=Nom|Number=Sing" = ["ǭ"]
+"Case=Nom|Number=Plur" = ["ōniz"]
+"Case=Voc|Number=Sing" = ["ǭ"]
+"Case=Voc|Number=Plur" = ["ōniz"]
+"Case=Acc|Number=Sing" = ["ōnų"]
+"Case=Acc|Number=Plur" = ["ōnunz"]
+"Case=Gen|Number=Sing" = ["ōniz"]
+"Case=Gen|Number=Plur" = ["ōnǫ̂"]
+"Case=Dat|Number=Sing" = ["ōni"]
+"Case=Dat|Number=Plur" = ["ōmaz"]
+"Case=Ins|Number=Sing" = ["ōnē"]
+"Case=Ins|Number=Plur" = ["ōmiz"]
+
 [[class]]
 id = "noun.in.f"
 pos = "NOUN"
@@ -166,12 +370,41 @@ lemma_ending = "į̄"
 stem = { strip = "į̄" }
 source = "wiktionary:gem-decl-noun"
 
+[class.slots]
+"Case=Nom|Number=Sing" = ["į̄"]
+"Case=Nom|Number=Plur" = ["īniz"]
+"Case=Voc|Number=Sing" = ["į̄"]
+"Case=Voc|Number=Plur" = ["īniz"]
+"Case=Acc|Number=Sing" = ["īnų"]
+"Case=Acc|Number=Plur" = ["īnunz"]
+"Case=Gen|Number=Sing" = ["īniz"]
+"Case=Gen|Number=Plur" = ["īnǫ̂"]
+"Case=Dat|Number=Sing" = ["īni"]
+"Case=Dat|Number=Plur" = ["īmaz"]
+"Case=Ins|Number=Sing" = ["īnē"]
+"Case=Ins|Number=Plur" = ["īmiz"]
+
 [[class]]
 id = "noun.r"
 pos = "NOUN"
 lemma_ending = "ēr"
 stem = { strip = "ēr" }
+rules = ["gem.raise-e"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ēr"]
+"Case=Nom|Number=Plur" = ["riz"]
+"Case=Voc|Number=Sing" = ["er"]
+"Case=Voc|Number=Plur" = ["riz"]
+"Case=Acc|Number=Sing" = ["erų"]
+"Case=Acc|Number=Plur" = ["runz"]
+"Case=Gen|Number=Sing" = ["urz"]
+"Case=Gen|Number=Plur" = ["rǫ̂"]
+"Case=Dat|Number=Sing" = ["ri"]
+"Case=Dat|Number=Plur" = ["rumaz"]
+"Case=Ins|Number=Sing" = ["rē"]
+"Case=Ins|Number=Plur" = ["rumiz"]
 
 [[class]]
 id = "noun.z.n"
@@ -179,10 +412,61 @@ pos = "NOUN"
 gender = "Neut"
 lemma_ending = "az"
 stem = { strip = "az" }
+rules = ["gem.raise-e"]
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["az"]
+"Case=Nom|Number=Plur" = ["izō"]
+"Case=Voc|Number=Sing" = ["az"]
+"Case=Voc|Number=Plur" = ["izō"]
+"Case=Acc|Number=Sing" = ["az"]
+"Case=Acc|Number=Plur" = ["izō"]
+"Case=Gen|Number=Sing" = ["iziz"]
+"Case=Gen|Number=Plur" = ["izǫ̂"]
+"Case=Dat|Number=Sing" = ["izi"]
+"Case=Dat|Number=Plur" = ["izumaz"]
+"Case=Ins|Number=Sing" = ["izē"]
+"Case=Ins|Number=Plur" = ["izumiz"]
 
 [[class]]
 id = "noun.root"
 pos = "NOUN"
-stem = { strip_any = ["z", "s"] }
+lemma_ending = "z"
+stem = { strip = "z" }
 source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["z"]
+"Case=Nom|Number=Plur" = ["iz"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Voc|Number=Plur" = ["iz"]
+"Case=Acc|Number=Sing" = ["ų"]
+"Case=Acc|Number=Plur" = ["unz"]
+"Case=Gen|Number=Sing" = ["iz"]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["i"]
+"Case=Dat|Number=Plur" = ["umaz"]
+"Case=Ins|Number=Sing" = ["ē"]
+"Case=Ins|Number=Plur" = ["umiz"]
+
+[[class]]
+id = "noun.root.s"
+pos = "NOUN"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Nom|Number=Plur" = ["iz"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Voc|Number=Plur" = ["iz"]
+"Case=Acc|Number=Sing" = ["ų"]
+"Case=Acc|Number=Plur" = ["unz"]
+"Case=Gen|Number=Sing" = ["iz"]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["i"]
+"Case=Dat|Number=Plur" = ["umaz"]
+"Case=Ins|Number=Sing" = ["ē"]
+"Case=Ins|Number=Plur" = ["umiz"]
