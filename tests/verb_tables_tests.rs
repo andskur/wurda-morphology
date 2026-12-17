@@ -213,7 +213,7 @@ fn all_seventeen_verb_classes_load_from_builtin_and_runtime_pack() {
             accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
         }],
     };
-    let bytes = encode_table_pack("2026.12.4", &payload).expect("encode");
+    let bytes = encode_table_pack("2026.12.5", &payload).expect("encode");
     let runtime = Morphology::from_table_pack(&bytes).expect("decode");
 
     let verb_classes: Vec<&ClassInfo> = runtime

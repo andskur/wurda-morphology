@@ -5,8 +5,14 @@ use std::path::Path;
 
 use crate::authoring_compiler::{CompileError, LanguageSources};
 
-/// Canonical per-language paradigm table files defined by `docs/spec.md`.
-pub const TABLE_FILES: &[&str] = &["nouns.toml", "adjectives.toml", "verbs.toml"];
+/// Canonical per-language paradigm table files (`nouns.toml`, `adjectives.toml`, `verbs.toml`,
+/// and `pronouns.toml`).
+pub const TABLE_FILES: &[&str] = &[
+    "nouns.toml",
+    "adjectives.toml",
+    "verbs.toml",
+    "pronouns.toml",
+];
 
 /// Loaded raw TOML strings for one language directory.
 pub struct OwnedLanguageDir {

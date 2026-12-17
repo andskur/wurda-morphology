@@ -180,3 +180,33 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Reason**: Wiktionary strong verbs show only raised `birizi`/`biridi`/`birid` and `biudizi`/`biudidi`/`biudid` without unraised variants, so `verb.st.3..5` require `mode = "replace"` (`gem.raise-e-verb`) rather than `gem.raise-e` (`mode = "variant"`, kept untouched for `noun.a.n`). Together with `gem.wk1-*` (630/631 `gem-conj-wk1` forms) and the 12 `gem.past2s-*` rules (552/553 `gem-conj-st`/`st-j`/`pp` `2s` forms), only `bregdaną` (`brahst`), 6 Verner `past_indc_stem` verbs, and `sniumijaną` remain as `SF-380` overrides.
 - **Spec section**: Junction rules (`docs/spec.md` lines 171-180)
 - **PR**: `wurda-morphology#8` (`SF-372`)
+
+## Enable `data/gem-pro/pronouns.toml` with `pron.full`
+
+- **Date**: 2026-12-17
+- **Question**: How should Proto-Germanic pronouns be represented in the paradigm table pack when pronouns are irregular and `docs/spec.md` line 120 omits `pronouns.toml` from the data directory listing?
+- **Options**: (a) Keep `pronouns.toml` omitted and inject `pron.full` in code; (b) Include `data/gem-pro/pronouns.toml` with `pron.full` (`pos = "PRON"`, `stem = { full_override = true }`) and register `"pronouns.toml"` in `TABLE_FILES`.
+- **Choice**: Option (b): include `data/gem-pro/pronouns.toml` defining `pron.full` with `stem = { full_override = true }`, and add `"pronouns.toml"` to `TABLE_FILES` (`src/authoring/data_dir.rs`).
+- **Reason**: `docs/spec.md` (`Paradigm tables`, `Classes`, `Overrides`, `Repository layout`) already defines `pron.full`, `full_override = true`, and `Override::Full`, while line 120 had omitted `pronouns.toml` when pronouns were deferred to `SF-373`. Declaring `pron.full` in `pronouns.toml` gives `Morphology::builtin()` and `class("gem-pro", "pron.full")` a real table entry and keeps all POS classes uniform in `data/gem-pro/` (`SF-426` updates `docs/spec.md` line 120).
+- **Spec section**: Paradigm tables and Classes (`docs/spec.md` lines 120, 145-167, 240-264)
+- **PR**: `wurda-morphology#9` (`SF-373`)
+
+## Finalize `slot_order.PRON` (50 slots, no `Voc`, no `Case=Poss`)
+
+- **Date**: 2026-12-17
+- **Question**: What canonical slot list should `slot_order.PRON` define, and how should Swift's `.possessive` case, transnumeral reflexive `*se-`, and missing personal `Gen`/merged `Dat`/`Ins` behave?
+- **Options**: (a) Expand `Feature::Case` with `Poss` and drop `Gen` slots; (b) Keep the spec `Case` values (`Nom, Voc, Acc, Gen, Dat, Ins`), omit `Voc`, keep a uniform 5-case grid across `Case|Number` (`15`), transnumeral `Case` (`5`), and `Case|Gender|Number` (`30`), and move possessives to `adj.a`.
+- **Choice**: Option (b): 50 canonical `slot_order.PRON` slots (`15` `Case|Number`, `5` numberless `Case`, `30` `Case|Gender|Number`), with `Voc` omitted and possessives modeled under `adj.a`.
+- **Reason**: Neither `ProtoGermanicDictionary` (`PronounInflectionData.swift`, `IrregularDeterminers.swift`) nor Wiktionary pronoun/determiner tables have a Vocative case for pronouns. Wiktionary `{{gem-pro-personal pronouns}}` lists only nominative, accusative, dative/instrumental, and possessive columns (no genitive, and dative/instrumental are merged), so keeping the uniform `Case` grid leaves personal and reflexive `Case=Gen` slots defective in Wurda without a Wiktionary `"-"` behind them and copies `Dat` into `Ins` (`SF-376` will account for these uniform-grid defective `Gen` slots). `*se-` carries no `Number` tag on Wiktionary, whereas Swift repeats `se/sek/siz/siz` across `Sing`/`Dual`/`Plur`. On Wiktionary, the 7 possessives in Swift `.possessive` (`mīnaz`, `þīnaz`, `sīnaz`, `unkeraz`, `inkweraz`, `unseraz`, `izweraz`) expand as `"a-stem, strong only"`, so moving them to `adj.a` requires marking all 30 weak slots defective (or using a strong-only flag) in `SF-436` curation (`SF-426` tracks this move and the `slot_order.PRON` confirmation).
+- **Spec section**: Tag set and Paradigm tables (`docs/spec.md` lines 78-100, 155-167)
+- **PR**: `wurda-morphology#9` (`SF-373`)
+
+## Reconcile `ProtoGermanicDictionary` vs Wiktionary Pronoun Diffs for `SF-436` and `SF-426`
+
+- **Date**: 2026-12-17
+- **Question**: How should discrepancies between `ProtoGermanicDictionary` (`PronounInflectionData.swift`, `IrregularDeterminers.swift`) and Wiktionary `gem-pro-2026-10-01.jsonl` be handled before `SF-436` populates curated `overrides.set` (`kind = "full"`) YAML entries in `wurda-lexicon-data`?
+- **Options**: (a) Add agent-authored entries to `data/gem-pro/accepted.toml`; (b) Leave `accepted.toml` empty, follow Wiktionary in documented Swift copy-paste bug cases, keep old-app-only `*sahw` isolated as unverified, and track linguistic/scope decisions on `SF-426` ahead of `SF-436`.
+- **Choice**: Option (b): keep `data/gem-pro/accepted.toml` empty, document every Swift vs Wiktionary difference in `docs/class-census.md`, and hand off `overrides.set` (`kind = "full"`) population to `SF-436` once `SF-426` confirms open linguistic items.
+- **Reason**: Two Swift copy-paste typos (`saī` Acc Masc Plur `"þanzuh"` and Acc Fem Plur `"þôzī"` vs Wiktionary `þanzī` and `þōzī`; `hwazuh` Acc Fem Sing `"hwōhw"` vs Wiktionary `hwǭhw`), `hwaz`/`hwazuh` `hwī` Ins variant, `sa` `þatō` variant, `hiz` uncertain `hijō?`, unstressed personal variants (`ik`, `mik`, `þik`, `sik`, `wit`, `wiz`, `jit`, `jīz`), `*se-` having no nominative (Wiktionary shows the stem `(*se-)` in parentheses, kept defective vs Swift `"se"`), old-app-only `sahw` (absent from Wiktionary and the extract), `selbaz` (Swift 30 strong slots vs Wiktionary `{{gem-decl-adj-a|selb}}` 60 strong+weak slots), strong-only possessives under `adj.a` (requiring weak slots marked defective), and regular enclitics `hwarjazuh`/`hwaþerazuh` all require curated `overrides.set` (`kind = "full"` or `defective`) entries in `SF-436` (`wurda-lexicon-data`) and human review on `SF-426` (`SF-373` has zero `accepted.toml` entries).
+- **Spec section**: Overrides and accepted differences (`docs/spec.md` lines 240-264)
+- **PR**: `wurda-morphology#9` (`SF-373`)

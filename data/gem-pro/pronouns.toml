@@ -1,0 +1,8 @@
+format_version = 1
+language = "gem-pro"
+
+[[class]]
+id = "pron.full"
+pos = "PRON"
+stem = { full_override = true }
+source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift; ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/IrregularDeterminers.swift; wiktionary:{{gem-pro-personal pronouns}}; wiktionary:{{gem-decl-adj-irreg}}; wiktionary:{{gem-decl-num-pron}}; wiktionary:{{gem-decl-pron-hwaz}}; wiktionary:{{gem-decl-pron-hwazuh}}; wiktionary:{{gem-decl-sa|clitic=ī}}"
