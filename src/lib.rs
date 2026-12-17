@@ -121,6 +121,14 @@ impl Morphology {
             .map(|lang| lang.rules.as_slice())
     }
 
+    /// Returns named letter/sound classes used by junction rule contexts for `language`.
+    pub fn rule_classes(
+        &self,
+        language: &str,
+    ) -> Result<&std::collections::BTreeMap<String, Vec<String>>, MorphError> {
+        self.find_language(language).map(|lang| &lang.rule_classes)
+    }
+
     /// Lists accepted Wiktionary comparison differences for `language`.
     pub fn accepted(&self, language: &str) -> Result<&[AcceptedDifference], MorphError> {
         self.find_language(language)

@@ -11,10 +11,10 @@ source = "wiktionary:gem-decl-adj"
 [class.slots]
 "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = ["az"]
 "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["ō"]
-"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "at", source = "wiktionary:gem-decl-adj" }, { text = "atō", source = "wiktionary:gem-decl-adj" }]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "at", source = "wiktionary:gem-decl-adj (unified template in 2026-10-01 extract, e.g. ainaburanaz, lataz)" }, { text = "atō", source = "wiktionary:gem-decl-adj" }]
 "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["anǭ"]
 "Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["ǭ"]
-"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "at", source = "wiktionary:gem-decl-adj" }, { text = "atō", source = "wiktionary:gem-decl-adj" }]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "at", source = "wiktionary:gem-decl-adj (unified template in 2026-10-01 extract, e.g. ainaburanaz, lataz)" }, { text = "atō", source = "wiktionary:gem-decl-adj" }]
 "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["as", { text = "is", source = "wiktionary:gem-decl-adj" }]
 "Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = ["aizōz"]
 "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["as", { text = "is", source = "wiktionary:gem-decl-adj" }]
@@ -69,8 +69,8 @@ source = "wiktionary:gem-decl-adj"
 "Case=Ins|Gender=Masc|Number=Plur|Strength=Weak" = ["ammiz"]
 "Case=Ins|Gender=Fem|Number=Plur|Strength=Weak" = ["ōmiz"]
 "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak" = ["ammiz"]
-"Degree=Cmp" = [{ text = "izô", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:24" }]
-"Degree=Sup" = [{ text = "istaz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:52" }]
+"Degree=Cmp" = [{ text = "izô", source = "wiktionary:gem-adj (headword template, e.g. Reconstruction:Proto-Germanic/langaz, lataz); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:24" }]
+"Degree=Sup" = [{ text = "istaz", source = "wiktionary:gem-adj (headword template, e.g. Reconstruction:Proto-Germanic/langaz, lataz); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:52" }]
 
 [[class]]
 id = "adj.ja"
@@ -83,10 +83,10 @@ source = "wiktionary:gem-decl-adj"
 [class.slots]
 "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = ["az"]
 "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["ō"]
-"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "atō", source = "wiktionary:gem-decl-adj" }]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "at", source = "wiktionary:gem-decl-adj (unified template in 2026-10-01 extract, e.g. midjaz, ainaugijaz)" }, { text = "atō", source = "wiktionary:gem-decl-adj" }]
 "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["anǭ"]
 "Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["ǭ"]
-"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "atō", source = "wiktionary:gem-decl-adj" }]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "at", source = "wiktionary:gem-decl-adj (unified template in 2026-10-01 extract, e.g. midjaz, ainaugijaz)" }, { text = "atō", source = "wiktionary:gem-decl-adj" }]
 "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["as", { text = "is", source = "wiktionary:gem-decl-adj" }]
 "Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = ["aizōz"]
 "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["as", { text = "is", source = "wiktionary:gem-decl-adj" }]
@@ -141,26 +141,26 @@ source = "wiktionary:gem-decl-adj"
 "Case=Ins|Gender=Masc|Number=Plur|Strength=Weak" = ["ammiz"]
 "Case=Ins|Gender=Fem|Number=Plur|Strength=Weak" = ["ōmiz"]
 "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak" = ["ammiz"]
-"Degree=Cmp" = [{ text = "izô", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:24" }]
-"Degree=Sup" = [{ text = "istaz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:52" }]
+"Degree=Cmp" = [{ text = "izô", source = "wiktionary:gem-adj (headword template, e.g. Reconstruction:Proto-Germanic/niwjaz)" }]
+"Degree=Sup" = [{ text = "istaz", source = "wiktionary:gem-adj (headword template, e.g. Reconstruction:Proto-Germanic/niwjaz)" }]
 
 [[class]]
 id = "adj.wa"
 pos = "ADJ"
 lemma_ending = "az"
 stem = { strip = "az" }
-source = "wiktionary:gem-decl-adj"
+source = "Copy of adj.a per docs/spec.md (0 Wiktionary wa-stem tags; *garwaz is tagged a-stem; keep-or-drop parked on SF-426)"
 
 [class.slots]
 "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = ["az"]
 "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["ō"]
-"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "at", source = "wiktionary:gem-decl-adj" }, { text = "atō", source = "wiktionary:gem-decl-adj" }]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", "at", "atō"]
 "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["anǭ"]
 "Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["ǭ"]
-"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", { text = "at", source = "wiktionary:gem-decl-adj" }, { text = "atō", source = "wiktionary:gem-decl-adj" }]
-"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["as", { text = "is", source = "wiktionary:gem-decl-adj" }]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["ą", "at", "atō"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["as", "is"]
 "Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = ["aizōz"]
-"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["as", { text = "is", source = "wiktionary:gem-decl-adj" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["as", "is"]
 "Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["ammai"]
 "Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["aizōi"]
 "Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["ammai"]
@@ -212,8 +212,8 @@ source = "wiktionary:gem-decl-adj"
 "Case=Ins|Gender=Masc|Number=Plur|Strength=Weak" = ["ammiz"]
 "Case=Ins|Gender=Fem|Number=Plur|Strength=Weak" = ["ōmiz"]
 "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak" = ["ammiz"]
-"Degree=Cmp" = [{ text = "izô", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:24" }]
-"Degree=Sup" = [{ text = "istaz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:52" }]
+"Degree=Cmp" = ["izô"]
+"Degree=Sup" = ["istaz"]
 
 [[class]]
 id = "adj.i"
@@ -283,8 +283,8 @@ source = "wiktionary:gem-decl-adj"
 "Case=Ins|Gender=Masc|Number=Plur|Strength=Weak" = ["ijammiz"]
 "Case=Ins|Gender=Fem|Number=Plur|Strength=Weak" = ["ijōmiz"]
 "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak" = ["ijammiz"]
-"Degree=Cmp" = [{ text = "izô", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:24" }]
-"Degree=Sup" = [{ text = "istaz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:52" }]
+"Degree=Cmp" = [{ text = "izô", source = "wiktionary:gem-adj (headword template, e.g. Reconstruction:Proto-Germanic/sēliz); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:24" }]
+"Degree=Sup" = [{ text = "istaz", source = "wiktionary:gem-adj (headword template, e.g. Reconstruction:Proto-Germanic/sēliz); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:52" }]
 
 [[class]]
 id = "adj.u"
@@ -354,15 +354,15 @@ source = "wiktionary:gem-decl-adj"
 "Case=Ins|Gender=Masc|Number=Plur|Strength=Weak" = ["ijammiz"]
 "Case=Ins|Gender=Fem|Number=Plur|Strength=Weak" = ["ijōmiz"]
 "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak" = ["ijammiz"]
-"Degree=Cmp" = [{ text = "izô", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:24" }]
-"Degree=Sup" = [{ text = "istaz", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:52" }]
+"Degree=Cmp" = [{ text = "izô", source = "wiktionary:gem-adj (headword template, e.g. Reconstruction:Proto-Germanic/harduz); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:24" }]
+"Degree=Sup" = [{ text = "istaz", source = "wiktionary:gem-adj (headword template, e.g. Reconstruction:Proto-Germanic/harduz); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/ComparisonService.swift:52" }]
 
 [[class]]
 id = "adj.n"
 pos = "ADJ"
 lemma_ending = "ô"
 stem = { strip = "ô" }
-source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/AdjectiveInflectionService.swift:297-338"
+source = "wiktionary:gem-decl-adj-n (e.g. alþizô, flaizô); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/AdjectiveInflectionService.swift:297-338"
 
 [class.slots]
 "Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["ô"]
@@ -401,7 +401,7 @@ id = "adj.in"
 pos = "ADJ"
 lemma_ending = "ô"
 stem = { strip = "ô" }
-source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/AdjectiveInflectionService.swift:340-381"
+source = "wiktionary:gem-decl-adj-anin (e.g. aftumô, ufumô); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/AdjectiveInflectionService.swift:340-381"
 
 [class.slots]
 "Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["ô"]
