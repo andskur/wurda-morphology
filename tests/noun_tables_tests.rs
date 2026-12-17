@@ -175,7 +175,7 @@ fn rules_toml_definitions_match_expected_junction_specs() {
 }
 
 #[test]
-fn all_twenty_noun_classes_load_from_builtin_and_runtime_pack() {
+fn all_twenty_one_noun_classes_load_from_builtin_and_runtime_pack() {
     let morph = Morphology::builtin();
     let payload = TablePackPayload {
         format_version: 1,
@@ -205,7 +205,7 @@ fn all_twenty_noun_classes_load_from_builtin_and_runtime_pack() {
         .iter()
         .filter(|c| c.pos == PartOfSpeech::Noun)
         .collect();
-    assert_eq!(noun_classes.len(), 20);
+    assert_eq!(noun_classes.len(), 21);
     for class in noun_classes {
         assert_eq!(
             class.slots.len(),
@@ -216,14 +216,10 @@ fn all_twenty_noun_classes_load_from_builtin_and_runtime_pack() {
         assert!(!class.source.is_empty());
     }
 
-    let accepted = runtime.accepted("gem-pro").expect("accepted");
-    let accepted_ids: Vec<&str> = accepted.iter().map(|a| a.entry_id.as_str()).collect();
-    for required in ["winiz", "mari", "burgz", "mūs", "lūs", "gans"] {
-        assert!(
-            accepted_ids.contains(&required),
-            "accepted.toml must record known difference for {required}"
-        );
-    }
+    assert!(
+        runtime.accepted("gem-pro").expect("accepted").is_empty(),
+        "accepted.toml must remain empty until signed by a human reviewer"
+    );
 }
 
 #[test]
@@ -652,9 +648,47 @@ fn noun_classes_match_reference_paradigms() {
                 &["sigizumiz"],
             ],
         ),
-        // Source: wiktionary:Reconstruction:Proto-Germanic/rīks; NounInflectionServiceTest.swift:424-452.
+        // Source: wiktionary:Reconstruction:Proto-Germanic/burgz.
         (
             "noun.root",
+            "burgz",
+            &[
+                &["burgz"],
+                &["burgiz"],
+                &["burg"],
+                &["burgiz"],
+                &["burgų"],
+                &["burgunz"],
+                &["burgiz"],
+                &["burgǫ̂"],
+                &["burgi"],
+                &["burgumaz"],
+                &["burgē"],
+                &["burgumiz"],
+            ],
+        ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/fijandz.
+        (
+            "noun.root",
+            "fijandz",
+            &[
+                &["fijandz"],
+                &["fijandiz"],
+                &["fijand"],
+                &["fijandiz"],
+                &["fijandų"],
+                &["fijandunz"],
+                &["fijandiz"],
+                &["fijandǫ̂"],
+                &["fijandi"],
+                &["fijandumaz"],
+                &["fijandē"],
+                &["fijandumiz"],
+            ],
+        ),
+        // Source: wiktionary:Reconstruction:Proto-Germanic/rīks; NounInflectionServiceTest.swift:424-452.
+        (
+            "noun.root.s",
             "rīks",
             &[
                 &["rīks"],

@@ -52,24 +52,24 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Spec section**: Comparison with Wiktionary (`docs/spec.md` lines 228-236)
 - **PR**: `wurda-morphology#6` (`SF-370`)
 
-## `i`-stem `Gen Plur` `-ijǫ̂` vs `-jǫ̂` accepted for light stems
+## `i`-stem `Gen Plur` `-ijǫ̂` vs `-jǫ̂` parked for review
 
 - **Date**: 2026-12-17
 - **Question**: How should light `i`-stems with `Gen Plur` `-jǫ̂` (`*winiz` -> `winjǫ̂`, `*mari` -> `marjǫ̂`) be handled when other light `i`-stems keep `-ijǫ̂` (`*hugiz` -> `hugijǫ̂`)?
-- **Options**: (1) Add `-jǫ̂` as an unconditional table variant on all `i`-stems, or (2) Keep `-ijǫ̂` in `noun.i.m`/`f`/`n` and accept `winiz` and `mari` in `accepted.toml` pending `SF-374`/`SF-376`.
-- **Choice**: Option (2), accept `winiz` and `mari` in `data/gem-pro/accepted.toml`.
-- **Reason**: The `-jǫ̂` vs `-ijǫ̂` split is lexical rather than predictable from syllable weight alone (`*hugiz` has `hugijǫ̂`), so adding `-jǫ̂` globally would over-generate forms on every heavy and `hugiz`-type `i`-stem.
+- **Options**: (1) Add `-jǫ̂` as an unconditional table variant on all `i`-stems, or (2) Keep `-ijǫ̂` in `noun.i.m`/`f`/`n` and park `winiz` and `mari` in `docs/class-census.md` (and `SF-426`) for human sign-off / `SF-374`/`SF-376`.
+- **Choice**: Option (2), keep `-ijǫ̂` in `noun.i.*` and park `winiz` / `mari` on `SF-426` without agent-signed `accepted.toml` entries.
+- **Reason**: The `-jǫ̂` vs `-ijǫ̂` split is lexical rather than predictable from syllable weight alone (`*hugiz` has `hugijǫ̂`), and `accepted.toml` entries require a real human reviewer (`SF-426`).
 - **Spec section**: Comparison with Wiktionary (`docs/spec.md` lines 234-236)
 - **PR**: `wurda-morphology#6` (`SF-370`)
 
-## `noun.root` `Nom Sing` single ending and `s`-final roots
+## `noun.root` (`-z`) and `noun.root.s` (`-s`) split, with `s`-final roots deferred to `SF-380`
 
 - **Date**: 2026-12-17
-- **Question**: How should `noun.root` represent `Nom Sing` (`-s`, `-z`, and zero-ending `s`-final roots such as `*mūs`, `*lūs`, `*gans`) before `SF-373`?
-- **Options**: (1) List both `-s` and `-z` in `Nom Sing`, or (2) Keep a single `Nom Sing` ending (`-s`) and record `-z` roots (`*burgz`) and `s`-final roots (`*mūs`, `*lūs`, `*gans`) in `accepted.toml` until `SF-373`.
-- **Choice**: Option (2), single `Nom Sing` ending `-s` with `burgz`, `mūs`, `lūs`, and `gans` recorded in `data/gem-pro/accepted.toml`.
-- **Reason**: Listing both `-s` and `-z` generates non-existent forms (`*rīkz`, `*burgs`) for every root noun, and the difference between `-s`, `-z`, and zero-ending `s`-final roots is not simple voicing (`*mūs` and `*gans` keep stem-final `s`). `SF-373` will handle stem-rule metadata and `s`-final root overrides cleanly.
-- **Spec section**: Stems and principal parts (`docs/spec.md` lines 164-170)
+- **Question**: How should root nouns ending in `-z` (`*burgz`, `*fijandz`), `-s` (`*rīks`, `*fōts`), and `s`-final roots (`*mūs`, `*lūs`, `*gans`) be modeled without inventing non-existent nominatives or cutting root-final `s`?
+- **Options**: (1) Single `noun.root` class emitting `-s` (or `-s`/`-z`) for all lemmas, or (2) Split into `noun.root` (strips `z`, `Nom Sing` = `z`) and `noun.root.s` (strips `s`, `Nom Sing` = `s`), and defer `s`-final roots (`*mūs`, `*lūs`, `*gans`) to curated `stems.set` overrides in `SF-380`.
+- **Choice**: Option (2), split `noun.root` (`-z`) and `noun.root.s` (`-s`), and list `mūs`, `lūs`, `gans` for `SF-380` stem overrides (parked on `SF-426` in `docs/class-census.md`).
+- **Reason**: The `-s` vs `-z` difference is not uniform voicing and `mūs`/`lūs`/`gans` retain stem-final `s` across all oblique cases (`mūsiz`, `mūsų`, vocative `mūs`). Splitting `-z` and `-s` ensures every regular root noun's nominative equals its lemma without changing the table pack format; `wurda-lexicon-builder` will map `-s` root nouns to `noun.root.s` in `SF-381`.
+- **Spec section**: Classes and Stems (`docs/spec.md` lines 105, 164-170)
 - **PR**: `wurda-morphology#6` (`SF-370`)
 
 ## `ja`-stem junction rules anchored on `+`

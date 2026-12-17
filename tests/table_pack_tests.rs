@@ -97,17 +97,13 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
         }]
     );
 
-    let root_cls = morph.class("gem-pro", "noun.root").expect("noun.root");
-    assert_eq!(
-        root_cls.slots[0].endings,
-        vec![Ending {
-            text: "s".to_string(),
-            source: Some(
-                "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:389"
-                    .to_string()
-            ),
-        }]
-    );
+    let root_z = morph.class("gem-pro", "noun.root").expect("noun.root");
+    assert_eq!(root_z.lemma_ending.as_deref(), Some("z"));
+    assert_eq!(root_z.slots[0].endings[0].text, "z");
+
+    let root_s = morph.class("gem-pro", "noun.root.s").expect("noun.root.s");
+    assert_eq!(root_s.lemma_ending.as_deref(), Some("s"));
+    assert_eq!(root_s.slots[0].endings[0].text, "s");
 
     let i_fem = morph.class("gem-pro", "noun.i.f").expect("noun.i.f");
     assert_eq!(i_fem.slots.len(), 12);

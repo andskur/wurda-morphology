@@ -79,12 +79,22 @@ root_cons = [w for w in untagged_nouns if w not in mann and w not in nd and w no
 
 - **`mann-` and compounds (10, require irregular/per-lemma overrides in SF-370)**:
   `Alamann-`, `akramann-`, `alamann-`, `harjamann-`, `mann-` (tagged `Proto-Germanic irregular nouns`), `markōmann-`, `nurþramann-`, `skipamann-`, `wardamann-`, `wīgamann-`.
-- **`nd`-stem nouns (4, mapped to `noun.root` or `nd` overrides in SF-370)**:
+- **`nd`-stem nouns (4, mapped to `noun.root` for regular `-z` stems, or `SF-380` overrides)**:
   `fijandz`, `frijōndz`, `wisundz`, `þrōwōndz`.
-- **Irregular, heteroclitic, or defective untagged nouns (11, require per-lemma overrides or review in SF-370)**:
-  `aigin`, `aiz`, `alu`, `berô`, `fōr` (3 `gem-decl-noun` templates), `gǭ`, `ili`, `kōz`, `mili`, `sūz` (tagged `Proto-Germanic irregular nouns`), `watōr`.
-- **Root / consonant-stem nouns (48, mapped to `noun.root`)**:
-  `aiks`, `albits`, `alhs`, `anadz`, `arwīts`, `asunz`, `austrōmēnōþs`, `bragz`, `brusts`, `brōks`, `burgz`, `bōks`, `drōhs`, `dungz`, `durz`, `erþaburgz`, `erþōhnuts`, `furhs`, `fōts`, `gaits`, `gans`, `harbistamēnōþs`, `hnits`, `hnuts`, `ibahs`, `jehwlamēnōþs`, `lūs`, `magaþs`, `meluks`, `metaþs`, `midjanahts`, `mēnōþs`, `mūs`, `nahts`, `rīks`, `skelduburgz`, `spurdz`, `stuþs`, `sulhs`, `tanþs`, `turbz`, `walhahnuts`, `wrōts`, `wīks`, `wītwōdz`, `þeuhabrōks`, `þrūhs`, `ēbanþs`.
+- **Irregular, heteroclitic, `s`-final, or consonant-alternating untagged nouns (14, require per-lemma `stems.set` / form overrides in SF-380)**:
+  - `s`-final roots (3, stem ends in `-s` with zero nominative suffix): `gans`, `lūs`, `mūs`.
+  - Irregular / heteroclitic / consonant-alternating (11): `aigin`, `aiz`, `alu`, `berô`, `fōr` (3 `gem-decl-noun` templates), `gǭ`, `ili`, `kōz`, `mili`, `sūz` (tagged `Proto-Germanic irregular nouns`), `watōr`.
+- **Root / consonant-stem nouns (45 regular `-z` / `-s` stems, plus `asunz`, `metaþs`, `stuþs`, `tanþs`, `wrōts`, `ēbanþs` with stem-internal alternations)**:
+  - `-z` root nouns (`noun.root`): `anadz`, `asunz` (stem alternation), `bragz`, `burgz`, `dungz`, `durz`, `erþaburgz`, `skelduburgz`, `spurdz`, `turbz`, `wītwōdz`.
+  - `-s` root nouns (`noun.root.s`): `aiks`, `albits`, `alhs`, `arwīts`, `austrōmēnōþs`, `brusts`, `brōks`, `bōks`, `drōhs`, `erþōhnuts`, `furhs`, `fōts`, `gaits`, `harbistamēnōþs`, `hnits`, `hnuts`, `ibahs`, `jehwlamēnōþs`, `magaþs`, `meluks`, `metaþs` (Verner alternation), `midjanahts`, `mēnōþs`, `nahts`, `rīks`, `stuþs` (Verner alternation), `sulhs`, `tanþs` (ablaut), `walhahnuts`, `wrōts` (ablaut), `wīks`, `þeuhabrōks`, `þrūhs`, `ēbanþs` (ablaut).
+
+## Pending Acceptance and SF-380 Overrides (Parked on SF-426)
+
+Open linguistic differences identified during `SF-370` are kept out of `data/gem-pro/accepted.toml` until reviewed by a human reviewer (parked on `SF-426`):
+
+1. **Light `i`-stem `Gen Plur` (`-ijǫ̂` vs `-jǫ̂`)**: `winiz` (`winjǫ̂`) and `mari` (`marjǫ̂`) show `-jǫ̂` in Wiktionary while other light `i`-stems (`hugiz` -> `hugijǫ̂`) keep `-ijǫ̂`. Deferred to `SF-374` / `SF-376` and parked for review in `SF-426`.
+2. **`s`-final root nouns (`gans`, `lūs`, `mūs`)**: Stem ends in `-s` with zero nominative suffix (`Voc Sing` = `gans`, `lūs`, `mūs`; `Nom Plur` = `gansiz`, `lūsiz`, `mūsiz`). Stripping `-s` in `noun.root.s` would break all oblique slots; requires per-lemma `stems.set` overrides in `SF-380` (curated lexicon data).
+3. **Ablaut / Verner / irregular root nouns (`aiz`, `asunz`, `metaþs`, `stuþs`, `tanþs`, `wrōts`, `ēbanþs`, `kōz`, `sūz`, `mann-` compounds, heteroclitics)**: Require per-lemma stem or paradigm overrides in `SF-380`.
 
 ### Adjectives, Determiners, Numerals (`pos = "adj"`, `"det"`, `"num"`)
 

@@ -432,13 +432,33 @@ source = "wiktionary:gem-decl-noun"
 [[class]]
 id = "noun.root"
 pos = "NOUN"
-stem = { strip_any = ["z", "s"] }
+lemma_ending = "z"
+stem = { strip = "z" }
 source = "wiktionary:gem-decl-noun"
 
 [class.slots]
-"Case=Nom|Number=Sing" = [
-  { text = "s", source = "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:389" },
-]
+"Case=Nom|Number=Sing" = ["z"]
+"Case=Nom|Number=Plur" = ["iz"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Voc|Number=Plur" = ["iz"]
+"Case=Acc|Number=Sing" = ["ų"]
+"Case=Acc|Number=Plur" = ["unz"]
+"Case=Gen|Number=Sing" = ["iz"]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["i"]
+"Case=Dat|Number=Plur" = ["umaz"]
+"Case=Ins|Number=Sing" = ["ē"]
+"Case=Ins|Number=Plur" = ["umiz"]
+
+[[class]]
+id = "noun.root.s"
+pos = "NOUN"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
 "Case=Nom|Number=Plur" = ["iz"]
 "Case=Voc|Number=Sing" = [""]
 "Case=Voc|Number=Plur" = ["iz"]
