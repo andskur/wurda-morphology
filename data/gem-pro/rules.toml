@@ -1,0 +1,17 @@
+format_version = 1
+language = "gem-pro"
+
+# Consonant inventory per Wiktionary Appendix:Proto-Germanic notation (`wiktionary:Appendix:Proto-Germanic`).
+[classes]
+C = ["b", "d", "f", "g", "h", "k", "l", "m", "n", "p", "r", "s", "t", "w", "þ", "z"]
+
+[[rule]]
+id = "gem.raise-e"
+description = "Raise stem vowel e to i when the next syllable contains i, i-long, or j."
+match = "e"
+left_context = ""
+right_context = "@C* [iīj]"
+action = { replace = "i" }
+mode = "variant"
+sources = ["wiktionary:Appendix:Proto-Germanic", "wiktionary:swirdis", "Ringe 2017"]
+examples = ["swirdis", "birizi", "biridi"]

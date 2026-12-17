@@ -1,0 +1,51 @@
+format_version = 1
+language = "gem-pro"
+
+[[class]]
+id = "adj.a"
+pos = "ADJ"
+lemma_ending = "az"
+stem = { strip = "az" }
+source = "wiktionary:gem-decl-adj"
+
+[[class]]
+id = "adj.ja"
+pos = "ADJ"
+lemma_ending = "jaz"
+stem = { strip = "jaz" }
+source = "wiktionary:gem-decl-adj"
+
+[[class]]
+id = "adj.wa"
+pos = "ADJ"
+lemma_ending = "az"
+stem = { strip = "az" }
+source = "wiktionary:gem-decl-adj"
+
+[[class]]
+id = "adj.i"
+pos = "ADJ"
+lemma_ending = "iz"
+stem = { strip = "iz" }
+source = "wiktionary:gem-decl-adj"
+
+[[class]]
+id = "adj.u"
+pos = "ADJ"
+lemma_ending = "uz"
+stem = { strip = "uz" }
+source = "wiktionary:gem-decl-adj"
+
+[[class]]
+id = "adj.n"
+pos = "ADJ"
+lemma_ending = "ô"
+stem = { strip = "ô" }
+source = "wiktionary:gem-decl-adj"
+
+[[class]]
+id = "adj.in"
+pos = "ADJ"
+lemma_ending = "ô"
+stem = { strip = "ô" }
+source = "wiktionary:gem-decl-adj"

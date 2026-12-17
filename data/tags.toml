@@ -1,0 +1,270 @@
+format_version = 1
+
+# table-tags (5381), class (5215), and inflection-template (4853) are metadata rows per docs/spec.md.
+# alternative (657), canonical (20), and error-unrecognized-form (5) are non-slot tags observed in the
+# 2026-10-01 Kaikki Proto-Germanic extract (see docs/class-census.md).
+ignored_wiktionary_tags = [
+  "table-tags",
+  "class",
+  "inflection-template",
+  "alternative",
+  "canonical",
+  "error-unrecognized-form",
+]
+
+[[feature]]
+id = "Case"
+local = false
+
+[[feature.value]]
+id = "Nom"
+wiktionary = ["nominative"]
+
+[[feature.value]]
+id = "Voc"
+wiktionary = ["vocative"]
+
+[[feature.value]]
+id = "Acc"
+wiktionary = ["accusative"]
+
+[[feature.value]]
+id = "Gen"
+wiktionary = ["genitive"]
+
+[[feature.value]]
+id = "Dat"
+wiktionary = ["dative"]
+
+[[feature.value]]
+id = "Ins"
+wiktionary = ["instrumental"]
+
+[[feature]]
+id = "Degree"
+local = false
+
+[[feature.value]]
+id = "Pos"
+wiktionary = ["positive"]
+
+[[feature.value]]
+id = "Cmp"
+wiktionary = ["comparative"]
+
+[[feature.value]]
+id = "Sup"
+wiktionary = ["superlative"]
+
+[[feature]]
+id = "Gender"
+local = false
+
+[[feature.value]]
+id = "Masc"
+wiktionary = ["masculine"]
+
+[[feature.value]]
+id = "Fem"
+wiktionary = ["feminine"]
+
+[[feature.value]]
+id = "Neut"
+wiktionary = ["neuter"]
+
+[[feature]]
+id = "Mood"
+local = false
+
+[[feature.value]]
+id = "Ind"
+wiktionary = ["indicative"]
+
+[[feature.value]]
+id = "Sub"
+wiktionary = ["subjunctive"]
+
+[[feature.value]]
+id = "Imp"
+wiktionary = ["imperative"]
+
+[[feature]]
+id = "Number"
+local = false
+
+[[feature.value]]
+id = "Sing"
+wiktionary = ["singular"]
+
+[[feature.value]]
+id = "Dual"
+wiktionary = ["dual"]
+
+[[feature.value]]
+id = "Plur"
+wiktionary = ["plural"]
+
+[[feature]]
+id = "Person"
+local = false
+
+[[feature.value]]
+id = "1"
+wiktionary = ["first-person"]
+
+[[feature.value]]
+id = "2"
+wiktionary = ["second-person"]
+
+[[feature.value]]
+id = "3"
+wiktionary = ["third-person"]
+
+[[feature]]
+id = "Strength"
+local = true
+
+[[feature.value]]
+id = "Strong"
+wiktionary = ["strong"]
+
+[[feature.value]]
+id = "Weak"
+wiktionary = ["weak"]
+
+[[feature]]
+id = "Tense"
+local = false
+
+[[feature.value]]
+id = "Pres"
+wiktionary = ["present"]
+
+[[feature.value]]
+id = "Past"
+wiktionary = ["past"]
+
+[[feature]]
+id = "VerbForm"
+local = false
+
+# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki; to be confirmed in SF-372.
+[[feature.value]]
+id = "Fin"
+implied = true
+wiktionary = []
+
+[[feature.value]]
+id = "Inf"
+wiktionary = ["infinitive"]
+
+[[feature.value]]
+id = "Part"
+wiktionary = ["participle"]
+
+[[feature]]
+id = "Voice"
+local = false
+
+[[feature.value]]
+id = "Act"
+wiktionary = ["active"]
+
+[[feature.value]]
+id = "Pass"
+wiktionary = ["passive"]
+
+[slot_order]
+NOUN = [
+  "Case=Nom|Number=Sing",
+  "Case=Nom|Number=Plur",
+  "Case=Voc|Number=Sing",
+  "Case=Voc|Number=Plur",
+  "Case=Acc|Number=Sing",
+  "Case=Acc|Number=Plur",
+  "Case=Gen|Number=Sing",
+  "Case=Gen|Number=Plur",
+  "Case=Dat|Number=Sing",
+  "Case=Dat|Number=Plur",
+  "Case=Ins|Number=Sing",
+  "Case=Ins|Number=Plur",
+]
+
+# Provisional ADJ slot order for SF-369; Degree=Pos/Cmp/Sup and full case/gender slots will be finalized in SF-371 against Wiktionary.
+ADJ = [
+  "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong",
+  "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong",
+  "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong",
+  "Case=Nom|Gender=Masc|Number=Sing|Strength=Weak",
+  "Case=Nom|Gender=Fem|Number=Sing|Strength=Weak",
+  "Case=Nom|Gender=Neut|Number=Sing|Strength=Weak",
+]
+
+VERB = [
+  "VerbForm=Inf",
+  "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Imp|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Imp|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Imp|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+  "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+  "Tense=Pres|VerbForm=Part",
+  "Tense=Past|VerbForm=Part",
+]
+
+# Provisional PRON slot order for SF-369; Gender and Voc for demonstratives will be finalized in SF-373 against Wiktionary.
+PRON = [
+  "Case=Nom|Number=Sing",
+  "Case=Acc|Number=Sing",
+  "Case=Gen|Number=Sing",
+  "Case=Dat|Number=Sing",
+  "Case=Ins|Number=Sing",
+  "Case=Nom|Number=Plur",
+  "Case=Acc|Number=Plur",
+  "Case=Gen|Number=Plur",
+  "Case=Dat|Number=Plur",
+]

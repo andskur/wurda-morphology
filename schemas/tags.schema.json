@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wurda.dev/schemas/morphology/tags.schema.json",
+  "title": "Wurda Morphology Tag Set",
+  "type": "object",
+  "required": ["format_version", "feature", "slot_order"],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "ignored_wiktionary_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "feature": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "value"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "Case",
+              "Degree",
+              "Gender",
+              "Mood",
+              "Number",
+              "Person",
+              "Strength",
+              "Tense",
+              "VerbForm",
+              "Voice"
+            ]
+          },
+          "local": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "wiktionary"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "implied": {
+                  "type": "boolean"
+                },
+                "wiktionary": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "slot_order": {
+      "type": "object",
+      "required": ["NOUN", "ADJ", "VERB", "PRON"],
+      "additionalProperties": false,
+      "properties": {
+        "NOUN": { "$ref": "#/$defs/slotList" },
+        "ADJ": { "$ref": "#/$defs/slotList" },
+        "VERB": { "$ref": "#/$defs/slotList" },
+        "PRON": { "$ref": "#/$defs/slotList" }
+      }
+    }
+  },
+  "$defs": {
+    "slotList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z]+=[A-Za-z0-9]+(\\|[A-Za-z]+=[A-Za-z0-9]+)*$"
+      }
+    }
+  }
+}

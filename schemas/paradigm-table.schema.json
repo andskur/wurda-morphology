@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wurda.dev/schemas/morphology/paradigm-table.schema.json",
+  "title": "Wurda Morphology Paradigm Table",
+  "type": "object",
+  "required": ["format_version", "language", "class"],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[a-z0-9]{2,8})*$"
+    },
+    "class": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "pos", "stem", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$"
+          },
+          "pos": {
+            "type": "string",
+            "enum": ["NOUN", "ADJ", "VERB", "PRON"]
+          },
+          "gender": {
+            "type": "string",
+            "enum": ["Masc", "Fem", "Neut"]
+          },
+          "lemma_ending": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subclasses": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "stem": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["strip"],
+                "additionalProperties": false,
+                "properties": {
+                  "strip": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": ["strip_any"],
+                "additionalProperties": false,
+                "properties": {
+                  "strip_any": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": ["principal_parts"],
+                "additionalProperties": false,
+                "properties": {
+                  "principal_parts": {
+                    "type": "integer",
+                    "enum": [3, 4]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": ["full_override"],
+                "additionalProperties": false,
+                "properties": {
+                  "full_override": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$"
+            }
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slots": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[A-Za-z]+=[A-Za-z0-9]+(\\|[A-Za-z]+=[A-Za-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "required": ["text", "source"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

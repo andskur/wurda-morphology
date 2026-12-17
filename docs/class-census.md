@@ -1,0 +1,158 @@
+# Proto-Germanic Class Census (2026-10-01 Extract)
+
+## Source and Method
+
+- **Extract file**: `gem-pro-2026-10-01.jsonl` (5764 total entries: 5310 counted entries with an inflection template or class tag, plus 454 skipped entries with neither)
+- **SHA-256**: `6c077b266f5f9525e77803862c851be1493984c8f1e4d662a0ad767f9a42e236`
+- **Query used**:
+
+```python
+import json
+from collections import Counter, defaultdict
+
+total = 0
+skipped_by_pos = Counter()
+pair_counts = Counter()
+pos_pair_counts = defaultdict(Counter)
+untagged_nouns = []
+
+with open("gem-pro-2026-10-01.jsonl", "r", encoding="utf-8") as f:
+    for line in f:
+        total += 1
+        obj = json.loads(line)
+        pos = obj.get("pos", "")
+        tpls = [t.get("name", "") for t in obj.get("inflection_templates", [])]
+        cls_tags = [fm.get("form", "") for fm in obj.get("forms", []) if "class" in fm.get("tags", [])]
+        if not tpls and not cls_tags:
+            skipped_by_pos[pos] += 1
+            continue
+        tpl_key = ",".join(sorted(set(tpls))) if tpls else "(none)"
+        cls_key = ",".join(sorted(set(cls_tags))) if cls_tags else "(none)"
+        pair_counts[(tpl_key, cls_key)] += 1
+        pos_pair_counts[pos][(tpl_key, cls_key)] += 1
+        if pos == "noun" and "gem-decl-noun" in tpls and not cls_tags:
+            untagged_nouns.append(obj.get("word", ""))
+```
+
+### Skipped Entries Breakdown (454 entries)
+
+454 entries in the extract carry neither `inflection_templates` nor a `class` tag (uninflected parts of speech or stub entries):
+`adv` (98), `verb` (68), `noun` (55), `pron` (40), `suffix` (32), `num` (29), `prep` (28), `prefix` (25), `adj` (25), `conj` (15), `det` (15), `particle` (12), `name` (9), `intj` (3).
+Counted (5310) + skipped (454) = 5764 total entries.
+
+## Exact `(template, class)` Counts and Mappings
+
+### Nouns (`pos = "noun"`)
+
+| Template | Class tag | Count | Wurda class mapping |
+| --- | --- | --- | --- |
+| `gem-decl-noun` | `a-stem` | 976 | `noun.a.m` / `noun.a.n` (by gender) |
+| `gem-decl-noun` | `ō-stem` | 350 | `noun.o.f` |
+| `gem-decl-noun` | `an-stem` | 294 | `noun.an.m` / `noun.an.n` (by gender) |
+| `gem-decl-noun` | `i-stem` | 279 | `noun.i.m` / `noun.i.f` / `noun.i.n` (by gender) |
+| `gem-decl-noun` | `ōn-stem` | 170 | `noun.on.f` |
+| `gem-decl-noun` | `ja-stem` | 140 | `noun.ja.m` / `noun.ja.n` (by gender) |
+| `gem-decl-noun` | `u-stem` | 124 | `noun.u.m` / `noun.u.f` / `noun.u.n` (by gender) |
+| `gem-decl-noun` | `(none)` | 73 | `noun.root` and per-lemma overrides (detailed below) |
+| `gem-decl-noun` | `īn-stem` | 54 | `noun.in.f` |
+| `gem-decl-noun` | `z-stem` | 35 | `noun.z.n` |
+| `gem-decl-noun` | `ī/jō-stem` | 22 | `noun.i-jo.f` |
+| `gem-decl-noun` | `r-stem` | 7 | `noun.r` |
+| `gem-decl-noun` | `on-stem` | 2 | `noun.on.f` (un-macroned spelling variant in `bijǭ`, `rīgǭ`) |
+| `gem-decl-noun` | `a-stem,an-stem` | 2 | dual-inflection entries mapped per gender/stem |
+| `gem-conj-wk1` | `1` | 1 | `kambijaną` (miscategorized verb entry in extract) |
+
+Conditional spec rows omitted: `wa-stem` (0 entries) and `nd-stem` (0 class tags; `nd`-nouns appear in the untagged `gem-decl-noun` set below). `noun.wa.m`, `noun.wa.n`, and `noun.nd.m` are omitted per `docs/spec.md`.
+
+#### Classification of the 73 Untagged `gem-decl-noun` Nouns
+
+Python classification over `untagged_nouns` (`73` total = `10 + 4 + 11 + 48`):
+
+```python
+mann = [w for w in untagged_nouns if w.lower().endswith("mann-")]
+nd = [w for w in untagged_nouns if w.endswith(("ndz", "ndþs"))]
+other_irreg = [w for w in untagged_nouns if w in {
+    "aigin", "aiz", "alu", "berô", "fōr", "gǭ", "ili", "kōz", "mili", "sūz", "watōr"
+}]
+root_cons = [w for w in untagged_nouns if w not in mann and w not in nd and w not in other_irreg]
+```
+
+- **`mann-` and compounds (10, require irregular/per-lemma overrides in SF-370)**:
+  `Alamann-`, `akramann-`, `alamann-`, `harjamann-`, `mann-` (tagged `Proto-Germanic irregular nouns`), `markōmann-`, `nurþramann-`, `skipamann-`, `wardamann-`, `wīgamann-`.
+- **`nd`-stem nouns (4, mapped to `noun.root` or `nd` overrides in SF-370)**:
+  `fijandz`, `frijōndz`, `wisundz`, `þrōwōndz`.
+- **Irregular, heteroclitic, or defective untagged nouns (11, require per-lemma overrides or review in SF-370)**:
+  `aigin`, `aiz`, `alu`, `berô`, `fōr` (3 `gem-decl-noun` templates), `gǭ`, `ili`, `kōz`, `mili`, `sūz` (tagged `Proto-Germanic irregular nouns`), `watōr`.
+- **Root / consonant-stem nouns (48, mapped to `noun.root`)**:
+  `aiks`, `albits`, `alhs`, `anadz`, `arwīts`, `asunz`, `austrōmēnōþs`, `bragz`, `brusts`, `brōks`, `burgz`, `bōks`, `drōhs`, `dungz`, `durz`, `erþaburgz`, `erþōhnuts`, `furhs`, `fōts`, `gaits`, `gans`, `harbistamēnōþs`, `hnits`, `hnuts`, `ibahs`, `jehwlamēnōþs`, `lūs`, `magaþs`, `meluks`, `metaþs`, `midjanahts`, `mēnōþs`, `mūs`, `nahts`, `rīks`, `skelduburgz`, `spurdz`, `stuþs`, `sulhs`, `tanþs`, `turbz`, `walhahnuts`, `wrōts`, `wīks`, `wītwōdz`, `þeuhabrōks`, `þrūhs`, `ēbanþs`.
+
+### Adjectives, Determiners, Numerals (`pos = "adj"`, `"det"`, `"num"`)
+
+Note on spec vs extract: `docs/spec.md` lists Wiktionary templates `gem-decl-adj-a`, `gem-decl-adj-i`, `gem-decl-adj-u`, `gem-decl-adj-n`, and `gem-decl-adj-in` in its Classes table, but none of those split template names appear in the 2026-10-01 extract. Instead, Wiktionary uses the single template `gem-decl-adj` combined with a `class` form tag (`a-stem`, `i-stem`, `ja-stem`, `u-stem`), while `an/īn-stem` (27) and `n-stem` (3) adjectives carry a `class` tag with no inflection template. Flagged for spec Classes table update.
+
+| POS | Template | Class tag | Count | Wurda class mapping |
+| --- | --- | --- | --- | --- |
+| `adj` | `(none)` | `a-stem` | 412 | `adj.a` (headword/form tag only; no inflection template in extract) |
+| `adj` | `gem-decl-adj` | `a-stem` | 160 | `adj.a` |
+| `adj` | `gem-decl-adj` | `i-stem` | 84 | `adj.i` |
+| `adj` | `(none)` | `ja-stem` | 36 | `adj.ja` |
+| `adj` | `gem-decl-adj` | `u-stem` | 32 | `adj.u` |
+| `adj` | `(none)` | `an/īn-stem` | 27 | `adj.in` / `adj.n` (weak-only; finalized in SF-371) |
+| `adj` | `gem-decl-adj` | `ja-stem` | 26 | `adj.ja` |
+| `adj` | `(none)` | `n-stem` | 3 | `adj.n` (`alþizô`, `flaizô`, `tehswô`) |
+| `adj` | `(none)` | `u-stem` | 2 | `adj.u` |
+| `adj` | `(none)` | `i-stem` | 2 | `adj.i` |
+| `adj` | `gem-decl-noun` | `a-stem` | 1 | anomalous noun-templated adjective entry |
+| `adj` | `(none)` | `a-stem,ja-stem` | 1 | dual-tagged adjective entry |
+| `det` | `gem-decl-adj` | `a-stem` | 11 | `adj.a` / `pron.full` (SF-373) |
+| `det` | `(none)` | `a-stem` | 5 | determiner headword-only |
+| `det` | `gem-decl-adj` | `ja-stem` | 2 | `adj.ja` / `pron.full` (SF-373) |
+| `num` | `gem-decl-adj` | `a-stem` | 2 | `adj.a` / `pron.full` (SF-373) |
+
+### Verbs (`pos = "verb"`)
+
+| Template | Class tag | Count | Wurda class mapping |
+| --- | --- | --- | --- |
+| `gem-conj-wk1` | `1` | 642 | `verb.wk.1` |
+| `gem-conj-wk2` | `2` | 443 | `verb.wk.2` |
+| `gem-conj-st` | `3` | 141 | `verb.st.3` |
+| `gem-conj-st` | `1` | 103 | `verb.st.1` |
+| `gem-conj-st` | `2` | 93 | `verb.st.2` |
+| `gem-conj-wk3` | `3` | 79 | `verb.wk.3` |
+| `gem-conj-st` | `5` | 55 | `verb.st.5` |
+| `gem-conj-st` | `6` | 44 | `verb.st.6` |
+| `gem-conj-st` | `4` | 34 | `verb.st.4` |
+| `gem-conj-wk1-j` | `1 j-present` | 28 | flagged for spec update (not yet in `verbs.toml`) |
+| `gem-conj-st` | `7c` | 24 | `verb.st.7` (subclass `7c`) |
+| `gem-conj-st` | `7d` | 24 | `verb.st.7` (subclass `7d`) |
+| `gem-conj-wk4` | `4` | 22 | `verb.wk.4` |
+| `gem-conj-st-j` | `6 j-present` | 18 | `verb.st-j.6` |
+| `gem-conj-pp` | `(none)` | 15 | `verb.pp` |
+| `gem-conj-st` | `7e` | 14 | `verb.st.7` (subclass `7e`) |
+| `gem-conj-st` | `7a` | 12 | `verb.st.7` (subclass `7a`) |
+| `gem-conj-irreg` | `(none)` | 7 | `verb.irreg` |
+| `gem-conj-st` | `7b` | 7 | `verb.st.7` (subclass `7b`) |
+| `gem-conj-st-j` | `5 j-present` | 7 | `verb.st-j.5` |
+| `gem-conj-wk3-j` | `3 j-present` | 7 | flagged for spec update (not yet in `verbs.toml`) |
+| `gem-conj-wk-nosuff` | `(none)` | 3 | flagged for spec update (`bringaną`, `brūkaną`, `būaną`; not yet in `verbs.toml`) |
+| `(none)` | `a-stem` | 2 | participial entries under `verb` POS (`buranaz`, `witōdaz`) |
+| `gem-conj-pp,gem-conj-st` | `(none)` | 1 | dual-template verb entry |
+| `gem-conj-st-j` | `7 j-present` | 1 | `verb.st-j.7` |
+| `gem-conj-st` | `7` | 1 | `verb.st.7` |
+| `gem-conj-st,gem-conj-wk4` | `3,4` | 1 | dual-template verb entry |
+| `gem-conj-irreg,gem-conj-st` | `7c` | 1 | dual-template verb entry |
+| `gem-conj-st-j,gem-conj-wk1` | `1,7 j-present` | 1 | dual-template verb entry |
+
+### Pronouns, Names, and Suffixes (`pos = "pron"`, `"name"`, `"suffix"`)
+
+| POS | Template | Class tag | Count | Notes |
+| --- | --- | --- | --- | --- |
+| `pron` | `gem-decl-num-pron,gem-decl-pron-hwaz` | `(none)` | 1 | `hwaz` (`pron.full`, SF-373) |
+| `pron` | `(none)` | `a-stem` | 1 | headword-tagged pronoun |
+| `name` | `gem-decl-noun` | `a-stem` / `u-stem` / `i-stem` / `ja-stem` / `ō-stem` / `an-stem` / `ōn-stem` / `ī/jō-stem` / `(none)` | 104 | 47 `a-stem`, 12 `u-stem`, 12 `(none)`, 9 `i-stem`, 8 `ja-stem`, 8 `ō-stem`, 5 `an-stem`, 2 `ōn-stem`, 1 `ī/jō-stem`; share noun stem classes |
+| `suffix` | `gem-decl-noun` / `gem-decl-adj` / `gem-conj-wk*` / `(none)` | various | 39 | 23 `gem-decl-noun`, 8 `gem-decl-adj`, 3 `gem-conj-*`, 5 `(none)` headword-tagged entries |
+
+## Non-slot Form Tags Observed
+
+- Metadata tags ignored per `docs/spec.md`: `table-tags` (5381), `class` (5215), `inflection-template` (4853).
+- Additional non-slot annotation tags observed in `forms`: `alternative` (657), `canonical` (20), `error-unrecognized-form` (5).
