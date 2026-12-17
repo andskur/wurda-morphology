@@ -1,6 +1,6 @@
 use wurda_morphology::tablepack::encode_table_pack;
 use wurda_morphology::{
-    ClassInfo, LanguageTable, Morphology, PartOfSpeech, RuleAction, StemRule, TablePackPayload,
+    ClassInfo, GenerateRequest, LanguageTable, Morphology, Origin, PartOfSpeech, TablePackPayload,
 };
 
 fn expected_adj_slots(include_strong: bool, include_degree: bool) -> Vec<String> {
@@ -28,72 +28,35 @@ fn expected_adj_slots(include_strong: bool, include_degree: bool) -> Vec<String>
     slots
 }
 
-fn strip_stem<'a>(lemma: &'a str, stem: &StemRule) -> &'a str {
-    match stem {
-        StemRule::Strip { strip } => lemma
-            .strip_suffix(strip.as_str())
-            .expect("lemma must match stem.strip"),
-        other => panic!("unexpected adjective stem rule {other:?}"),
-    }
-}
-
-/// Temporary SF-371 stand-in helper simulating stem extraction, slot ending concatenation,
-/// and the declared `ja`-stem junction rules (`gem.sievers-ij`, `gem.vocalize-ji`).
-/// Limitations of this temporary stand-in: each rule rewrites only its first match (`find`)
-/// rather than iterating or handling overlapping matches.
-/// All reference paradigms below must be re-run through `Morphology::generate()` in SF-374.
+/// Executes `Morphology::generate` for a reference adjective class.
 fn build_adj_slot_forms(
     morph: &Morphology,
     class: &ClassInfo,
     lemma: &str,
 ) -> Vec<(String, Vec<String>)> {
-    let rules = morph.rules("gem-pro").expect("gem-pro rules");
-    let rule_classes = morph.rule_classes("gem-pro").expect("gem-pro rule_classes");
-    let c_class = rule_classes.get("C").expect("@C rule class");
-    let stem = strip_stem(lemma, &class.stem);
+    let paradigm = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma,
+            class: &class.id,
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("generate adjective paradigm");
 
-    class
-        .slots
-        .iter()
-        .map(|cs| {
-            assert!(!cs.endings.is_empty());
-            let mut forms = Vec::new();
-            for ending in &cs.endings {
-                let mut joined = format!("{stem}+{}", ending.text);
-                for rule_id in &class.rules {
-                    let rule = rules
-                        .iter()
-                        .find(|r| r.id == *rule_id)
-                        .expect("declared rule must exist");
-                    match rule.id.as_str() {
-                        "gem.sievers-ij" => {
-                            let RuleAction::Replace { replace } = &rule.action;
-                            if let Some(pos) = joined.find(&rule.match_pattern) {
-                                joined.replace_range(pos..pos + rule.match_pattern.len(), replace);
-                            }
-                        }
-                        "gem.vocalize-ji" => {
-                            let RuleAction::Replace { replace } = &rule.action;
-                            if let Some(pos) = joined.find(&rule.match_pattern) {
-                                let prev = joined[..pos].chars().next_back();
-                                if prev.is_some_and(|ch| {
-                                    let mut buf = [0u8; 4];
-                                    let s: &str = ch.encode_utf8(&mut buf);
-                                    c_class.iter().any(|c| c == s)
-                                }) {
-                                    joined.replace_range(
-                                        pos..pos + rule.match_pattern.len(),
-                                        replace,
-                                    );
-                                }
-                            }
-                        }
-                        other => panic!("unexpected rule {other}"),
-                    }
-                }
-                forms.push(joined.replace('+', ""));
-            }
-            (cs.slot.to_string(), forms)
+    paradigm
+        .rows
+        .into_iter()
+        .map(|row| {
+            assert!(
+                row.forms.iter().all(|f| f.origin == Origin::Generated),
+                "expected Origin::Generated for {lemma}"
+            );
+            (
+                row.slot.to_string(),
+                row.forms.into_iter().map(|f| f.text).collect(),
+            )
         })
         .collect()
 }
@@ -171,7 +134,7 @@ fn all_seven_adjective_classes_load_from_builtin_and_runtime_pack() {
             accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
         }],
     };
-    let bytes = encode_table_pack("2026.12.5", &payload).expect("encode");
+    let bytes = encode_table_pack("2026.12.6", &payload).expect("encode");
     let runtime = Morphology::from_table_pack(&bytes).expect("decode");
 
     let adj_classes: Vec<&ClassInfo> = runtime
@@ -209,7 +172,6 @@ fn all_seven_adjective_classes_load_from_builtin_and_runtime_pack() {
 fn adjective_classes_match_reference_paradigms() {
     let morph = Morphology::builtin();
 
-    // To be re-run through Morphology::generate() in SF-374.
     // 1. adj.a: ainaburanaz (all 60 attested positive slots), plus mikilaz and langaz.
     // Sources:
     // - wiktionary:Reconstruction:Proto-Germanic/ainaburanaz (unified gem-decl-adj: all 60 positive

@@ -2,8 +2,8 @@ use std::collections::BTreeMap;
 
 use wurda_morphology::tablepack::encode_table_pack;
 use wurda_morphology::{
-    Form, LanguageTable, Morphology, Origin, Override, Paradigm, PartOfSpeech, Row, Slot, StemRule,
-    TablePackPayload,
+    Form, GenerateRequest, LanguageTable, Morphology, Origin, Override, Paradigm, PartOfSpeech,
+    Row, Slot, StemRule, TablePackPayload,
 };
 
 const PRONOUN_FIXTURE: &str = include_str!("fixtures/gem-pro-pronoun-paradigms.tsv");
@@ -48,13 +48,8 @@ fn load_fixture() -> BTreeMap<&'static str, Vec<FixtureRow<'static>>> {
 
 /// Builds `Override::Full` from the committed provenance-attributed fixture and verifies:
 /// 1. Every slot exists in `slot_order.PRON` in canonical monotonic order.
-/// 2. `Override::Full` and `Paradigm` roundtrip cleanly through `postcard`.
-/// 3. The decoded forms match the committed provenance fixture row-for-row.
-///
-/// Scope note: SF-373 validates `pron.full`, the 50-slot `slot_order.PRON` shape/order, and
-/// `Override::Full` serialization against these sourced tables. `SF-374` owns running them
-/// through `Morphology::generate()`, and `SF-436` populates them as `overrides.set`
-/// (`kind = "full"`) YAML entries in `wurda-lexicon-data`.
+/// 2. `Override::Full` and generated `Paradigm` roundtrip cleanly through `postcard`.
+/// 3. `Morphology::generate` output matches the committed provenance fixture row-for-row.
 fn assert_override_matches_fixture<'a>(
     morph: &Morphology,
     fixture: &'a BTreeMap<&'static str, Vec<FixtureRow<'static>>>,
@@ -128,17 +123,26 @@ fn assert_override_matches_fixture<'a>(
     let decoded: Override = postcard::from_bytes(&encoded).expect("deserialize Override::Full");
     assert_eq!(decoded, ov, "roundtrip mismatch for {lemma}");
 
-    let Override::Full { rows } = decoded else {
-        panic!("expected Override::Full for {lemma}");
-    };
-    let paradigm = Paradigm {
-        lemma: lemma.to_string(),
-        class: "pron.full".to_string(),
-        table_version: morph.table_pack_version().to_string(),
-        rows,
-    };
+    let paradigm = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma,
+            class: "pron.full",
+            gender: None,
+            stems: None,
+            overrides: &[decoded],
+        })
+        .expect("generate pron.full paradigm");
     let p_bytes = postcard::to_allocvec(&paradigm).expect("serialize Paradigm");
     let p_decoded: Paradigm = postcard::from_bytes(&p_bytes).expect("deserialize Paradigm");
+    assert_eq!(
+        p_decoded, paradigm,
+        "Paradigm roundtrip mismatch for {lemma}"
+    );
+
+    assert_eq!(p_decoded.lemma, lemma);
+    assert_eq!(p_decoded.class, "pron.full");
+    assert_eq!(p_decoded.table_version, morph.table_pack_version());
     assert_eq!(p_decoded.rows.len(), expected_rows.len());
 
     for (row, expected) in p_decoded.rows.iter().zip(expected_rows.iter()) {
@@ -146,6 +150,11 @@ fn assert_override_matches_fixture<'a>(
             row.slot.to_string(),
             expected.slot,
             "slot mismatch for {lemma}"
+        );
+        assert!(
+            row.forms.iter().all(|f| f.origin == Origin::Override),
+            "expected Origin::Override for {lemma} at {}",
+            expected.slot
         );
         let actual_texts: Vec<&str> = row.forms.iter().map(|f| f.text.as_str()).collect();
         assert_eq!(
@@ -161,7 +170,7 @@ fn assert_override_matches_fixture<'a>(
 #[test]
 fn pron_full_and_fifty_slot_order_load_from_builtin_and_runtime_pack() {
     let morph = Morphology::builtin();
-    assert_eq!(morph.table_pack_version(), "2026.12.5");
+    assert_eq!(morph.table_pack_version(), "2026.12.6");
 
     let pron_full = morph.class("gem-pro", "pron.full").expect("pron.full");
     assert_eq!(pron_full.pos, PartOfSpeech::Pron);
@@ -207,7 +216,7 @@ fn pron_full_and_fifty_slot_order_load_from_builtin_and_runtime_pack() {
             accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
         }],
     };
-    let bytes = encode_table_pack("2026.12.5", &payload).expect("encode");
+    let bytes = encode_table_pack("2026.12.6", &payload).expect("encode");
     let runtime = Morphology::from_table_pack(&bytes).expect("decode");
     let runtime_pron = runtime
         .class("gem-pro", "pron.full")
@@ -279,18 +288,14 @@ fn personal_and_reflexive_pronouns_match_wiktionary() {
         panic!("expected Strip stem rule on adj.a");
     };
     assert_eq!(strip, "az");
-    let masc_nom_sg = strong_slots
+
+    let weak_defective: Vec<Override> = weak_slots
         .iter()
-        .find(|s| s.slot.to_string() == "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong")
-        .expect("strong masc nom sg");
-    let fem_nom_sg = strong_slots
-        .iter()
-        .find(|s| s.slot.to_string() == "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong")
-        .expect("strong fem nom sg");
-    let neut_nom_sg = strong_slots
-        .iter()
-        .find(|s| s.slot.to_string() == "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong")
-        .expect("strong neut nom sg");
+        .map(|s| Override::Defective {
+            slot: s.slot.clone(),
+        })
+        .collect();
+    assert_eq!(weak_defective.len(), 30);
 
     for (poss, expected_neut) in [
         ("mīnaz", &["mīną", "mīnat", "mīnatō"][..]),
@@ -304,17 +309,33 @@ fn personal_and_reflexive_pronouns_match_wiktionary() {
         let stem = poss
             .strip_suffix(strip.as_str())
             .unwrap_or_else(|| panic!("possessive {poss} must strip -az"));
-        assert_eq!(format!("{stem}{}", masc_nom_sg.endings[0].text), poss);
-        assert_eq!(
-            format!("{stem}{}", fem_nom_sg.endings[0].text),
-            format!("{stem}ō")
-        );
-        let neut_forms: Vec<String> = neut_nom_sg
-            .endings
+        let paradigm = morph
+            .generate(&GenerateRequest {
+                language: "gem-pro",
+                lemma: poss,
+                class: "adj.a",
+                gender: None,
+                stems: None,
+                overrides: &weak_defective,
+            })
+            .expect("generate possessive adj.a");
+        assert_eq!(paradigm.rows.len(), 62);
+        assert_eq!(paradigm.rows[0].forms[0].text, poss);
+        assert_eq!(paradigm.rows[1].forms[0].text, format!("{stem}ō"));
+        let neut_forms: Vec<&str> = paradigm.rows[2]
+            .forms
             .iter()
-            .map(|e| format!("{stem}{}", e.text))
+            .map(|f| f.text.as_str())
             .collect();
         assert_eq!(neut_forms, expected_neut);
+        assert!(
+            paradigm
+                .rows
+                .iter()
+                .filter(|r| r.slot.to_string().contains("Strength=Weak"))
+                .all(|r| r.forms.is_empty()),
+            "all 30 weak slots must be defective for possessive {poss}"
+        );
     }
 }
 
@@ -361,18 +382,19 @@ fn gendered_pronouns_and_determiners_match_wiktionary() {
     // selbaz: Swift PronounInflectionData.swift:93-108 models 30 strong slots only, whereas
     // wiktionary:Reconstruction:Proto-Germanic/selbaz ({{gem-decl-adj-a|selb}}) has all 60
     // strong+weak adj.a slots (*selbą, -atō in Neut Nom/Acc Sing; moving to adj.a on SF-426).
-    let adj_a = morph.class("gem-pro", "adj.a").expect("adj.a");
-    let stem = match &adj_a.stem {
-        StemRule::Strip { strip } => "selbaz".strip_suffix(strip.as_str()).expect("selbaz stem"),
-        other => panic!("unexpected adj.a stem {other:?}"),
-    };
-    assert_eq!(stem, "selb");
-    let masc_nom_sg = adj_a
-        .slots
-        .iter()
-        .find(|s| s.slot.to_string() == "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong")
-        .expect("strong masc nom sg");
-    assert_eq!(format!("{stem}{}", masc_nom_sg.endings[0].text), "selbaz");
+    let selbaz = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "selbaz",
+            class: "adj.a",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("generate selbaz adj.a");
+    assert_eq!(selbaz.rows.len(), 62);
+    assert_eq!(selbaz.rows[0].forms[0].text, "selbaz");
+    assert_eq!(selbaz.rows[30].forms[0].text, "selbô");
 }
 
 #[test]

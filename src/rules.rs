@@ -1,5 +1,6 @@
 //! Junction rewrite rule model and structured context grammar.
 
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
@@ -238,5 +239,261 @@ impl JunctionRule {
             ));
         }
         Ok(())
+    }
+
+    pub(crate) fn compile(
+        &self,
+        classes: &BTreeMap<String, Vec<String>>,
+    ) -> Result<CompiledRule, String> {
+        let left_atoms = parse_context(&self.left_context, classes)?;
+        let right_atoms = parse_context(&self.right_context, classes)?;
+        let RuleAction::Replace { replace } = &self.action;
+        Ok(CompiledRule {
+            id: self.id.clone(),
+            match_pattern: self.match_pattern.clone(),
+            left_has_junction: left_atoms.contains(&ContextAtom::JunctionBoundary),
+            right_has_junction: right_atoms.contains(&ContextAtom::JunctionBoundary),
+            left_atoms,
+            right_atoms,
+            replace: replace.clone(),
+            mode: self.mode,
+        })
+    }
+}
+
+/// Pre-parsed junction rule for fast allocation-free matching during generation.
+#[derive(Clone, Debug)]
+pub(crate) struct CompiledRule {
+    pub(crate) id: String,
+    match_pattern: String,
+    left_atoms: Vec<ContextAtom>,
+    right_atoms: Vec<ContextAtom>,
+    left_has_junction: bool,
+    right_has_junction: bool,
+    replace: String,
+    pub(crate) mode: RuleMode,
+}
+
+impl CompiledRule {
+    /// Scans `joined` (`"stem+ending"`) left-to-right and applies every non-overlapping match
+    /// whose contexts hold without re-matching replacement text.
+    pub(crate) fn apply(
+        &self,
+        joined: &str,
+        classes: &BTreeMap<String, Vec<String>>,
+    ) -> Option<String> {
+        let mut search_from = 0;
+        let mut out: Option<String> = None;
+        let mut last_copied = 0;
+
+        while search_from < joined.len() {
+            let Some(rel) = joined[search_from..].find(&self.match_pattern) else {
+                break;
+            };
+            let pos = search_from + rel;
+            let end = pos + self.match_pattern.len();
+            let left_raw = &joined[..pos];
+            let right_raw = &joined[end..];
+            if right_raw.chars().next().is_some_and(is_combining_mark) {
+                let step = joined[pos..].chars().next().map_or(1, char::len_utf8);
+                search_from = pos + step;
+                continue;
+            }
+            let left_slice = normalize_context_slice(left_raw, self.left_has_junction);
+            let right_slice = normalize_context_slice(right_raw, self.right_has_junction);
+            if matches_left(&self.left_atoms, left_slice.as_ref(), classes)
+                && matches_right(&self.right_atoms, right_slice.as_ref(), classes)
+            {
+                let buf = out.get_or_insert_with(|| String::with_capacity(joined.len()));
+                buf.push_str(&joined[last_copied..pos]);
+                buf.push_str(&self.replace);
+                last_copied = end;
+                search_from = end;
+            } else {
+                let step = joined[pos..].chars().next().map_or(1, char::len_utf8);
+                search_from = pos + step;
+            }
+        }
+
+        out.map(|mut buf| {
+            buf.push_str(&joined[last_copied..]);
+            buf
+        })
+    }
+}
+
+fn normalize_context_slice<'a>(slice: &'a str, has_junction: bool) -> Cow<'a, str> {
+    if has_junction || !slice.contains('+') {
+        Cow::Borrowed(slice)
+    } else {
+        Cow::Owned(slice.replace('+', ""))
+    }
+}
+
+fn strip_grapheme_prefix<'a>(s: &'a str, prefix: &str) -> Option<&'a str> {
+    let tail = s.strip_prefix(prefix)?;
+    (!tail.chars().next().is_some_and(is_combining_mark)).then_some(tail)
+}
+
+fn matches_right(atoms: &[ContextAtom], s: &str, classes: &BTreeMap<String, Vec<String>>) -> bool {
+    let Some((first, rest)) = atoms.split_first() else {
+        return true;
+    };
+    match first {
+        ContextAtom::WordBoundary => s.is_empty() && matches_right(rest, s, classes),
+        ContextAtom::JunctionBoundary => s
+            .strip_prefix('+')
+            .is_some_and(|tail| matches_right(rest, tail, classes)),
+        ContextAtom::Literal(lit) => strip_grapheme_prefix(s, lit.as_str())
+            .is_some_and(|tail| matches_right(rest, tail, classes)),
+        ContextAtom::Set { chars, quantifier } => {
+            match_quantified_right(rest, s, classes, *quantifier, |input| {
+                let ch = input.chars().next()?;
+                if !chars.contains(&ch) {
+                    return None;
+                }
+                let tail = &input[ch.len_utf8()..];
+                (!tail.chars().next().is_some_and(is_combining_mark)).then_some(tail)
+            })
+        }
+        ContextAtom::Class { name, quantifier } => {
+            let Some(letters) = classes.get(name) else {
+                return false;
+            };
+            match quantifier {
+                Quantifier::One => letters
+                    .iter()
+                    .filter_map(|l| strip_grapheme_prefix(s, l.as_str()))
+                    .any(|tail| matches_right(rest, tail, classes)),
+                Quantifier::ZeroOrOne => {
+                    letters
+                        .iter()
+                        .filter_map(|l| strip_grapheme_prefix(s, l.as_str()))
+                        .any(|tail| matches_right(rest, tail, classes))
+                        || matches_right(rest, s, classes)
+                }
+                Quantifier::ZeroOrMore => {
+                    if matches_right(rest, s, classes) {
+                        return true;
+                    }
+                    letters
+                        .iter()
+                        .filter_map(|l| strip_grapheme_prefix(s, l.as_str()))
+                        .any(|tail| matches_right(atoms, tail, classes))
+                }
+            }
+        }
+    }
+}
+
+fn match_quantified_right<'a, F>(
+    rest: &[ContextAtom],
+    s: &'a str,
+    classes: &BTreeMap<String, Vec<String>>,
+    quantifier: Quantifier,
+    step: F,
+) -> bool
+where
+    F: Fn(&'a str) -> Option<&'a str>,
+{
+    match quantifier {
+        Quantifier::One => step(s).is_some_and(|tail| matches_right(rest, tail, classes)),
+        Quantifier::ZeroOrOne => {
+            step(s).is_some_and(|tail| matches_right(rest, tail, classes))
+                || matches_right(rest, s, classes)
+        }
+        Quantifier::ZeroOrMore => {
+            let mut cur = s;
+            loop {
+                if matches_right(rest, cur, classes) {
+                    return true;
+                }
+                let Some(next) = step(cur) else {
+                    return false;
+                };
+                cur = next;
+            }
+        }
+    }
+}
+
+fn matches_left(atoms: &[ContextAtom], s: &str, classes: &BTreeMap<String, Vec<String>>) -> bool {
+    let Some((last, init)) = atoms.split_last() else {
+        return true;
+    };
+    match last {
+        ContextAtom::WordBoundary => s.is_empty() && matches_left(init, s, classes),
+        ContextAtom::JunctionBoundary => s
+            .strip_suffix('+')
+            .is_some_and(|head| matches_left(init, head, classes)),
+        ContextAtom::Literal(lit) => s
+            .strip_suffix(lit.as_str())
+            .is_some_and(|head| matches_left(init, head, classes)),
+        ContextAtom::Set { chars, quantifier } => {
+            match_quantified_left(init, s, classes, *quantifier, |input| {
+                let ch = input.chars().next_back()?;
+                chars
+                    .contains(&ch)
+                    .then(|| &input[..input.len() - ch.len_utf8()])
+            })
+        }
+        ContextAtom::Class { name, quantifier } => {
+            let Some(letters) = classes.get(name) else {
+                return false;
+            };
+            match quantifier {
+                Quantifier::One => letters
+                    .iter()
+                    .filter_map(|l| s.strip_suffix(l.as_str()))
+                    .any(|head| matches_left(init, head, classes)),
+                Quantifier::ZeroOrOne => {
+                    letters
+                        .iter()
+                        .filter_map(|l| s.strip_suffix(l.as_str()))
+                        .any(|head| matches_left(init, head, classes))
+                        || matches_left(init, s, classes)
+                }
+                Quantifier::ZeroOrMore => {
+                    if matches_left(init, s, classes) {
+                        return true;
+                    }
+                    letters
+                        .iter()
+                        .filter_map(|l| s.strip_suffix(l.as_str()))
+                        .any(|head| matches_left(atoms, head, classes))
+                }
+            }
+        }
+    }
+}
+
+fn match_quantified_left<'a, F>(
+    init: &[ContextAtom],
+    s: &'a str,
+    classes: &BTreeMap<String, Vec<String>>,
+    quantifier: Quantifier,
+    step: F,
+) -> bool
+where
+    F: Fn(&'a str) -> Option<&'a str>,
+{
+    match quantifier {
+        Quantifier::One => step(s).is_some_and(|head| matches_left(init, head, classes)),
+        Quantifier::ZeroOrOne => {
+            step(s).is_some_and(|head| matches_left(init, head, classes))
+                || matches_left(init, s, classes)
+        }
+        Quantifier::ZeroOrMore => {
+            let mut cur = s;
+            loop {
+                if matches_left(init, cur, classes) {
+                    return true;
+                }
+                let Some(next) = step(cur) else {
+                    return false;
+                };
+                cur = next;
+            }
+        }
     }
 }

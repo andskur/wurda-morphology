@@ -12,7 +12,7 @@ match = "e"
 left_context = ""
 right_context = "@C* [iīj]"
 action = { replace = "i" }
-mode = "variant"
+mode = "replace"
 sources = [
   "wiktionary:Appendix:Proto-Germanic",
   "wiktionary:Reconstruction:Proto-Germanic/swerdą",
