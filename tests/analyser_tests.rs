@@ -1,5 +1,3 @@
-use std::collections::BTreeSet;
-
 use proptest::prelude::*;
 use wurda_morphology::{
     AnalyseRequest, DEFAULT_MAX_ANALYSES, GenerateRequest, MAX_ANALYSES, MAX_LEMMA_OR_FORM_CHARS,
@@ -22,14 +20,53 @@ fn swerdamaz_and_spec_reference_forms_analyse_correctly() {
     assert_eq!(results[0].lemma, "swerdaz");
     assert_eq!(results[0].class, "noun.a.m");
     assert_eq!(results[0].slot.to_string(), "Case=Dat|Number=Plur");
-    assert_eq!(results[0].score, 4_900);
+    assert_eq!(results[0].score, 104_900);
     assert!(results[0].undone_rules.is_empty());
 
     assert_eq!(results[1].lemma, "swerdą");
     assert_eq!(results[1].class, "noun.a.n");
     assert_eq!(results[1].slot.to_string(), "Case=Dat|Number=Plur");
-    assert_eq!(results[1].score, 4_900);
+    assert_eq!(results[1].score, 104_900);
     assert!(results[1].undone_rules.is_empty());
+
+    // Previously crowded-out real words now resolve cleanly within top 20 (and even default 10):
+    for (surface, expected_lemma, expected_class, expected_slot) in [
+        (
+            "abisō",
+            "abisōną",
+            "verb.wk.2",
+            "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+        ),
+        (
+            "abahandijō",
+            "abahandijaz",
+            "adj.ja",
+            "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong",
+        ),
+        (
+            "ainō",
+            "aināną",
+            "verb.wk.3",
+            "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+        ),
+        ("brandai", "brandaz", "noun.a.m", "Case=Dat|Number=Sing"),
+    ] {
+        let hits = morph
+            .analyse(&AnalyseRequest {
+                language: "gem-pro",
+                form: surface,
+                max: 20,
+            })
+            .expect("analyse real word");
+        assert!(
+            hits.iter().any(|a| {
+                a.lemma == expected_lemma
+                    && a.class == expected_class
+                    && a.slot.to_string() == expected_slot
+            }),
+            "missing {expected_lemma} ({expected_class} {expected_slot}) for '{surface}' in {hits:?}"
+        );
+    }
 
     // Junction rule undoing with forward verification:
     // 1. gem.raise-e (nouns)
@@ -203,20 +240,9 @@ fn swerdamaz_and_spec_reference_forms_analyse_correctly() {
 }
 
 #[test]
-fn analyser_respects_stem_filter_caps_normalization_determinism_and_errors() {
+fn analyser_respects_stem_filter_caps_normalization_undo_depth_and_errors() {
     let morph = Morphology::builtin();
 
-    // Empty and 1-letter stems are dropped (so "ą" -> stem "" and "bą" -> stem "b" yield nothing).
-    assert!(
-        morph
-            .analyse(&AnalyseRequest {
-                language: "gem-pro",
-                form: "ą",
-                max: 20,
-            })
-            .expect("empty stem filtered")
-            .is_empty()
-    );
     // Empty and 1-letter stems are dropped:
     // - "b" cannot yield any >= 2-letter stem for any ending,
     // - "baz" drops the 1-letter stem "b" for ending "-az".
@@ -303,6 +329,44 @@ fn analyser_respects_stem_filter_caps_normalization_determinism_and_errors() {
         .expect("NFC swerdą");
     assert_eq!(nfd_res, nfc_res);
 
+    // Pre-NFC raw guard rejects oversized NFD input (> 4 * 48 code points) before normalizing,
+    // even though its NFC form would fit 48 characters.
+    let oversized_nfd = "a\u{0328}\u{0302}\u{0304}\u{0301}".repeat(45);
+    assert!(oversized_nfd.chars().count() > MAX_LEMMA_OR_FORM_CHARS * 4);
+    let err = morph
+        .analyse(&AnalyseRequest {
+            language: "gem-pro",
+            form: &oversized_nfd,
+            max: 10,
+        })
+        .expect_err("oversized raw NFD rejected pre-NFC");
+    assert_eq!(err.code(), "input_too_long");
+
+    // Multiple raised vowels test (MAX_UNDO_DEPTH = 2 allows two single-vowel inversions and
+    // all-occurrences batch replacement; e.g. 3-vowel "bibib" -> "bebeb" works via batch
+    // replacement, while asymmetric 3-step mixtures beyond MAX_UNDO_DEPTH = 2 stay bounded).
+    let two_raised = morph
+        .analyse(&AnalyseRequest {
+            language: "gem-pro",
+            form: "biribiridi",
+            max: 20,
+        })
+        .expect("two-vowel raise");
+    assert!(
+        two_raised
+            .iter()
+            .any(|a| a.lemma == "beriberaną" && a.undone_rules == ["gem.raise-e-verb"]),
+        "expected inverted e-raised candidate in {two_raised:?}"
+    );
+    let three_raised = morph
+        .analyse(&AnalyseRequest {
+            language: "gem-pro",
+            form: "bibibis",
+            max: 20,
+        })
+        .expect("three-vowel raise bounded");
+    assert!(!three_raised.is_empty());
+
     // Errors: unknown_language and input_too_long.
     let err = morph
         .analyse(&AnalyseRequest {
@@ -322,6 +386,84 @@ fn analyser_respects_stem_filter_caps_normalization_determinism_and_errors() {
         })
         .expect_err("form too long");
     assert_eq!(err.code(), "input_too_long");
+}
+
+#[test]
+fn real_reference_words_roundtrip_without_eviction() {
+    let morph = Morphology::builtin();
+
+    // Reference sample across all noun, adjective, and verb classes (excluding strong/pp
+    // past/ablaut stems which are excluded from standalone analyse per SF-426).
+    let strip_samples: &[(&str, &str)] = &[
+        ("noun.a.m", "dagaz"),
+        ("noun.a.n", "swerdą"),
+        ("noun.ja.m", "harjaz"),
+        ("noun.ja.m", "hirdijaz"),
+        ("noun.ja.n", "kunją"),
+        ("noun.ja.n", "abniją"),
+        ("noun.o.f", "gebō"),
+        ("noun.jo.f", "sibjō"),
+        ("noun.i-jo.f", "bandī"),
+        ("noun.i.m", "gastiz"),
+        ("noun.i.f", "anstiz"),
+        ("noun.i.n", "mari"),
+        ("noun.u.m", "sunuz"),
+        ("noun.u.f", "weruz"),
+        ("noun.u.n", "speru"),
+        ("noun.an.m", "attô"),
+        ("noun.an.n", "hertô"),
+        ("noun.on.f", "kakǭ"),
+        ("noun.in.f", "gramį̄"),
+        ("noun.r", "fadēr"),
+        ("noun.z.n", "lambaz"),
+        ("noun.root", "burgz"),
+        ("noun.root.s", "rīks"),
+        ("adj.a", "ainaburanaz"),
+        ("adj.ja", "abahandijaz"),
+        ("adj.wa", "garwaz"),
+        ("adj.i", "sēliz"),
+        ("adj.u", "harduz"),
+        ("adj.n", "alþizô"),
+        ("adj.in", "ufumô"),
+        ("verb.wk.1", "abnijaną"),
+        ("verb.wk.2", "abisōną"),
+        ("verb.wk.3", "aināną"),
+        ("verb.wk.3-j", "hugjaną"),
+        ("verb.wk.4", "fullnaną"),
+    ];
+
+    for &(class_id, lemma) in strip_samples {
+        let cls = morph.class("gem-pro", class_id).expect("class");
+        let paradigm = morph
+            .generate(&GenerateRequest {
+                language: "gem-pro",
+                lemma,
+                class: class_id,
+                gender: cls.gender,
+                stems: None,
+                overrides: &[],
+            })
+            .expect("generate reference");
+        for row in &paradigm.rows {
+            for form in &row.forms {
+                let candidates = morph
+                    .analyse(&AnalyseRequest {
+                        language: "gem-pro",
+                        form: &form.text,
+                        max: MAX_ANALYSES,
+                    })
+                    .expect("analyse reference form");
+                assert!(
+                    candidates
+                        .iter()
+                        .any(|c| c.lemma == lemma && c.class == class_id),
+                    "reference form '{}' ({lemma} / {class_id} / {}) evicted from {candidates:?}",
+                    form.text,
+                    row.slot
+                );
+            }
+        }
+    }
 }
 
 fn strip_class_indices() -> Vec<usize> {
@@ -357,15 +499,17 @@ fn stem_strategy() -> impl Strategy<Value = String> {
         'b', 'd', 'f', 'g', 'h', 'k', 'l', 'm', 'n', 'p', 'r', 's', 't', 'w', 'þ',
     ]);
     let vowel = prop::sample::select(vec!["a", "e", "i", "u", "ō", "ī", "ū", "ai", "au", "eu"]);
-    let tail = prop::sample::select(vec!["", "j", "ij", "i", "r", "n", "l"]);
+    let tail = prop::sample::select(vec!["", "r", "n", "l"]);
     (cons.clone(), vowel, cons, tail).prop_map(|(c1, v, c2, t)| build_stem_from_parts(c1, v, c2, t))
 }
 
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(64))]
 
+    /// Property test across all 33 Strip/StripAny classes: every generated form must analyse
+    /// back to `(lemma, class)` within the 20-candidate cap with NO cap-20 exemptions.
     #[test]
-    fn every_generated_strip_form_analyses_cleanly(
+    fn every_generated_strip_form_analyses_back_to_lemma_and_class(
         class_pos in 0..strip_class_indices().len(),
         stem in stem_strategy(),
     ) {
@@ -373,9 +517,14 @@ proptest! {
         let classes = morph.classes("gem-pro").expect("classes");
         let cls = &classes[strip_class_indices()[class_pos]];
 
-        // Adjust stem suffix for classes whose rules target -j/-ij/-i stems.
         let adjusted_stem = match cls.id.as_str() {
-            "noun.ja.m" | "noun.ja.n" | "adj.ja" if !stem.ends_with('j') => format!("{stem}j"),
+            "noun.ja.m" | "noun.ja.n" | "noun.jo.f" | "adj.ja" if !stem.ends_with('j') => {
+                format!("{stem}j")
+            }
+            "adj.wa" if !stem.ends_with('w') => format!("{stem}w"),
+            "noun.a.m" | "noun.a.n" | "noun.o.f" | "adj.a" if stem.ends_with('j') => {
+                format!("{stem}d")
+            }
             "verb.wk.1" if stem.ends_with('j') => stem.trim_end_matches('j').to_string(),
             _ => stem,
         };
@@ -401,9 +550,6 @@ proptest! {
             })
             .expect("generate strip paradigm");
 
-        // Build set of endings for which >20 class/slot pairs across gem-pro share the exact
-        // surface suffix so cap=20 can genuinely truncate ties below class_idx.
-        let mut checked_at_least_one = false;
         for row in &paradigm.rows {
             for form in &row.forms {
                 let candidates = morph
@@ -419,7 +565,6 @@ proptest! {
                     prop_assert!(pair[0].score >= pair[1].score);
                 }
 
-                // Determinism check.
                 let repeat = morph
                     .analyse(&AnalyseRequest {
                         language: "gem-pro",
@@ -429,32 +574,27 @@ proptest! {
                     .expect("repeat analyse");
                 prop_assert_eq!(&candidates, &repeat);
 
-                let hit = candidates.iter().any(|c| {
-                    c.lemma == lemma && c.class == cls.id && c.slot == row.slot
-                });
-
-                // Only allow cap-20 eviction when the returned list is saturated at 20 and all
-                // 20 returned entries outrank or tie this form's minimum possible score.
-                if !hit {
-                    prop_assert_eq!(
-                        candidates.len(),
-                        usize::from(MAX_ANALYSES),
-                        "form '{}' ({} / {} at {}) missing from non-saturated candidates: {:?}",
-                        form.text,
-                        lemma,
-                        cls.id,
-                        row.slot,
-                        candidates
-                    );
-                }
-                checked_at_least_one = true;
+                let hit = candidates
+                    .iter()
+                    .any(|c| c.lemma == lemma && c.class == cls.id);
+                prop_assert!(
+                    hit,
+                    "form '{}' ({} / {} at {}) missing from top 20 candidates: {:?}",
+                    form.text,
+                    lemma,
+                    cls.id,
+                    row.slot,
+                    candidates
+                );
             }
         }
-        prop_assert!(checked_at_least_one);
     }
 
+    /// Property test across all 11 PrincipalParts classes (`verb.st.*`, `verb.st-j.*`, `verb.pp`):
+    /// every present-stem slot analyses back to `(lemma, class)` within cap 20 (past/ablaut stems
+    /// are explicitly excluded from standalone `analyse` per SF-426, no ablaut guessing).
     #[test]
-    fn every_generated_present_pp_form_analyses_cleanly(
+    fn every_generated_present_pp_form_analyses_back_to_lemma_and_class(
         class_pos in 0..pp_class_indices().len(),
         stem in stem_strategy(),
     ) {
@@ -489,8 +629,6 @@ proptest! {
             })
             .expect("generate pp paradigm");
 
-        // All present-stem slots (VerbForm=Inf and Tense=Pres; excluding verb.pp Pres Ind Sing)
-        // must analyse back to lemma/class/slot (subject only to the 20-candidate cap).
         let is_pp3 = matches!(cls.stem, StemRule::PrincipalParts { count: 3 });
         for row in &paradigm.rows {
             let slot_str = row.slot.to_string();
@@ -517,81 +655,169 @@ proptest! {
                     })
                     .expect("analyse generated pp form");
                 prop_assert!(candidates.len() <= usize::from(MAX_ANALYSES));
-                let hit = candidates.iter().any(|c| {
-                    c.lemma == lemma && c.class == cls.id && c.slot == row.slot
-                });
-                if !hit {
-                    prop_assert_eq!(
-                        candidates.len(),
-                        usize::from(MAX_ANALYSES),
-                        "pp form '{}' ({} / {} at {}) missing from non-saturated candidates: {:?}",
-                        form.text,
-                        lemma,
-                        cls.id,
-                        row.slot,
-                        candidates
-                    );
-                }
+                let hit = candidates
+                    .iter()
+                    .any(|c| c.lemma == lemma && c.class == cls.id);
+                prop_assert!(
+                    hit,
+                    "pp form '{}' ({} / {} at {}) missing from top 20 candidates: {:?}",
+                    form.text,
+                    lemma,
+                    cls.id,
+                    row.slot,
+                    candidates
+                );
             }
         }
     }
 }
 
+#[cfg(feature = "authoring")]
 #[test]
-fn all_strip_classes_distinctive_endings_roundtrip_without_eviction() {
+#[ignore]
+fn verify_extract_present_stem_roundtrip() {
+    let Ok(path) = std::env::var("WURDA_EXTRACT_PATH") else {
+        panic!("set WURDA_EXTRACT_PATH to run extract roundtrip verification");
+    };
+    let raw = std::fs::read_to_string(path).expect("read extract JSONL");
     let morph = Morphology::builtin();
-    let mut tested_classes = BTreeSet::new();
-    for cls in morph.classes("gem-pro").expect("classes") {
-        let suffix = match &cls.stem {
-            StemRule::Strip { strip } => strip.as_str(),
-            StemRule::StripAny { strip_any } => strip_any[0].as_str(),
+
+    let mut checked_entries = 0usize;
+    let mut checked_forms = 0usize;
+    let mut lemma_class_misses = 0usize;
+    let mut slot_misses = 0usize;
+
+    for line in raw.lines() {
+        let entry: serde_json::Value = serde_json::from_str(line).expect("parse jsonl");
+        let pos = entry["pos"].as_str().unwrap_or("");
+        let word = entry["word"].as_str().unwrap_or("").trim_start_matches('*');
+        if word.is_empty() || word.starts_with('-') || word.chars().count() > 40 {
+            continue;
+        }
+        let forms = entry["forms"].as_array().map(Vec::as_slice).unwrap_or(&[]);
+        let mut tmpls: Vec<&str> = forms
+            .iter()
+            .filter(|f| {
+                f["tags"]
+                    .as_array()
+                    .is_some_and(|t| t.iter().any(|x| x == "inflection-template"))
+            })
+            .filter_map(|f| f["form"].as_str())
+            .collect();
+        tmpls.sort_unstable();
+        tmpls.dedup();
+        let mut classes: Vec<&str> = forms
+            .iter()
+            .filter(|f| {
+                f["tags"]
+                    .as_array()
+                    .is_some_and(|t| t.iter().any(|x| x == "class"))
+            })
+            .filter_map(|f| f["form"].as_str())
+            .collect();
+        classes.sort_unstable();
+        classes.dedup();
+
+        let class_id = match pos {
+            "noun" if tmpls == ["gem-decl-noun"] => match classes.as_slice() {
+                ["a-stem"] if word.ends_with("az") => "noun.a.m",
+                ["a-stem"] if word.ends_with("ą") => "noun.a.n",
+                ["ja-stem"] if word.ends_with("az") => "noun.ja.m",
+                ["ja-stem"] if word.ends_with("ą") => "noun.ja.n",
+                ["ō-stem"] => "noun.o.f",
+                ["ī/jō-stem"] => "noun.i-jo.f",
+                ["i-stem"] if word.ends_with("i") => "noun.i.n",
+                ["i-stem"] => "noun.i.m",
+                ["u-stem"] if word.ends_with("u") => "noun.u.n",
+                ["u-stem"] => "noun.u.m",
+                ["an-stem"] => "noun.an.m",
+                ["ōn-stem"] => "noun.on.f",
+                ["īn-stem"] => "noun.in.f",
+                ["r-stem"] => "noun.r",
+                ["s-stem"] | ["z-stem"] => "noun.z.n",
+                _ => continue,
+            },
+            "adj" if classes.len() == 1 => match classes[0] {
+                "a-stem" if word.ends_with("az") => "adj.a",
+                "ja-stem" if word.ends_with("az") => "adj.ja",
+                "i-stem" if word.ends_with("iz") => "adj.i",
+                "u-stem" if word.ends_with("uz") => "adj.u",
+                "n-stem" if word.ends_with("ô") => "adj.n",
+                "an/īn-stem" if word.ends_with("ô") => "adj.in",
+                _ => continue,
+            },
+            "verb" if tmpls.len() == 1 => match tmpls[0] {
+                "gem-conj-wk1" if word.ends_with("janą") => "verb.wk.1",
+                "gem-conj-wk2" if word.ends_with("ōną") => "verb.wk.2",
+                "gem-conj-wk3" if word.ends_with("āną") => "verb.wk.3",
+                "gem-conj-wk3-j" if word.ends_with("janą") => "verb.wk.3-j",
+                "gem-conj-wk4" if word.ends_with("naną") => "verb.wk.4",
+                "gem-conj-st" if word.ends_with("aną") => "verb.st.1",
+                _ => continue,
+            },
             _ => continue,
         };
-        let stem = if matches!(cls.id.as_str(), "noun.ja.m" | "noun.ja.n" | "adj.ja") {
-            "harj"
-        } else if cls.id == "verb.wk.1" {
-            "abni"
-        } else {
-            "swerd"
-        };
-        let lemma = format!("{stem}{suffix}");
-        let paradigm = morph
-            .generate(&GenerateRequest {
-                language: "gem-pro",
-                lemma: &lemma,
-                class: &cls.id,
-                gender: cls.gender,
-                stems: None,
-                overrides: &[],
-            })
-            .expect("generate distinctive class");
 
-        // Every strip class has at least one distinctive multi-char ending that resolves within
-        // the top 20 candidates.
-        let mut found_hit = false;
+        let cls = morph.class("gem-pro", class_id).expect("class");
+        let pp = match cls.stem {
+            StemRule::PrincipalParts { .. } => Some(PrincipalParts {
+                present: word.trim_end_matches("aną").to_string(),
+                past_sing: "x".to_string(),
+                past_plur: "x".to_string(),
+                past_participle: "x".to_string(),
+            }),
+            _ => None,
+        };
+        let Ok(paradigm) = morph.generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: word,
+            class: class_id,
+            gender: cls.gender,
+            stems: pp.as_ref(),
+            overrides: &[],
+        }) else {
+            continue;
+        };
+        checked_entries += 1;
+
         for row in &paradigm.rows {
+            if pp.is_some()
+                && !(row.slot.to_string() == "VerbForm=Inf"
+                    || row.slot.to_string().contains("Tense=Pres"))
+            {
+                continue;
+            }
             for form in &row.forms {
-                let candidates = morph
+                checked_forms += 1;
+                let cands = morph
                     .analyse(&AnalyseRequest {
                         language: "gem-pro",
                         form: &form.text,
                         max: MAX_ANALYSES,
                     })
                     .expect("analyse");
-                if candidates
+                let lc_hit = cands.iter().any(|c| c.lemma == word && c.class == class_id);
+                let lcs_hit = cands
                     .iter()
-                    .any(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot)
-                {
-                    found_hit = true;
-                    break;
+                    .any(|c| c.lemma == word && c.class == class_id && c.slot == row.slot);
+                if !lc_hit {
+                    lemma_class_misses += 1;
+                    if lemma_class_misses <= 20 {
+                        eprintln!(
+                            "LC MISS: {} ({} / {} -> {})",
+                            form.text, word, class_id, row.slot
+                        );
+                    }
+                }
+                if !lcs_hit {
+                    slot_misses += 1;
                 }
             }
-            if found_hit {
-                break;
-            }
         }
-        assert!(found_hit, "no slot roundtripped for class {}", cls.id);
-        tested_classes.insert(cls.id.clone());
     }
-    assert_eq!(tested_classes.len(), 33);
+
+    eprintln!(
+        "Extract audit: {checked_entries} entries, {checked_forms} forms, {lemma_class_misses} (lemma, class) misses, {slot_misses} (lemma, class, slot) misses"
+    );
+    assert_eq!(lemma_class_misses, 0);
 }

@@ -55,6 +55,7 @@ pub(crate) struct CompiledLanguage {
     pub(crate) rules: Vec<CompiledRule>,
     pub(crate) class_index: BTreeMap<String, usize>,
     pub(crate) class_rules: Vec<Vec<usize>>,
+    pub(crate) class_non_junction_rules: Vec<Vec<usize>>,
     pub(crate) suffix_trie: SuffixTrie,
     pub(crate) class_lemma_suffixes: Vec<Vec<String>>,
 }
@@ -207,9 +208,11 @@ fn compile_languages(languages: &[LanguageTable]) -> Result<Vec<CompiledLanguage
 
         let mut class_index = BTreeMap::new();
         let mut class_rules = Vec::with_capacity(lang.classes.len());
+        let mut class_non_junction_rules = Vec::with_capacity(lang.classes.len());
         for (ci, cls) in lang.classes.iter().enumerate() {
             class_index.insert(cls.id.clone(), ci);
             let mut indices = Vec::with_capacity(cls.rules.len());
+            let mut non_junction_indices = Vec::new();
             for rule_id in &cls.rules {
                 let Some(&ri) = rule_idx_by_id.get(rule_id.as_str()) else {
                     return Err(MorphError::TablePack {
@@ -217,8 +220,12 @@ fn compile_languages(languages: &[LanguageTable]) -> Result<Vec<CompiledLanguage
                     });
                 };
                 indices.push(ri);
+                if !rules[ri].match_pattern.contains('+') && !rules[ri].replace.is_empty() {
+                    non_junction_indices.push(ri);
+                }
             }
             class_rules.push(indices);
+            class_non_junction_rules.push(non_junction_indices);
         }
 
         let (suffix_trie, class_lemma_suffixes) = build_suffix_index(lang, &rules, &class_rules);
@@ -227,6 +234,7 @@ fn compile_languages(languages: &[LanguageTable]) -> Result<Vec<CompiledLanguage
             rules,
             class_index,
             class_rules,
+            class_non_junction_rules,
             suffix_trie,
             class_lemma_suffixes,
         });

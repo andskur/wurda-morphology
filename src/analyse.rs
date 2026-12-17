@@ -17,6 +17,8 @@ use crate::{
 
 const MAX_UNDO_DEPTH: usize = 2;
 const MAX_CANDIDATE_STEMS_PER_ENTRY: usize = 16;
+const RAW_PRE_NFC_MULTIPLIER: usize = 4;
+const PRIMARY_RANK_BONUS: u32 = 100_000;
 
 /// Request parameters for analysing an inflected surface form.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -38,7 +40,8 @@ pub struct Analysis {
     pub class: String,
     /// Inflectional slot corresponding to the matched ending.
     pub slot: Slot,
-    /// Deterministic integer score (`1000 * ending_chars + (900 - 100 * undone_rules)`).
+    /// Deterministic integer score (`100_000` for the top slot per `(lemma, class)` plus
+    /// `1000 * ending_chars + (900 - 100 * undone_rules)`).
     pub score: u32,
     /// Junction rule IDs that had to be undone to recover `lemma`.
     pub undone_rules: Vec<String>,
@@ -157,6 +160,8 @@ fn lemma_suffixes_for_class(cls: &ClassInfo) -> Vec<String> {
 
 struct RankedCandidate {
     score: u32,
+    has_lemma_ending: bool,
+    glide_score: u8,
     class_idx: usize,
     slot_idx: usize,
     analysis: Analysis,
@@ -167,6 +172,15 @@ pub(crate) fn analyse_form(
     req: &AnalyseRequest<'_>,
 ) -> Result<Vec<Analysis>, MorphError> {
     let (lang, compiled) = engine.find_language_compiled(req.language)?;
+
+    let raw_limit = MAX_LEMMA_OR_FORM_CHARS * RAW_PRE_NFC_MULTIPLIER;
+    if req.form.chars().count() > raw_limit {
+        return Err(MorphError::InputTooLong {
+            field: "form".to_string(),
+            limit: MAX_LEMMA_OR_FORM_CHARS,
+        });
+    }
+
     let form: String = req.form.nfc().collect();
     if form.chars().count() > MAX_LEMMA_OR_FORM_CHARS {
         return Err(MorphError::InputTooLong {
@@ -188,25 +202,49 @@ pub(crate) fn analyse_form(
     ranked.sort_by(|a, b| {
         Reverse(a.score)
             .cmp(&Reverse(b.score))
+            .then_with(|| Reverse(a.has_lemma_ending).cmp(&Reverse(b.has_lemma_ending)))
+            .then_with(|| Reverse(a.glide_score).cmp(&Reverse(b.glide_score)))
             .then_with(|| a.class_idx.cmp(&b.class_idx))
             .then_with(|| a.slot_idx.cmp(&b.slot_idx))
             .then_with(|| a.analysis.lemma.cmp(&b.analysis.lemma))
             .then_with(|| a.analysis.undone_rules.cmp(&b.analysis.undone_rules))
     });
 
-    let mut deduped = Vec::with_capacity(ranked.len().min(cap));
-    let mut seen: BTreeSet<(usize, usize, String)> = BTreeSet::new();
+    // Deduplicate by (class_idx, slot_idx, lemma), prioritizing one slot per distinct
+    // (class_idx, lemma) first so syncretic slots from one class do not crowd other classes out.
+    let mut seen_slot_keys: BTreeSet<(usize, usize, String)> = BTreeSet::new();
+    let mut unique_ordered = Vec::with_capacity(ranked.len());
     for cand in ranked {
         let key = (cand.class_idx, cand.slot_idx, cand.analysis.lemma.clone());
-        if seen.insert(key) {
-            deduped.push(cand.analysis);
-            if deduped.len() == cap {
-                break;
-            }
+        if seen_slot_keys.insert(key) {
+            unique_ordered.push(cand);
         }
     }
 
-    Ok(deduped)
+    let mut seen_lemma_class: BTreeSet<(usize, String)> = BTreeSet::new();
+    let mut primary = Vec::with_capacity(cap);
+    let mut syncretic = Vec::new();
+    for mut cand in unique_ordered {
+        let lc_key = (cand.class_idx, cand.analysis.lemma.clone());
+        if seen_lemma_class.insert(lc_key) {
+            cand.analysis.score = cand.analysis.score.saturating_add(PRIMARY_RANK_BONUS);
+            primary.push(cand.analysis);
+            if primary.len() == cap {
+                return Ok(primary);
+            }
+        } else {
+            syncretic.push(cand.analysis);
+        }
+    }
+
+    for extra in syncretic {
+        primary.push(extra);
+        if primary.len() == cap {
+            break;
+        }
+    }
+
+    Ok(primary)
 }
 
 fn collect_candidates(
@@ -248,20 +286,19 @@ fn evaluate_node_entries(
 
         let cls = &lang.classes[entry.class_idx];
         let class_rule_indices = &compiled.class_rules[entry.class_idx];
-        let non_junction_rules: Vec<&CompiledRule> = class_rule_indices
-            .iter()
-            .map(|&ri| &compiled.rules[ri])
-            .filter(|r| !r.match_pattern.contains('+') && !r.replace.is_empty())
-            .collect();
+        let non_junction_indices = &compiled.class_non_junction_rules[entry.class_idx];
 
-        let candidate_stems = generate_inverse_stems(base_stem.as_ref(), &non_junction_rules);
+        let candidate_stems =
+            generate_inverse_stems(base_stem.as_ref(), non_junction_indices, &compiled.rules);
         let slot = &cls.slots[entry.slot_idx].slot;
         let lemma_suffixes = &compiled.class_lemma_suffixes[entry.class_idx];
+        let has_lemma_ending = cls.lemma_ending.is_some();
 
         for cand_stem in candidate_stems {
-            if cand_stem.chars().count() < 2 {
+            if cand_stem.chars().count() < 2 || !stem_matches_glide_class(cls, &cand_stem) {
                 continue;
             }
+            let glide_score = stem_glide_score(cls, &cand_stem);
             let joined = format!("{cand_stem}+{}", entry.ending_text);
             let produced = apply_rules_forward(
                 class_rule_indices,
@@ -287,6 +324,8 @@ fn evaluate_node_entries(
                     let score = compute_score(entry.surface_suffix_chars, applied_rules.len());
                     out.push(RankedCandidate {
                         score,
+                        has_lemma_ending,
+                        glide_score,
                         class_idx: entry.class_idx,
                         slot_idx: entry.slot_idx,
                         analysis: Analysis {
@@ -303,14 +342,53 @@ fn evaluate_node_entries(
     }
 }
 
-fn generate_inverse_stems(base_stem: &str, non_junction_rules: &[&CompiledRule]) -> Vec<String> {
+fn is_j_glide_class(cls: &ClassInfo) -> bool {
+    cls.id.contains(".ja.")
+        || cls.id.ends_with(".ja")
+        || cls.id == "noun.jo.f"
+        || cls.id.starts_with("verb.st-j.")
+}
+
+fn stem_matches_glide_class(cls: &ClassInfo, stem: &str) -> bool {
+    if is_j_glide_class(cls) {
+        return stem.ends_with('j');
+    }
+    if cls.id == "adj.wa" {
+        return stem.ends_with('w');
+    }
+    true
+}
+
+fn stem_glide_score(cls: &ClassInfo, stem: &str) -> u8 {
+    if is_j_glide_class(cls) {
+        return if stem.ends_with('j') { 2 } else { 0 };
+    }
+    if cls.id == "adj.wa" {
+        return if stem.ends_with('w') { 2 } else { 0 };
+    }
+    let is_plain_a_or_o = matches!(
+        cls.id.as_str(),
+        "noun.a.m" | "noun.a.n" | "noun.o.f" | "adj.a"
+    );
+    if is_plain_a_or_o && stem.ends_with('j') {
+        0
+    } else {
+        1
+    }
+}
+
+fn generate_inverse_stems(
+    base_stem: &str,
+    non_junction_indices: &[usize],
+    rules: &[CompiledRule],
+) -> Vec<String> {
     let mut stems = Vec::new();
     let mut seen = BTreeSet::new();
     let initial = base_stem.to_string();
     seen.insert(initial.clone());
     stems.push(initial);
 
-    if non_junction_rules.is_empty() {
+    if non_junction_indices.is_empty() {
         return stems;
     }
 
@@ -322,7 +400,8 @@ fn generate_inverse_stems(base_stem: &str, non_junction_rules: &[&CompiledRule])
         }
         for idx in frontier_start..frontier_end {
             let cur = stems[idx].clone();
-            for rule in non_junction_rules {
+            for &ri in non_junction_indices {
+                let rule = &rules[ri];
                 for (pos, _) in cur.match_indices(&rule.replace) {
                     if stems.len() >= MAX_CANDIDATE_STEMS_PER_ENTRY {
                         return stems;
