@@ -6,6 +6,7 @@
 use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
+pub mod analyse;
 pub mod error;
 pub mod generate;
 pub mod rules;
@@ -19,6 +20,8 @@ pub mod authoring;
 #[cfg(feature = "authoring")]
 use authoring::compiler as authoring_compiler;
 
+pub use analyse::{AnalyseRequest, Analysis};
+use analyse::{SuffixTrie, build_suffix_index};
 pub use error::MorphError;
 pub use generate::GenerateRequest;
 use rules::CompiledRule;
@@ -52,6 +55,8 @@ pub(crate) struct CompiledLanguage {
     pub(crate) rules: Vec<CompiledRule>,
     pub(crate) class_index: BTreeMap<String, usize>,
     pub(crate) class_rules: Vec<Vec<usize>>,
+    pub(crate) suffix_trie: SuffixTrie,
+    pub(crate) class_lemma_suffixes: Vec<Vec<String>>,
 }
 
 /// Immutable, deterministic morphology engine backed by a loaded table pack.
@@ -155,6 +160,11 @@ impl Morphology {
         generate::generate_paradigm(self, req)
     }
 
+    /// Analyses an inflected surface form into ranked candidate lemmas, classes, and slots.
+    pub fn analyse(&self, req: &AnalyseRequest<'_>) -> Result<Vec<Analysis>, MorphError> {
+        analyse::analyse_form(self, req)
+    }
+
     pub(crate) fn find_language_compiled(
         &self,
         language: &str,
@@ -211,10 +221,14 @@ fn compile_languages(languages: &[LanguageTable]) -> Result<Vec<CompiledLanguage
             class_rules.push(indices);
         }
 
+        let (suffix_trie, class_lemma_suffixes) = build_suffix_index(lang, &rules, &class_rules);
+
         compiled.push(CompiledLanguage {
             rules,
             class_index,
             class_rules,
+            suffix_trie,
+            class_lemma_suffixes,
         });
     }
     Ok(compiled)

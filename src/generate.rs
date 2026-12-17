@@ -331,6 +331,19 @@ fn slot_has(slot: &Slot, feature: Feature, value: Value) -> bool {
     slot.features.contains(&(feature, value))
 }
 
+pub(crate) fn uses_present_stem(count: u8, slot: &Slot) -> bool {
+    if count == 3 {
+        slot_has(slot, Feature::VerbForm, Value::Inf)
+            || slot_has(slot, Feature::Tense, Value::Pres)
+                && (slot_has(slot, Feature::VerbForm, Value::Part)
+                    || slot_has(slot, Feature::Mood, Value::Sub)
+                    || (slot_has(slot, Feature::Mood, Value::Ind)
+                        && !slot_has(slot, Feature::Number, Value::Sing)))
+    } else {
+        slot_has(slot, Feature::VerbForm, Value::Inf) || slot_has(slot, Feature::Tense, Value::Pres)
+    }
+}
+
 fn select_stem<'a>(derived: &'a DerivedStems, slot: &Slot) -> &'a str {
     match derived {
         DerivedStems::Single(stem) => stem,
@@ -340,9 +353,7 @@ fn select_stem<'a>(derived: &'a DerivedStems, slot: &Slot) -> &'a str {
             past_plur,
             past_participle,
         } => {
-            if slot_has(slot, Feature::VerbForm, Value::Inf)
-                || slot_has(slot, Feature::Tense, Value::Pres)
-            {
+            if uses_present_stem(4, slot) {
                 present
             } else if slot_has(slot, Feature::Tense, Value::Past)
                 && slot_has(slot, Feature::VerbForm, Value::Part)
@@ -362,13 +373,7 @@ fn select_stem<'a>(derived: &'a DerivedStems, slot: &Slot) -> &'a str {
             past_sing,
             past_plur,
         } => {
-            if slot_has(slot, Feature::VerbForm, Value::Inf)
-                || slot_has(slot, Feature::Tense, Value::Pres)
-                    && (slot_has(slot, Feature::VerbForm, Value::Part)
-                        || slot_has(slot, Feature::Mood, Value::Sub)
-                        || (slot_has(slot, Feature::Mood, Value::Ind)
-                            && !slot_has(slot, Feature::Number, Value::Sing)))
-            {
+            if uses_present_stem(3, slot) {
                 present
             } else if slot_has(slot, Feature::Mood, Value::Ind)
                 && slot_has(slot, Feature::Number, Value::Sing)
@@ -395,12 +400,13 @@ fn build_base_rows(
         let stem = select_stem(derived, &class_slot.slot);
         let mut forms: Vec<Form> = Vec::with_capacity(class_slot.endings.len());
         for ending in &class_slot.endings {
-            let mut candidates = vec![(format!("{stem}+{}", ending.text), Vec::new())];
-            for &ri in class_rule_indices {
-                apply_rule_to_candidates(&mut candidates, &compiled.rules[ri], &lang.rule_classes);
-            }
-            for (raw, rules) in candidates {
-                let text = strip_junction_to_nfc(&raw);
+            let joined = format!("{stem}+{}", ending.text);
+            for (text, rules) in apply_rules_forward(
+                class_rule_indices,
+                &compiled.rules,
+                &lang.rule_classes,
+                &joined,
+            ) {
                 if !forms.iter().any(|existing| existing.text == text) {
                     forms.push(Form {
                         text,
@@ -416,6 +422,22 @@ fn build_base_rows(
         });
     }
     rows
+}
+
+pub(crate) fn apply_rules_forward(
+    class_rule_indices: &[usize],
+    rules: &[CompiledRule],
+    rule_classes: &std::collections::BTreeMap<String, Vec<String>>,
+    initial_joined: &str,
+) -> Vec<(String, Vec<String>)> {
+    let mut candidates = vec![(initial_joined.to_string(), Vec::new())];
+    for &ri in class_rule_indices {
+        apply_rule_to_candidates(&mut candidates, &rules[ri], rule_classes);
+    }
+    candidates
+        .into_iter()
+        .map(|(raw, applied)| (strip_junction_to_nfc(&raw), applied))
+        .collect()
 }
 
 fn strip_junction_to_nfc(raw: &str) -> String {

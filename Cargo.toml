@@ -27,5 +27,8 @@ sha2 = "0.11"
 toml = "1.2"
 unicode-normalization = "0.1"
 
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
+
 [lints.rust]
 unsafe_code = "forbid"

@@ -265,12 +265,12 @@ impl JunctionRule {
 #[derive(Clone, Debug)]
 pub(crate) struct CompiledRule {
     pub(crate) id: String,
-    match_pattern: String,
+    pub(crate) match_pattern: String,
     left_atoms: Vec<ContextAtom>,
     right_atoms: Vec<ContextAtom>,
     left_has_junction: bool,
     right_has_junction: bool,
-    replace: String,
+    pub(crate) replace: String,
     pub(crate) mode: RuleMode,
 }
 

@@ -230,3 +230,13 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Reason**: Matches `docs/spec.md` Errors, Limits, Junction rules, and Testing ("generates without error, or is listed in the report with a reason") while pre-compiling rule contexts and class rule indices on table pack load so strong verb generation runs well below the 100 us budget. `SF-426` tracks adding `gender_mismatch` and these `When`/`Data` cases to the `Errors` table in `docs/spec.md`.
 - **Spec section**: Generator, Junction rules, Overrides, Errors, Limits (`docs/spec.md` lines 164-203, 251-320)
 - **PR**: `wurda-morphology#10` (`SF-374`)
+
+## Morphological analyser candidate reconstruction and ranking
+
+- **Date**: 2026-12-17
+- **Question**: How should `Morphology::analyse()` handle `req.max == 0`, cross-junction rule suffixes (`ij+i -> ī`, `j+i -> i`, `i+i -> ī/i`, `X+t`), `PrincipalParts` verb classes without guessing ablaut, and `Analysis.score` encoding?
+- **Options**: (1) Only match literal table endings (`ending.text`) with raw `max` (`0` = 0 results) and guess strong verb ablaut, or (2) Index both literal endings and cross-junction surface suffixes in the load-time reversed-suffix trie, forward-verify every candidate through the class's compiled rules, reconstruct `PrincipalParts` lemmas only from present-stem slots via the `VerbForm=Inf` ending, treat `req.max == 0` as `DEFAULT_MAX_ANALYSES` (`10`, capped at `MAX_ANALYSES` = `20`), and encode `(ending_chars, undone_rules_count)` into integer `score`.
+- **Choice**: Option (2).
+- **Reason**: Indexing cross-junction surface suffixes allows forms like `hirdīs`, `hirdī`, `haris`, `abnīsi`, and `abnī` to recover `hirdijaz`, `harjaz`, and `abnijaną` accurately without brute-force scans; forward verification ensures every returned `(lemma, class, slot, undone_rules)` really produces the input surface form under the class's rules (eliminating false context matches); restricting `PrincipalParts` reconstruction to present-stem slots honors `docs/spec.md` line 12 (no ablaut guessing); `req.max == 0` uses `DEFAULT_MAX_ANALYSES` (`10`) per `Limits`; and `score = 1000 * ending_chars + (900 - 100 * undone_rules)` preserves `longer ending first, then fewer undone rules`, with ties broken deterministically by `(class_idx, slot_idx, lemma)`.
+- **Spec section**: Analyser, Rust API, Limits (`docs/spec.md` lines 204-216, 252, 277-278, 313-320)
+- **PR**: `SF-375`
