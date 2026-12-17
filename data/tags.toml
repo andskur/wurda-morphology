@@ -314,6 +314,8 @@ VERB = [
 
 # Canonical PRON slot order covering ungendered personal pronouns (Case|Number),
 # transnumeral reflexive forms (Case), and gendered demonstratives/interrogatives (Case|Gender|Number).
+# Note: Wiktionary {{gem-pro-personal pronouns}} has no Gen column and merges Dat/Ins, so personal
+# and reflexive Case=Gen slots stay defective and Ins copies Dat in SF-436 / SF-376.
 PRON = [
   "Case=Nom|Number=Sing",
   "Case=Acc|Number=Sing",

@@ -1,0 +1,237 @@
+# Provenance-attributed Proto-Germanic pronoun and irregular determiner fixture.
+# Columns (tab-separated): lemma, verification, source, slot, forms (comma-separated or '-'), note.
+# Sources:
+# - Wiktionary extract (2026-10-01) / expanded declension templates:
+#   {{gem-pro-personal pronouns}}, {{gem-decl-adj-irreg}}, {{gem-decl-num-pron}},
+#   {{gem-decl-pron-hwaz}}, {{gem-decl-pron-hwazuh}}, {{gem-decl-sa|clitic=ī}}
+# - Old Swift app (commit 6879580): PronounInflectionData.swift, IrregularDeterminers.swift
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:18-40	Case=Nom|Number=Sing	ek,ik	includes unstressed *ik
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:18-40	Case=Acc|Number=Sing	mek,mik	includes unstressed *mik
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}})	Case=Gen|Number=Sing	-	template omits genitive (SF-376)
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:22	Case=Dat|Number=Sing	miz	
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:23	Case=Ins|Number=Sing	miz	copies dative (merged Dat/Ins column)
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:27	Case=Nom|Number=Dual	wet,wit	includes unstressed *wit
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:28	Case=Acc|Number=Dual	unk	
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}})	Case=Gen|Number=Dual	-	template omits genitive (SF-376)
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:29	Case=Dat|Number=Dual	unkiz	
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:30	Case=Ins|Number=Dual	unkiz	copies dative (merged Dat/Ins column)
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:34	Case=Nom|Number=Plur	wīz,wiz	includes unstressed *wiz
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:35	Case=Acc|Number=Plur	uns	
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}})	Case=Gen|Number=Plur	-	template omits genitive (SF-376)
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:36	Case=Dat|Number=Plur	unsiz	
+ek	wiktionary	wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:37	Case=Ins|Number=Plur	unsiz	copies dative (merged Dat/Ins column)
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:18-40	Case=Nom|Number=Sing	þū	
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:21	Case=Acc|Number=Sing	þek,þik	includes unstressed *þik
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}})	Case=Gen|Number=Sing	-	template omits genitive (SF-376)
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:22	Case=Dat|Number=Sing	þiz	
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:23	Case=Ins|Number=Sing	þiz	copies dative (merged Dat/Ins column)
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:27	Case=Nom|Number=Dual	jut,jit	includes *jit variant
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:28	Case=Acc|Number=Dual	inkw	
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}})	Case=Gen|Number=Dual	-	template omits genitive (SF-376)
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:29	Case=Dat|Number=Dual	inkwiz	
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:30	Case=Ins|Number=Dual	inkwiz	copies dative (merged Dat/Ins column)
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:34	Case=Nom|Number=Plur	jūz,jīz	includes *jīz variant
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:35	Case=Acc|Number=Plur	izwiz	
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}})	Case=Gen|Number=Plur	-	template omits genitive (SF-376)
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:36	Case=Dat|Number=Plur	izwiz	
+þū	wiktionary	wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:37	Case=Ins|Number=Plur	izwiz	copies dative (merged Dat/Ins column)
+se-	wiktionary	wiktionary:Reconstruction:Proto-Germanic/se- ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:20-38	Case=Nom	-	no nominative (Wiktionary shows stem (*se-) in parentheses); SF-426
+se-	wiktionary	wiktionary:Reconstruction:Proto-Germanic/se- ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:21	Case=Acc	sek,sik	includes unstressed *sik
+se-	wiktionary	wiktionary:Reconstruction:Proto-Germanic/se- ({{gem-pro-personal pronouns}})	Case=Gen	-	template omits genitive (SF-376)
+se-	wiktionary	wiktionary:Reconstruction:Proto-Germanic/se- ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:22	Case=Dat	siz	
+se-	wiktionary	wiktionary:Reconstruction:Proto-Germanic/se- ({{gem-pro-personal pronouns}}); PronounInflectionData.swift:23	Case=Ins	siz	copies dative (merged Dat/Ins column)
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Nom|Gender=Masc|Number=Sing	iz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Nom|Gender=Fem|Number=Sing	sī	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Nom|Gender=Neut|Number=Sing	it	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Acc|Gender=Masc|Number=Sing	inǭ	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Acc|Gender=Fem|Number=Sing	ijǭ	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Acc|Gender=Neut|Number=Sing	it	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Gen|Gender=Masc|Number=Sing	es	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Gen|Gender=Fem|Number=Sing	ezōz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Gen|Gender=Neut|Number=Sing	es	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Dat|Gender=Masc|Number=Sing	immai	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Dat|Gender=Fem|Number=Sing	ezōi	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Dat|Gender=Neut|Number=Sing	immai	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Ins|Gender=Masc|Number=Sing	inō	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Ins|Gender=Fem|Number=Sing	ezō	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Ins|Gender=Neut|Number=Sing	inō	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Nom|Gender=Masc|Number=Plur	īz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Nom|Gender=Fem|Number=Plur	ijôz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Nom|Gender=Neut|Number=Plur	ijō	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Acc|Gender=Masc|Number=Plur	inz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Acc|Gender=Fem|Number=Plur	ijōz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Acc|Gender=Neut|Number=Plur	ijō	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Gen|Gender=Masc|Number=Plur	ezǫ̂	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Gen|Gender=Fem|Number=Plur	ezǫ̂	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Gen|Gender=Neut|Number=Plur	ezǫ̂	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Dat|Gender=Masc|Number=Plur	imaz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Dat|Gender=Fem|Number=Plur	imaz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Dat|Gender=Neut|Number=Plur	imaz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Ins|Gender=Masc|Number=Plur	imiz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Ins|Gender=Fem|Number=Plur	imiz	
+iz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/iz ({{gem-decl-adj-irreg}}); PronounInflectionData.swift:109-124	Case=Ins|Gender=Neut|Number=Plur	imiz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Nom|Gender=Masc|Number=Plur	bai	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Nom|Gender=Fem|Number=Plur	bōz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Nom|Gender=Neut|Number=Plur	bō	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Acc|Gender=Masc|Number=Plur	banz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Acc|Gender=Fem|Number=Plur	bōz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Acc|Gender=Neut|Number=Plur	bō	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Gen|Gender=Masc|Number=Plur	bajjǫ̂	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Gen|Gender=Fem|Number=Plur	bajjǫ̂	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Gen|Gender=Neut|Number=Plur	bajjǫ̂	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Dat|Gender=Masc|Number=Plur	baimaz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Dat|Gender=Fem|Number=Plur	baimaz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Dat|Gender=Neut|Number=Plur	baimaz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Ins|Gender=Masc|Number=Plur	baimiz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Ins|Gender=Fem|Number=Plur	baimiz	
+bai	wiktionary	wiktionary:Reconstruction:Proto-Germanic/bai ({{gem-decl-num-pron}}); IrregularDeterminers.swift:13-23	Case=Ins|Gender=Neut|Number=Plur	baimiz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Nom|Gender=Masc|Number=Sing	sa	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Nom|Gender=Fem|Number=Sing	sō	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Nom|Gender=Neut|Number=Sing	þat,þatō	includes Wiktionary þatō variant
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Acc|Gender=Masc|Number=Sing	þanǭ	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Acc|Gender=Fem|Number=Sing	þǭ	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Acc|Gender=Neut|Number=Sing	þat,þatō	includes Wiktionary þatō variant
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Gen|Gender=Masc|Number=Sing	þas	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Gen|Gender=Fem|Number=Sing	þaizōz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Gen|Gender=Neut|Number=Sing	þas	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Dat|Gender=Masc|Number=Sing	þammai	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Dat|Gender=Fem|Number=Sing	þaizōi	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Dat|Gender=Neut|Number=Sing	þammai	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Ins|Gender=Masc|Number=Sing	þanō	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Ins|Gender=Fem|Number=Sing	þaizō	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Ins|Gender=Neut|Number=Sing	þanō	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Nom|Gender=Masc|Number=Plur	þai	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Nom|Gender=Fem|Number=Plur	þôz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Nom|Gender=Neut|Number=Plur	þō	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Acc|Gender=Masc|Number=Plur	þanz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Acc|Gender=Fem|Number=Plur	þōz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Acc|Gender=Neut|Number=Plur	þō	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Gen|Gender=Masc|Number=Plur	þaizǫ̂	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Gen|Gender=Fem|Number=Plur	þaizǫ̂	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Gen|Gender=Neut|Number=Plur	þaizǫ̂	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Dat|Gender=Masc|Number=Plur	þaimaz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Dat|Gender=Fem|Number=Plur	þaimaz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Dat|Gender=Neut|Number=Plur	þaimaz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Ins|Gender=Masc|Number=Plur	þaimiz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Ins|Gender=Fem|Number=Plur	þaimiz	
+sa	wiktionary	wiktionary:Reconstruction:Proto-Germanic/sa ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:24-41	Case=Ins|Gender=Neut|Number=Plur	þaimiz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Nom|Gender=Masc|Number=Sing	hiz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:45	Case=Nom|Gender=Fem|Number=Sing	hijō	uncertain on Wiktionary: hijō?; parked on SF-426
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Nom|Gender=Neut|Number=Sing	hit	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Acc|Gender=Masc|Number=Sing	hinǭ	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Acc|Gender=Fem|Number=Sing	hijǭ	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Acc|Gender=Neut|Number=Sing	hit	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Gen|Gender=Masc|Number=Sing	hes	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Gen|Gender=Fem|Number=Sing	hezōz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Gen|Gender=Neut|Number=Sing	hes	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Dat|Gender=Masc|Number=Sing	himmai	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Dat|Gender=Fem|Number=Sing	hezōi	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Dat|Gender=Neut|Number=Sing	himmai	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Ins|Gender=Masc|Number=Sing	hinō	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Ins|Gender=Fem|Number=Sing	hezō	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Ins|Gender=Neut|Number=Sing	hinō	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Nom|Gender=Masc|Number=Plur	hīz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Nom|Gender=Fem|Number=Plur	hijōz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Nom|Gender=Neut|Number=Plur	hijō	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Acc|Gender=Masc|Number=Plur	hinz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Acc|Gender=Fem|Number=Plur	hijōz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Acc|Gender=Neut|Number=Plur	hijō	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Gen|Gender=Masc|Number=Plur	hezǫ̂	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Gen|Gender=Fem|Number=Plur	hezǫ̂	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Gen|Gender=Neut|Number=Plur	hezǫ̂	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Dat|Gender=Masc|Number=Plur	himaz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Dat|Gender=Fem|Number=Plur	himaz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Dat|Gender=Neut|Number=Plur	himaz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Ins|Gender=Masc|Number=Plur	himiz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Ins|Gender=Fem|Number=Plur	himiz	
+hiz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hiz ({{gem-decl-adj-irreg}}); IrregularDeterminers.swift:42-59	Case=Ins|Gender=Neut|Number=Plur	himiz	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Nom|Gender=Masc|Number=Sing	hwaz	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Nom|Gender=Fem|Number=Sing	hwō	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Nom|Gender=Neut|Number=Sing	hwat	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Acc|Gender=Masc|Number=Sing	hwanǭ	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Acc|Gender=Fem|Number=Sing	hwǭ	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Acc|Gender=Neut|Number=Sing	hwat	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Gen|Gender=Masc|Number=Sing	hwes	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Gen|Gender=Fem|Number=Sing	hwezōz	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Gen|Gender=Neut|Number=Sing	hwes	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Dat|Gender=Masc|Number=Sing	hwammai	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Dat|Gender=Fem|Number=Sing	hwezōi	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Dat|Gender=Neut|Number=Sing	hwammai	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:58	Case=Ins|Gender=Masc|Number=Sing	hwē,hwī,hwō	Wiktionary lists hwē/hwī/hwō (Swift splits hwē Masc)
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:52-59	Case=Ins|Gender=Fem|Number=Sing	hwezō	
+hwaz	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwaz ({{gem-decl-pron-hwaz}}); PronounInflectionData.swift:58	Case=Ins|Gender=Neut|Number=Sing	hwē,hwī,hwō	Wiktionary lists hwē/hwī/hwō (Swift splits hwō Neut)
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Nom|Gender=Masc|Number=Sing	hwazuh	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Nom|Gender=Fem|Number=Sing	hwōhw	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Nom|Gender=Neut|Number=Sing	hwatuh	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Acc|Gender=Masc|Number=Sing	hwanǭhw	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Acc|Gender=Fem|Number=Sing	hwǭhw	Swift PronounInflectionData.swift:46 typo "hwōhw"; SF-426
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Acc|Gender=Neut|Number=Sing	hwatuh	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Gen|Gender=Masc|Number=Sing	hwesuh	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Gen|Gender=Fem|Number=Sing	hwezōzuh	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Gen|Gender=Neut|Number=Sing	hwesuh	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Dat|Gender=Masc|Number=Sing	hwammaihw	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Dat|Gender=Fem|Number=Sing	hwezōihw	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Dat|Gender=Neut|Number=Sing	hwammaihw	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Ins|Gender=Masc|Number=Sing	hwēhw,hwīhw,hwōhw	Swift splits hwēhw Masc
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Ins|Gender=Fem|Number=Sing	hwezōhw	
+hwazuh	wiktionary	wiktionary:Reconstruction:Proto-Germanic/hwazuh ({{gem-decl-pron-hwazuh}})	Case=Ins|Gender=Neut|Number=Sing	hwēhw,hwīhw,hwōhw	Swift splits hwōhw Neut
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Nom|Gender=Masc|Number=Sing	saī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Nom|Gender=Fem|Number=Sing	sōī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Nom|Gender=Neut|Number=Sing	þatī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Acc|Gender=Masc|Number=Sing	þanǭī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Acc|Gender=Fem|Number=Sing	þǭī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Acc|Gender=Neut|Number=Sing	þatī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Gen|Gender=Masc|Number=Sing	þasī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Gen|Gender=Fem|Number=Sing	þaizōzī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Gen|Gender=Neut|Number=Sing	þasī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Dat|Gender=Masc|Number=Sing	þammaiī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Dat|Gender=Fem|Number=Sing	þaizōiī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Dat|Gender=Neut|Number=Sing	þammaiī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Ins|Gender=Masc|Number=Sing	þanōī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Ins|Gender=Fem|Number=Sing	þaizōī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Ins|Gender=Neut|Number=Sing	þanōī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Nom|Gender=Masc|Number=Plur	þaiī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Nom|Gender=Fem|Number=Plur	þôzī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Nom|Gender=Neut|Number=Plur	þōī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Acc|Gender=Masc|Number=Plur	þanzī	Swift PronounInflectionData.swift:87 typo "þanzuh"; SF-426
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Acc|Gender=Fem|Number=Plur	þōzī	Swift PronounInflectionData.swift:87 typo "þôzī"; SF-426
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Acc|Gender=Neut|Number=Plur	þōī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Gen|Gender=Masc|Number=Plur	þaizǫ̂ī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Gen|Gender=Fem|Number=Plur	þaizǫ̂ī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Gen|Gender=Neut|Number=Plur	þaizǫ̂ī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Dat|Gender=Masc|Number=Plur	þaimazī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Dat|Gender=Fem|Number=Plur	þaimazī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Dat|Gender=Neut|Number=Plur	þaimazī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Ins|Gender=Masc|Number=Plur	þaimizī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Ins|Gender=Fem|Number=Plur	þaimizī	
+saī	wiktionary	wiktionary:Reconstruction:Proto-Germanic/saī ({{gem-decl-sa|clitic=ī}})	Case=Ins|Gender=Neut|Number=Plur	þaimizī	
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Nom|Gender=Masc|Number=Sing	sahw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Nom|Gender=Fem|Number=Sing	sōhw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Nom|Gender=Neut|Number=Sing	þatuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Acc|Gender=Masc|Number=Sing	þanǭhw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Acc|Gender=Fem|Number=Sing	þǭhw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Acc|Gender=Neut|Number=Sing	þatuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Gen|Gender=Masc|Number=Sing	þasuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Gen|Gender=Fem|Number=Sing	þaizōzuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Gen|Gender=Neut|Number=Sing	þasuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Dat|Gender=Masc|Number=Sing	þammaihw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Dat|Gender=Fem|Number=Sing	þaizōihw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Dat|Gender=Neut|Number=Sing	þammaihw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Ins|Gender=Masc|Number=Sing	þanōhw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Ins|Gender=Fem|Number=Sing	þaizōhw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Ins|Gender=Neut|Number=Sing	þanōhw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Nom|Gender=Masc|Number=Plur	þaihw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Nom|Gender=Fem|Number=Plur	þôzuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Nom|Gender=Neut|Number=Plur	þōhw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Acc|Gender=Masc|Number=Plur	þanzuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Acc|Gender=Fem|Number=Plur	þōzuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Acc|Gender=Neut|Number=Plur	þōhw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Gen|Gender=Masc|Number=Plur	þaizǫ̂hw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Gen|Gender=Fem|Number=Plur	þaizǫ̂hw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Gen|Gender=Neut|Number=Plur	þaizǫ̂hw	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Dat|Gender=Masc|Number=Plur	þaimazuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Dat|Gender=Fem|Number=Plur	þaimazuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Dat|Gender=Neut|Number=Plur	þaimazuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Ins|Gender=Masc|Number=Plur	þaimizuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Ins|Gender=Fem|Number=Plur	þaimizuh	old app only, unverified on Wiktionary; SF-426
+sahw	old-app-only-unverified	ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76	Case=Ins|Gender=Neut|Number=Plur	þaimizuh	old app only, unverified on Wiktionary; SF-426

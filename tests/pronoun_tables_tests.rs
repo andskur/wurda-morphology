@@ -1,10 +1,76 @@
+use std::collections::BTreeMap;
+
 use wurda_morphology::tablepack::encode_table_pack;
 use wurda_morphology::{
     Form, LanguageTable, Morphology, Origin, Override, Paradigm, PartOfSpeech, Row, Slot, StemRule,
     TablePackPayload,
 };
 
-fn make_pronoun_override(morph: &Morphology, slots_and_forms: &[(&str, &[&str])]) -> Override {
+const PRONOUN_FIXTURE: &str = include_str!("fixtures/gem-pro-pronoun-paradigms.tsv");
+
+struct FixtureRow<'a> {
+    verification: &'a str,
+    source: &'a str,
+    slot: &'a str,
+    forms: Vec<&'a str>,
+    note: &'a str,
+}
+
+fn load_fixture() -> BTreeMap<&'static str, Vec<FixtureRow<'static>>> {
+    let mut map: BTreeMap<&'static str, Vec<FixtureRow<'static>>> = BTreeMap::new();
+    for (idx, line) in PRONOUN_FIXTURE.lines().enumerate() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        assert_eq!(
+            cols.len(),
+            6,
+            "fixture line {} must have 6 tab-separated columns: {line}",
+            idx + 1
+        );
+        let forms = if cols[4] == "-" {
+            Vec::new()
+        } else {
+            cols[4].split(',').collect()
+        };
+        map.entry(cols[0]).or_default().push(FixtureRow {
+            verification: cols[1],
+            source: cols[2],
+            slot: cols[3],
+            forms,
+            note: cols[5],
+        });
+    }
+    map
+}
+
+/// Builds `Override::Full` from the committed provenance-attributed fixture and verifies:
+/// 1. Every slot exists in `slot_order.PRON` in canonical monotonic order.
+/// 2. `Override::Full` and `Paradigm` roundtrip cleanly through `postcard`.
+/// 3. The decoded forms match the committed provenance fixture row-for-row.
+///
+/// Scope note: SF-373 validates `pron.full`, the 50-slot `slot_order.PRON` shape/order, and
+/// `Override::Full` serialization against these sourced tables. `SF-374` owns running them
+/// through `Morphology::generate()`, and `SF-436` populates them as `overrides.set`
+/// (`kind = "full"`) YAML entries in `wurda-lexicon-data`.
+fn assert_override_matches_fixture<'a>(
+    morph: &Morphology,
+    fixture: &'a BTreeMap<&'static str, Vec<FixtureRow<'static>>>,
+    lemma: &str,
+    expected_verification: &str,
+    expected_slot_count: usize,
+) -> &'a [FixtureRow<'static>] {
+    let expected_rows = fixture
+        .get(lemma)
+        .unwrap_or_else(|| panic!("missing fixture lemma {lemma}"));
+    assert_eq!(
+        expected_rows.len(),
+        expected_slot_count,
+        "unexpected slot count for {lemma}"
+    );
+
     let valid_order: Vec<String> = morph
         .tags()
         .slot_order
@@ -15,24 +81,37 @@ fn make_pronoun_override(morph: &Morphology, slots_and_forms: &[(&str, &[&str])]
         .collect();
 
     let mut last_idx: Option<usize> = None;
-    let rows = slots_and_forms
+    let rows = expected_rows
         .iter()
-        .map(|(slot_str, form_strs)| {
+        .map(|frow| {
+            assert_eq!(
+                frow.verification, expected_verification,
+                "verification mismatch for {lemma} at {}",
+                frow.slot
+            );
+            assert!(
+                !frow.source.is_empty(),
+                "missing provenance for {lemma} at {}",
+                frow.slot
+            );
+
             let idx = valid_order
                 .iter()
-                .position(|s| s == slot_str)
-                .unwrap_or_else(|| panic!("slot '{slot_str}' missing from slot_order.PRON"));
+                .position(|s| s == frow.slot)
+                .unwrap_or_else(|| panic!("slot '{}' missing from slot_order.PRON", frow.slot));
             if let Some(prev) = last_idx {
                 assert!(
                     idx > prev,
-                    "slot '{slot_str}' ({idx}) must appear after previous slot ({prev})"
+                    "slot '{}' ({idx}) must appear after previous slot ({prev})",
+                    frow.slot
                 );
             }
             last_idx = Some(idx);
 
-            let slot =
-                Slot::parse(slot_str).unwrap_or_else(|e| panic!("invalid slot '{slot_str}': {e}"));
-            let forms = form_strs
+            let slot = Slot::parse(frow.slot)
+                .unwrap_or_else(|e| panic!("invalid slot '{}': {e}", frow.slot));
+            let forms = frow
+                .forms
                 .iter()
                 .map(|text| Form {
                     text: (*text).to_string(),
@@ -44,11 +123,7 @@ fn make_pronoun_override(morph: &Morphology, slots_and_forms: &[(&str, &[&str])]
         })
         .collect();
 
-    Override::Full { rows }
-}
-
-fn assert_override_roundtrip(morph: &Morphology, lemma: &str, slots_and_forms: &[(&str, &[&str])]) {
-    let ov = make_pronoun_override(morph, slots_and_forms);
+    let ov = Override::Full { rows };
     let encoded = postcard::to_allocvec(&ov).expect("serialize Override::Full");
     let decoded: Override = postcard::from_bytes(&encoded).expect("deserialize Override::Full");
     assert_eq!(decoded, ov, "roundtrip mismatch for {lemma}");
@@ -64,22 +139,23 @@ fn assert_override_roundtrip(morph: &Morphology, lemma: &str, slots_and_forms: &
     };
     let p_bytes = postcard::to_allocvec(&paradigm).expect("serialize Paradigm");
     let p_decoded: Paradigm = postcard::from_bytes(&p_bytes).expect("deserialize Paradigm");
-    assert_eq!(p_decoded.rows.len(), slots_and_forms.len());
+    assert_eq!(p_decoded.rows.len(), expected_rows.len());
 
-    for (row, (expected_slot, expected_forms)) in p_decoded.rows.iter().zip(slots_and_forms.iter())
-    {
+    for (row, expected) in p_decoded.rows.iter().zip(expected_rows.iter()) {
         assert_eq!(
             row.slot.to_string(),
-            *expected_slot,
+            expected.slot,
             "slot mismatch for {lemma}"
         );
         let actual_texts: Vec<&str> = row.forms.iter().map(|f| f.text.as_str()).collect();
         assert_eq!(
-            actual_texts.as_slice(),
-            *expected_forms,
-            "forms mismatch for {lemma} at {expected_slot}"
+            actual_texts, expected.forms,
+            "forms mismatch for {lemma} at {}",
+            expected.slot
         );
     }
+
+    expected_rows.as_slice()
 }
 
 #[test]
@@ -109,7 +185,7 @@ fn pron_full_and_fifty_slot_order_load_from_builtin_and_runtime_pack() {
     // 5 transnumeral Case slots for reflexive *se-
     assert_eq!(
         &pron_slots[15..20],
-        &["Case=Nom", "Case=Acc", "Case=Gen", "Case=Dat", "Case=Ins",]
+        &["Case=Nom", "Case=Acc", "Case=Gen", "Case=Dat", "Case=Ins"]
     );
     // 30 Case|Gender|Number slots for gendered pronouns and irregular determiners
     assert_eq!(pron_slots[20], "Case=Nom|Gender=Masc|Number=Sing");
@@ -149,372 +225,142 @@ fn pron_full_and_fifty_slot_order_load_from_builtin_and_runtime_pack() {
 }
 
 #[test]
-fn personal_and_reflexive_pronouns_match_swift_and_wiktionary() {
+fn personal_and_reflexive_pronouns_match_wiktionary() {
     let morph = Morphology::builtin();
+    let fixture = load_fixture();
 
-    // Source: ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:18-40
-    // Cross-checked against wiktionary:Reconstruction:Proto-Germanic/ek (gem-pron):
-    // Wiktionary also lists unstressed variants (*ik, *mik, *wit, *wiz) and lacks a genitive cell
-    // (possessive *mīnaz, *unkeraz, *unseraz are standalone adj.a determiners).
-    assert_override_roundtrip(
-        morph,
-        "ek",
-        &[
-            ("Case=Nom|Number=Sing", &["ek", "ik"]),
-            ("Case=Acc|Number=Sing", &["mek", "mik"]),
-            ("Case=Gen|Number=Sing", &[]),
-            ("Case=Dat|Number=Sing", &["miz"]),
-            ("Case=Ins|Number=Sing", &["miz"]),
-            ("Case=Nom|Number=Dual", &["wet", "wit"]),
-            ("Case=Acc|Number=Dual", &["unk"]),
-            ("Case=Gen|Number=Dual", &[]),
-            ("Case=Dat|Number=Dual", &["unkiz"]),
-            ("Case=Ins|Number=Dual", &["unkiz"]),
-            ("Case=Nom|Number=Plur", &["wīz", "wiz"]),
-            ("Case=Acc|Number=Plur", &["uns"]),
-            ("Case=Gen|Number=Plur", &[]),
-            ("Case=Dat|Number=Plur", &["unsiz"]),
-            ("Case=Ins|Number=Plur", &["unsiz"]),
-        ],
+    // Source: wiktionary:Reconstruction:Proto-Germanic/ek ({{gem-pro-personal pronouns}}),
+    // cross-checked with PronounInflectionData.swift:18-40.
+    // Template omits genitive and merges Dat/Ins; Wiktionary adds unstressed *ik, *mik, *wit, *wiz.
+    let ek_rows = assert_override_matches_fixture(morph, &fixture, "ek", "wiktionary", 15);
+    assert!(
+        ek_rows[2].forms.is_empty(),
+        "personal Gen Sing is defective"
+    );
+    assert_eq!(ek_rows[0].forms, vec!["ek", "ik"]);
+
+    // Source: wiktionary:Reconstruction:Proto-Germanic/þū ({{gem-pro-personal pronouns}}),
+    // cross-checked with PronounInflectionData.swift:18-40.
+    // Template omits genitive and merges Dat/Ins; Wiktionary adds *þik, *jit, *jīz.
+    let thu_rows = assert_override_matches_fixture(morph, &fixture, "þū", "wiktionary", 15);
+    assert_eq!(thu_rows[5].forms, vec!["jut", "jit"]);
+    assert_eq!(thu_rows[10].forms, vec!["jūz", "jīz"]);
+
+    // Source: wiktionary:Reconstruction:Proto-Germanic/se- (transnumeral {{gem-pro-personal pronouns}}),
+    // differing from PronounInflectionData.swift:20-38 (which repeats se/sek/siz across numbers).
+    // Reflexive has no nominative (Wiktionary shows the stem (*se-) in parentheses), so Case=Nom
+    // stays defective (parked on SF-426).
+    let se_rows = assert_override_matches_fixture(morph, &fixture, "se-", "wiktionary", 5);
+    assert!(se_rows[0].forms.is_empty());
+    assert!(
+        se_rows[0].note.contains("no nominative") && se_rows[0].note.contains("(*se-)"),
+        "expected *se- nominative note, got {:?}",
+        se_rows[0].note
     );
 
-    // Source: PronounInflectionData.swift:18-40 and wiktionary:Reconstruction:Proto-Germanic/þū (gem-pron).
-    // Wiktionary adds unstressed *þik and dual *jit / plural *jīz variants.
-    assert_override_roundtrip(
-        morph,
-        "þū",
-        &[
-            ("Case=Nom|Number=Sing", &["þū"]),
-            ("Case=Acc|Number=Sing", &["þek", "þik"]),
-            ("Case=Gen|Number=Sing", &[]),
-            ("Case=Dat|Number=Sing", &["þiz"]),
-            ("Case=Ins|Number=Sing", &["þiz"]),
-            ("Case=Nom|Number=Dual", &["jut", "jit"]),
-            ("Case=Acc|Number=Dual", &["inkw"]),
-            ("Case=Gen|Number=Dual", &[]),
-            ("Case=Dat|Number=Dual", &["inkwiz"]),
-            ("Case=Ins|Number=Dual", &["inkwiz"]),
-            ("Case=Nom|Number=Plur", &["jūz", "jīz"]),
-            ("Case=Acc|Number=Plur", &["izwiz"]),
-            ("Case=Gen|Number=Plur", &[]),
-            ("Case=Dat|Number=Plur", &["izwiz"]),
-            ("Case=Ins|Number=Plur", &["izwiz"]),
-        ],
-    );
-
-    // Source: wiktionary:Reconstruction:Proto-Germanic/se- (transnumeral reflexive, gem-pron) and
-    // PronounInflectionData.swift:20-38 (which repeats se/sek/siz across numbers).
-    // Nominative *se- is unattested (empty defective slot pending SF-426 review vs Swift "se").
-    assert_override_roundtrip(
-        morph,
-        "se-",
-        &[
-            ("Case=Nom", &[]),
-            ("Case=Acc", &["sek", "sik"]),
-            ("Case=Gen", &[]),
-            ("Case=Dat", &["siz"]),
-            ("Case=Ins", &["siz"]),
-        ],
-    );
-
-    // Verify possessive determiners cited under PronounInflectionData.swift .possessive resolve as adj.a.
+    // Wiktionary expands *mīnaz and the other 6 Swift .possessive determiners as "a-stem, strong
+    // only" ({{gem-decl-adj}}), lacking weak forms. Plain adj.a supplies 30 strong + 30 weak
+    // slots, so moving possessives to adj.a requires marking weak slots defective in SF-436 (SF-426).
     let adj_a = morph.class("gem-pro", "adj.a").expect("adj.a");
-    for poss in [
-        "mīnaz", "þīnaz", "sīnaz", "unkeraz", "inkweraz", "unseraz", "izweraz",
+    let strong_slots: Vec<_> = adj_a
+        .slots
+        .iter()
+        .filter(|s| s.slot.to_string().contains("Strength=Strong"))
+        .collect();
+    let weak_slots: Vec<_> = adj_a
+        .slots
+        .iter()
+        .filter(|s| s.slot.to_string().contains("Strength=Weak"))
+        .collect();
+    assert_eq!(strong_slots.len(), 30);
+    assert_eq!(weak_slots.len(), 30);
+
+    let StemRule::Strip { strip } = &adj_a.stem else {
+        panic!("expected Strip stem rule on adj.a");
+    };
+    assert_eq!(strip, "az");
+    let masc_nom_sg = strong_slots
+        .iter()
+        .find(|s| s.slot.to_string() == "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong")
+        .expect("strong masc nom sg");
+    let fem_nom_sg = strong_slots
+        .iter()
+        .find(|s| s.slot.to_string() == "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong")
+        .expect("strong fem nom sg");
+    let neut_nom_sg = strong_slots
+        .iter()
+        .find(|s| s.slot.to_string() == "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong")
+        .expect("strong neut nom sg");
+
+    for (poss, expected_neut) in [
+        ("mīnaz", &["mīną", "mīnat", "mīnatō"][..]),
+        ("þīnaz", &["þīną", "þīnat", "þīnatō"]),
+        ("sīnaz", &["sīną", "sīnat", "sīnatō"]),
+        ("unkeraz", &["unkerą", "unkerat", "unkeratō"]),
+        ("inkweraz", &["inkwerą", "inkwerat", "inkweratō"]),
+        ("unseraz", &["unserą", "unserat", "unseratō"]),
+        ("izweraz", &["izwerą", "izwerat", "izweratō"]),
     ] {
-        let stem = match &adj_a.stem {
-            StemRule::Strip { strip } => poss.strip_suffix(strip.as_str()),
-            _ => None,
-        };
-        assert!(
-            stem.is_some(),
-            "possessive determiner {poss} must match adj.a stem strip"
+        let stem = poss
+            .strip_suffix(strip.as_str())
+            .unwrap_or_else(|| panic!("possessive {poss} must strip -az"));
+        assert_eq!(format!("{stem}{}", masc_nom_sg.endings[0].text), poss);
+        assert_eq!(
+            format!("{stem}{}", fem_nom_sg.endings[0].text),
+            format!("{stem}ō")
         );
+        let neut_forms: Vec<String> = neut_nom_sg
+            .endings
+            .iter()
+            .map(|e| format!("{stem}{}", e.text))
+            .collect();
+        assert_eq!(neut_forms, expected_neut);
     }
 }
 
 #[test]
-fn gendered_pronouns_and_determiners_match_swift_and_wiktionary() {
+fn gendered_pronouns_and_determiners_match_wiktionary() {
     let morph = Morphology::builtin();
+    let fixture = load_fixture();
 
-    // Note: These Override::Full tables represent curated lexicon forms (SF-380) and must be
-    // exercised through Morphology::generate() once the runtime generator lands in SF-374.
+    // iz ({{gem-decl-adj-irreg}} / PronounInflectionData.swift:109-124; 0 diffs)
+    assert_override_matches_fixture(morph, &fixture, "iz", "wiktionary", 30);
 
-    // Source: PronounInflectionData.swift:109-124 and wiktionary:Reconstruction:Proto-Germanic/iz (0 diffs).
-    assert_override_roundtrip(
-        morph,
-        "iz",
-        &[
-            ("Case=Nom|Gender=Masc|Number=Sing", &["iz"]),
-            ("Case=Nom|Gender=Fem|Number=Sing", &["sī"]),
-            ("Case=Nom|Gender=Neut|Number=Sing", &["it"]),
-            ("Case=Acc|Gender=Masc|Number=Sing", &["inǭ"]),
-            ("Case=Acc|Gender=Fem|Number=Sing", &["ijǭ"]),
-            ("Case=Acc|Gender=Neut|Number=Sing", &["it"]),
-            ("Case=Gen|Gender=Masc|Number=Sing", &["es"]),
-            ("Case=Gen|Gender=Fem|Number=Sing", &["ezōz"]),
-            ("Case=Gen|Gender=Neut|Number=Sing", &["es"]),
-            ("Case=Dat|Gender=Masc|Number=Sing", &["immai"]),
-            ("Case=Dat|Gender=Fem|Number=Sing", &["ezōi"]),
-            ("Case=Dat|Gender=Neut|Number=Sing", &["immai"]),
-            ("Case=Ins|Gender=Masc|Number=Sing", &["inō"]),
-            ("Case=Ins|Gender=Fem|Number=Sing", &["ezō"]),
-            ("Case=Ins|Gender=Neut|Number=Sing", &["inō"]),
-            ("Case=Nom|Gender=Masc|Number=Plur", &["īz"]),
-            ("Case=Nom|Gender=Fem|Number=Plur", &["ijôz"]),
-            ("Case=Nom|Gender=Neut|Number=Plur", &["ijō"]),
-            ("Case=Acc|Gender=Masc|Number=Plur", &["inz"]),
-            ("Case=Acc|Gender=Fem|Number=Plur", &["ijōz"]),
-            ("Case=Acc|Gender=Neut|Number=Plur", &["ijō"]),
-            ("Case=Gen|Gender=Masc|Number=Plur", &["ezǫ̂"]),
-            ("Case=Gen|Gender=Fem|Number=Plur", &["ezǫ̂"]),
-            ("Case=Gen|Gender=Neut|Number=Plur", &["ezǫ̂"]),
-            ("Case=Dat|Gender=Masc|Number=Plur", &["imaz"]),
-            ("Case=Dat|Gender=Fem|Number=Plur", &["imaz"]),
-            ("Case=Dat|Gender=Neut|Number=Plur", &["imaz"]),
-            ("Case=Ins|Gender=Masc|Number=Plur", &["imiz"]),
-            ("Case=Ins|Gender=Fem|Number=Plur", &["imiz"]),
-            ("Case=Ins|Gender=Neut|Number=Plur", &["imiz"]),
-        ],
+    // bai ({{gem-decl-num-pron}} / IrregularDeterminers.swift:13-23; plural-only, 0 diffs)
+    assert_override_matches_fixture(morph, &fixture, "bai", "wiktionary", 15);
+
+    // sa ({{gem-decl-adj-irreg}} / IrregularDeterminers.swift:24-41; Wiktionary adds þatō)
+    let sa_rows = assert_override_matches_fixture(morph, &fixture, "sa", "wiktionary", 30);
+    assert_eq!(sa_rows[2].forms, vec!["þat", "þatō"]);
+
+    // hiz ({{gem-decl-adj-irreg}} / IrregularDeterminers.swift:42-59; Fem Nom Sing hijō? uncertain)
+    let hiz_rows = assert_override_matches_fixture(morph, &fixture, "hiz", "wiktionary", 30);
+    assert_eq!(hiz_rows[1].slot, "Case=Nom|Gender=Fem|Number=Sing");
+    assert_eq!(hiz_rows[1].forms, vec!["hijō"]);
+    assert!(
+        hiz_rows[1].note.contains("hijō?") && hiz_rows[1].note.contains("SF-426"),
+        "expected hijō? uncertainty note on hiz Fem Nom Sing, got {:?}",
+        hiz_rows[1].note
     );
 
-    // Source: ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/IrregularDeterminers.swift:13-23
-    // and wiktionary:Reconstruction:Proto-Germanic/bai (plural-only, 0 diffs).
-    assert_override_roundtrip(
-        morph,
-        "bai",
-        &[
-            ("Case=Nom|Gender=Masc|Number=Plur", &["bai"]),
-            ("Case=Nom|Gender=Fem|Number=Plur", &["bōz"]),
-            ("Case=Nom|Gender=Neut|Number=Plur", &["bō"]),
-            ("Case=Acc|Gender=Masc|Number=Plur", &["banz"]),
-            ("Case=Acc|Gender=Fem|Number=Plur", &["bōz"]),
-            ("Case=Acc|Gender=Neut|Number=Plur", &["bō"]),
-            ("Case=Gen|Gender=Masc|Number=Plur", &["bajjǫ̂"]),
-            ("Case=Gen|Gender=Fem|Number=Plur", &["bajjǫ̂"]),
-            ("Case=Gen|Gender=Neut|Number=Plur", &["bajjǫ̂"]),
-            ("Case=Dat|Gender=Masc|Number=Plur", &["baimaz"]),
-            ("Case=Dat|Gender=Fem|Number=Plur", &["baimaz"]),
-            ("Case=Dat|Gender=Neut|Number=Plur", &["baimaz"]),
-            ("Case=Ins|Gender=Masc|Number=Plur", &["baimiz"]),
-            ("Case=Ins|Gender=Fem|Number=Plur", &["baimiz"]),
-            ("Case=Ins|Gender=Neut|Number=Plur", &["baimiz"]),
-        ],
-    );
+    // hwaz ({{gem-decl-pron-hwaz}} / PronounInflectionData.swift:52-59; Ins lists hwē/hwī/hwō)
+    let hwaz_rows = assert_override_matches_fixture(morph, &fixture, "hwaz", "wiktionary", 15);
+    assert_eq!(hwaz_rows[12].forms, vec!["hwē", "hwī", "hwō"]);
+    assert_eq!(hwaz_rows[14].forms, vec!["hwē", "hwī", "hwō"]);
 
-    // Source: IrregularDeterminers.swift:24-41 and wiktionary:Reconstruction:Proto-Germanic/sa
-    // (Wiktionary adds variant þatō in Neut Nom/Acc Sing).
-    assert_override_roundtrip(
-        morph,
-        "sa",
-        &[
-            ("Case=Nom|Gender=Masc|Number=Sing", &["sa"]),
-            ("Case=Nom|Gender=Fem|Number=Sing", &["sō"]),
-            ("Case=Nom|Gender=Neut|Number=Sing", &["þat", "þatō"]),
-            ("Case=Acc|Gender=Masc|Number=Sing", &["þanǭ"]),
-            ("Case=Acc|Gender=Fem|Number=Sing", &["þǭ"]),
-            ("Case=Acc|Gender=Neut|Number=Sing", &["þat", "þatō"]),
-            ("Case=Gen|Gender=Masc|Number=Sing", &["þas"]),
-            ("Case=Gen|Gender=Fem|Number=Sing", &["þaizōz"]),
-            ("Case=Gen|Gender=Neut|Number=Sing", &["þas"]),
-            ("Case=Dat|Gender=Masc|Number=Sing", &["þammai"]),
-            ("Case=Dat|Gender=Fem|Number=Sing", &["þaizōi"]),
-            ("Case=Dat|Gender=Neut|Number=Sing", &["þammai"]),
-            ("Case=Ins|Gender=Masc|Number=Sing", &["þanō"]),
-            ("Case=Ins|Gender=Fem|Number=Sing", &["þaizō"]),
-            ("Case=Ins|Gender=Neut|Number=Sing", &["þanō"]),
-            ("Case=Nom|Gender=Masc|Number=Plur", &["þai"]),
-            ("Case=Nom|Gender=Fem|Number=Plur", &["þôz"]),
-            ("Case=Nom|Gender=Neut|Number=Plur", &["þō"]),
-            ("Case=Acc|Gender=Masc|Number=Plur", &["þanz"]),
-            ("Case=Acc|Gender=Fem|Number=Plur", &["þōz"]),
-            ("Case=Acc|Gender=Neut|Number=Plur", &["þō"]),
-            ("Case=Gen|Gender=Masc|Number=Plur", &["þaizǫ̂"]),
-            ("Case=Gen|Gender=Fem|Number=Plur", &["þaizǫ̂"]),
-            ("Case=Gen|Gender=Neut|Number=Plur", &["þaizǫ̂"]),
-            ("Case=Dat|Gender=Masc|Number=Plur", &["þaimaz"]),
-            ("Case=Dat|Gender=Fem|Number=Plur", &["þaimaz"]),
-            ("Case=Dat|Gender=Neut|Number=Plur", &["þaimaz"]),
-            ("Case=Ins|Gender=Masc|Number=Plur", &["þaimiz"]),
-            ("Case=Ins|Gender=Fem|Number=Plur", &["þaimiz"]),
-            ("Case=Ins|Gender=Neut|Number=Plur", &["þaimiz"]),
-        ],
-    );
+    // hwazuh ({{gem-decl-pron-hwazuh}}; Swift PronounInflectionData.swift:46 has typo "hwōhw")
+    let hwazuh_rows = assert_override_matches_fixture(morph, &fixture, "hwazuh", "wiktionary", 15);
+    assert_eq!(hwazuh_rows[4].forms, vec!["hwǭhw"]);
+    assert!(hwazuh_rows[4].note.contains("SF-426"));
 
-    // Source: IrregularDeterminers.swift:42-59 and wiktionary:Reconstruction:Proto-Germanic/hiz
-    // (Wiktionary marks Fem Nom Sing uncertain as hijō?).
-    assert_override_roundtrip(
-        morph,
-        "hiz",
-        &[
-            ("Case=Nom|Gender=Masc|Number=Sing", &["hiz"]),
-            ("Case=Nom|Gender=Fem|Number=Sing", &["hijō"]),
-            ("Case=Nom|Gender=Neut|Number=Sing", &["hit"]),
-            ("Case=Acc|Gender=Masc|Number=Sing", &["hinǭ"]),
-            ("Case=Acc|Gender=Fem|Number=Sing", &["hijǭ"]),
-            ("Case=Acc|Gender=Neut|Number=Sing", &["hit"]),
-            ("Case=Gen|Gender=Masc|Number=Sing", &["hes"]),
-            ("Case=Gen|Gender=Fem|Number=Sing", &["hezōz"]),
-            ("Case=Gen|Gender=Neut|Number=Sing", &["hes"]),
-            ("Case=Dat|Gender=Masc|Number=Sing", &["himmai"]),
-            ("Case=Dat|Gender=Fem|Number=Sing", &["hezōi"]),
-            ("Case=Dat|Gender=Neut|Number=Sing", &["himmai"]),
-            ("Case=Ins|Gender=Masc|Number=Sing", &["hinō"]),
-            ("Case=Ins|Gender=Fem|Number=Sing", &["hezō"]),
-            ("Case=Ins|Gender=Neut|Number=Sing", &["hinō"]),
-            ("Case=Nom|Gender=Masc|Number=Plur", &["hīz"]),
-            ("Case=Nom|Gender=Fem|Number=Plur", &["hijōz"]),
-            ("Case=Nom|Gender=Neut|Number=Plur", &["hijō"]),
-            ("Case=Acc|Gender=Masc|Number=Plur", &["hinz"]),
-            ("Case=Acc|Gender=Fem|Number=Plur", &["hijōz"]),
-            ("Case=Acc|Gender=Neut|Number=Plur", &["hijō"]),
-            ("Case=Gen|Gender=Masc|Number=Plur", &["hezǫ̂"]),
-            ("Case=Gen|Gender=Fem|Number=Plur", &["hezǫ̂"]),
-            ("Case=Gen|Gender=Neut|Number=Plur", &["hezǫ̂"]),
-            ("Case=Dat|Gender=Masc|Number=Plur", &["himaz"]),
-            ("Case=Dat|Gender=Fem|Number=Plur", &["himaz"]),
-            ("Case=Dat|Gender=Neut|Number=Plur", &["himaz"]),
-            ("Case=Ins|Gender=Masc|Number=Plur", &["himiz"]),
-            ("Case=Ins|Gender=Fem|Number=Plur", &["himiz"]),
-            ("Case=Ins|Gender=Neut|Number=Plur", &["himiz"]),
-        ],
-    );
+    // saī ({{gem-decl-sa|clitic=ī}}; Swift PronounInflectionData.swift:87 has "þanzuh"/"þôzī")
+    let sai_rows = assert_override_matches_fixture(morph, &fixture, "saī", "wiktionary", 30);
+    assert_eq!(sai_rows[18].forms, vec!["þanzī"]);
+    assert_eq!(sai_rows[19].forms, vec!["þōzī"]);
 
-    // Source: PronounInflectionData.swift:52-59 and wiktionary:Reconstruction:Proto-Germanic/hwaz
-    // (Sing-only interrogative; Wiktionary lists hwē/hwī/hwō in Ins Masc/Neut Sing).
-    assert_override_roundtrip(
-        morph,
-        "hwaz",
-        &[
-            ("Case=Nom|Gender=Masc|Number=Sing", &["hwaz"]),
-            ("Case=Nom|Gender=Fem|Number=Sing", &["hwō"]),
-            ("Case=Nom|Gender=Neut|Number=Sing", &["hwat"]),
-            ("Case=Acc|Gender=Masc|Number=Sing", &["hwanǭ"]),
-            ("Case=Acc|Gender=Fem|Number=Sing", &["hwǭ"]),
-            ("Case=Acc|Gender=Neut|Number=Sing", &["hwat"]),
-            ("Case=Gen|Gender=Masc|Number=Sing", &["hwes"]),
-            ("Case=Gen|Gender=Fem|Number=Sing", &["hwezōz"]),
-            ("Case=Gen|Gender=Neut|Number=Sing", &["hwes"]),
-            ("Case=Dat|Gender=Masc|Number=Sing", &["hwammai"]),
-            ("Case=Dat|Gender=Fem|Number=Sing", &["hwezōi"]),
-            ("Case=Dat|Gender=Neut|Number=Sing", &["hwammai"]),
-            ("Case=Ins|Gender=Masc|Number=Sing", &["hwē", "hwī", "hwō"]),
-            ("Case=Ins|Gender=Fem|Number=Sing", &["hwezō"]),
-            ("Case=Ins|Gender=Neut|Number=Sing", &["hwē", "hwī", "hwō"]),
-        ],
-    );
-
-    // Source: wiktionary:Reconstruction:Proto-Germanic/hwazuh (Sing-only distributive).
-    // Note: Swift PronounInflectionData.swift:46 has a copy-paste typo "hwōhw" for Acc Fem Sing
-    // instead of Wiktionary hwǭhw, and splits Ins Masc/Neut Sing ("hwēhw"/"hwōhw").
-    assert_override_roundtrip(
-        morph,
-        "hwazuh",
-        &[
-            ("Case=Nom|Gender=Masc|Number=Sing", &["hwazuh"]),
-            ("Case=Nom|Gender=Fem|Number=Sing", &["hwōhw"]),
-            ("Case=Nom|Gender=Neut|Number=Sing", &["hwatuh"]),
-            ("Case=Acc|Gender=Masc|Number=Sing", &["hwanǭhw"]),
-            ("Case=Acc|Gender=Fem|Number=Sing", &["hwǭhw"]),
-            ("Case=Acc|Gender=Neut|Number=Sing", &["hwatuh"]),
-            ("Case=Gen|Gender=Masc|Number=Sing", &["hwesuh"]),
-            ("Case=Gen|Gender=Fem|Number=Sing", &["hwezōzuh"]),
-            ("Case=Gen|Gender=Neut|Number=Sing", &["hwesuh"]),
-            ("Case=Dat|Gender=Masc|Number=Sing", &["hwammaihw"]),
-            ("Case=Dat|Gender=Fem|Number=Sing", &["hwezōihw"]),
-            ("Case=Dat|Gender=Neut|Number=Sing", &["hwammaihw"]),
-            (
-                "Case=Ins|Gender=Masc|Number=Sing",
-                &["hwēhw", "hwīhw", "hwōhw"],
-            ),
-            ("Case=Ins|Gender=Fem|Number=Sing", &["hwezōhw"]),
-            (
-                "Case=Ins|Gender=Neut|Number=Sing",
-                &["hwēhw", "hwīhw", "hwōhw"],
-            ),
-        ],
-    );
-
-    // Source: wiktionary:Reconstruction:Proto-Germanic/saī.
-    // Note: Swift PronounInflectionData.swift:87 has copy-paste typos "þanzuh" / "þôzī"
-    // in Acc Masc/Fem Plur instead of Wiktionary þanzī / þōzī.
-    assert_override_roundtrip(
-        morph,
-        "saī",
-        &[
-            ("Case=Nom|Gender=Masc|Number=Sing", &["saī"]),
-            ("Case=Nom|Gender=Fem|Number=Sing", &["sōī"]),
-            ("Case=Nom|Gender=Neut|Number=Sing", &["þatī"]),
-            ("Case=Acc|Gender=Masc|Number=Sing", &["þanǭī"]),
-            ("Case=Acc|Gender=Fem|Number=Sing", &["þǭī"]),
-            ("Case=Acc|Gender=Neut|Number=Sing", &["þatī"]),
-            ("Case=Gen|Gender=Masc|Number=Sing", &["þasī"]),
-            ("Case=Gen|Gender=Fem|Number=Sing", &["þaizōzī"]),
-            ("Case=Gen|Gender=Neut|Number=Sing", &["þasī"]),
-            ("Case=Dat|Gender=Masc|Number=Sing", &["þammaiī"]),
-            ("Case=Dat|Gender=Fem|Number=Sing", &["þaizōiī"]),
-            ("Case=Dat|Gender=Neut|Number=Sing", &["þammaiī"]),
-            ("Case=Ins|Gender=Masc|Number=Sing", &["þanōī"]),
-            ("Case=Ins|Gender=Fem|Number=Sing", &["þaizōī"]),
-            ("Case=Ins|Gender=Neut|Number=Sing", &["þanōī"]),
-            ("Case=Nom|Gender=Masc|Number=Plur", &["þaiī"]),
-            ("Case=Nom|Gender=Fem|Number=Plur", &["þôzī"]),
-            ("Case=Nom|Gender=Neut|Number=Plur", &["þōī"]),
-            ("Case=Acc|Gender=Masc|Number=Plur", &["þanzī"]),
-            ("Case=Acc|Gender=Fem|Number=Plur", &["þōzī"]),
-            ("Case=Acc|Gender=Neut|Number=Plur", &["þōī"]),
-            ("Case=Gen|Gender=Masc|Number=Plur", &["þaizǫ̂ī"]),
-            ("Case=Gen|Gender=Fem|Number=Plur", &["þaizǫ̂ī"]),
-            ("Case=Gen|Gender=Neut|Number=Plur", &["þaizǫ̂ī"]),
-            ("Case=Dat|Gender=Masc|Number=Plur", &["þaimazī"]),
-            ("Case=Dat|Gender=Fem|Number=Plur", &["þaimazī"]),
-            ("Case=Dat|Gender=Neut|Number=Plur", &["þaimazī"]),
-            ("Case=Ins|Gender=Masc|Number=Plur", &["þaimizī"]),
-            ("Case=Ins|Gender=Fem|Number=Plur", &["þaimizī"]),
-            ("Case=Ins|Gender=Neut|Number=Plur", &["þaimizī"]),
-        ],
-    );
-
-    // Source: PronounInflectionData.swift:61-76 (absent from the pinned Wiktionary extract).
-    assert_override_roundtrip(
-        morph,
-        "sahw",
-        &[
-            ("Case=Nom|Gender=Masc|Number=Sing", &["sahw"]),
-            ("Case=Nom|Gender=Fem|Number=Sing", &["sōhw"]),
-            ("Case=Nom|Gender=Neut|Number=Sing", &["þatuh"]),
-            ("Case=Acc|Gender=Masc|Number=Sing", &["þanǭhw"]),
-            ("Case=Acc|Gender=Fem|Number=Sing", &["þǭhw"]),
-            ("Case=Acc|Gender=Neut|Number=Sing", &["þatuh"]),
-            ("Case=Gen|Gender=Masc|Number=Sing", &["þasuh"]),
-            ("Case=Gen|Gender=Fem|Number=Sing", &["þaizōzuh"]),
-            ("Case=Gen|Gender=Neut|Number=Sing", &["þasuh"]),
-            ("Case=Dat|Gender=Masc|Number=Sing", &["þammaihw"]),
-            ("Case=Dat|Gender=Fem|Number=Sing", &["þaizōihw"]),
-            ("Case=Dat|Gender=Neut|Number=Sing", &["þammaihw"]),
-            ("Case=Ins|Gender=Masc|Number=Sing", &["þanōhw"]),
-            ("Case=Ins|Gender=Fem|Number=Sing", &["þaizōhw"]),
-            ("Case=Ins|Gender=Neut|Number=Sing", &["þanōhw"]),
-            ("Case=Nom|Gender=Masc|Number=Plur", &["þaihw"]),
-            ("Case=Nom|Gender=Fem|Number=Plur", &["þôzuh"]),
-            ("Case=Nom|Gender=Neut|Number=Plur", &["þōhw"]),
-            ("Case=Acc|Gender=Masc|Number=Plur", &["þanzuh"]),
-            ("Case=Acc|Gender=Fem|Number=Plur", &["þōzuh"]),
-            ("Case=Acc|Gender=Neut|Number=Plur", &["þōhw"]),
-            ("Case=Gen|Gender=Masc|Number=Plur", &["þaizǫ̂hw"]),
-            ("Case=Gen|Gender=Fem|Number=Plur", &["þaizǫ̂hw"]),
-            ("Case=Gen|Gender=Neut|Number=Plur", &["þaizǫ̂hw"]),
-            ("Case=Dat|Gender=Masc|Number=Plur", &["þaimazuh"]),
-            ("Case=Dat|Gender=Fem|Number=Plur", &["þaimazuh"]),
-            ("Case=Dat|Gender=Neut|Number=Plur", &["þaimazuh"]),
-            ("Case=Ins|Gender=Masc|Number=Plur", &["þaimizuh"]),
-            ("Case=Ins|Gender=Fem|Number=Plur", &["þaimizuh"]),
-            ("Case=Ins|Gender=Neut|Number=Plur", &["þaimizuh"]),
-        ],
-    );
-
-    // Verify selbaz (modelled as strong-only in PronounInflectionData.swift:93-108, and full
-    // strong+weak adj.a on wiktionary:Reconstruction:Proto-Germanic/selbaz) resolves cleanly as adj.a.
+    // selbaz: Swift PronounInflectionData.swift:93-108 models 30 strong slots only, whereas
+    // wiktionary:Reconstruction:Proto-Germanic/selbaz ({{gem-decl-adj-a|selb}}) has all 60
+    // strong+weak adj.a slots (*selbą, -atō in Neut Nom/Acc Sing; moving to adj.a on SF-426).
     let adj_a = morph.class("gem-pro", "adj.a").expect("adj.a");
     let stem = match &adj_a.stem {
         StemRule::Strip { strip } => "selbaz".strip_suffix(strip.as_str()).expect("selbaz stem"),
@@ -527,4 +373,19 @@ fn gendered_pronouns_and_determiners_match_swift_and_wiktionary() {
         .find(|s| s.slot.to_string() == "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong")
         .expect("strong masc nom sg");
     assert_eq!(format!("{stem}{}", masc_nom_sg.endings[0].text), "selbaz");
+}
+
+#[test]
+fn old_app_only_sahw_unverified() {
+    let morph = Morphology::builtin();
+    let fixture = load_fixture();
+
+    // Old app only, unverified on Wiktionary (no Reconstruction:Proto-Germanic/sahw page exists).
+    // Source: ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76
+    // Expert check of *sahw is parked on SF-426 before SF-436 writes it as Override::Full data.
+    let sahw_rows =
+        assert_override_matches_fixture(morph, &fixture, "sahw", "old-app-only-unverified", 30);
+    assert_eq!(sahw_rows[0].forms, vec!["sahw"]);
+    assert!(sahw_rows[0].note.contains("old app only, unverified"));
+    assert!(sahw_rows[0].note.contains("SF-426"));
 }
