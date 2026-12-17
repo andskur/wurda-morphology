@@ -45,14 +45,15 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert!(!version().is_empty());
 
     let morph = Morphology::builtin();
-    assert_eq!(morph.table_pack_version(), "2026.12.4");
+    assert_eq!(morph.table_pack_version(), "2026.12.5");
 
     let langs = morph.languages();
     assert_eq!(langs.len(), 1);
     assert_eq!(langs[0].id, "gem-pro");
 
     let classes = morph.classes("gem-pro").expect("gem-pro classes");
-    assert!(classes.len() >= 38);
+    assert_eq!(classes.len(), 46);
+    assert!(morph.class("gem-pro", "pron.full").is_ok());
 
     let a_neut = morph.class("gem-pro", "noun.a.n").expect("noun.a.n");
     assert_eq!(a_neut.pos, PartOfSpeech::Noun);

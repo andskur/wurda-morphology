@@ -106,6 +106,21 @@ Open linguistic differences identified during `SF-370` are kept out of `data/gem
 12. **Extra weak verb extract templates (`gem-conj-wk3-j`, `gem-conj-wk1-j`, `gem-conj-wk-nosuff`)**: `verb.wk.3-j` (`7` entries: `furaisagjaną`, `gahabjaną`, `habjaną`, `hugjaną`, `libjaną`, `sagjaną`, `þagjaną`) is added as a regular 40-slot class (passive defective) per `docs/spec.md` line 116; `gem-conj-wk1-j` (`28` entries with irregular dental-syncopated past stems `sōhtǭ`, `buhtǭ`, `alastǭ` and regular `verb.wk.1` present/participles) and `gem-conj-wk-nosuff` (`3` entries: `bringaną`, `brūkaną`, `būaną`) stay as `SF-380` per-lemma overrides (or dedicated classes if approved on `SF-426`). See `docs/decisions.md`.
 13. **Strong verb `e`-raising (`gem.raise-e-verb`), spirantization, and `SF-380` stem overrides**: `verb.st.3..5` use `gem.raise-e-verb` (`mode = "replace"`) while `gem.raise-e` stays `mode = "variant"` for nouns; `verb.st.2` uses `gem.raise-eu` (`mode = "replace"`); `Past Ind 2s` and `pp Pres Ind 2s` use `-t` + 12 spirantization rules (vs old app `-st`), leaving `bregdaną` (`brahst`), the 6 labiovelar Verner `past_indc_stem` verbs (`gasehwaną`, `gawahwaną`, `līhwaną`, `sehwaną`, `sīhwaną`, `uzsehwaną`), and `sniumijaną` (`gem-conj-wk1` Wiktionary typo) as `SF-380` overrides, alongside `verb.irreg` (`7` entries + `waldaną`) `full` overrides. Verified that extract verbs carrying `nopass=1` (`arjaną`, `aukaną`, `faraną`, `rīdaną`, `wahsijaną`, `werþaną`, `wīkwaną`, `wōpijaną`) render all 11 passive forms in the extract just as live Wiktionary does, matching our tables without needing `SF-380` passive omissions.
 14. **`slot_order.VERB` trim and Kaikki verb tag omissions**: `1p` Present Imperative Active is defective (em dash on Wiktionary) and `1s` Present Subjunctive Passive is unknown (`'?'` on live Wiktionary `beraną`, `rīdaną`, `aināną`, etc.) across all `1,835` verbs in the extract; both are trimmed from `slot_order.VERB` (`53` -> `51` slots; keeping vs filling `'?'` parked on `SF-426`). Confirmed in Kaikki: `0` of `1,835` templated verbs carry `'present'`, `'past'`, or `'finite'` on finite rows (present vs past active finite rows carry identical tags distinguished only by row order, while participle rows carry `'present'`/`'past'` and past participles carry a spurious `'subjunctive'` tag; `SF-426` updates the spec `Tense` row for `SF-376`).
+15. **Personal and reflexive pronouns (`ek`, `þū`, `*se-` vs Swift `PronounInflectionData.swift:18-40`)**:
+    - Swift models `GrammaticalCase.possessive` inside personal/reflexive pronoun tables (`mīnaz`, `þīnaz`, `sīnaz`, `unkeraz`, `inkweraz`, `unseraz`, `izweraz`), whereas `tags.toml` and `docs/spec.md` `Case` only have `Nom, Voc, Acc, Gen, Dat, Ins` (no `Case=Poss`). On Wiktionary (`gem-pro-2026-10-01.jsonl`), all 7 possessives are standalone `adj.a` determiners (`{{gem-decl-adj}}`), so they belong in `adj.a`, not `PRON`.
+    - Swift repeats reflexive `se`/`sek`/`siz`/`siz` across `Sing`, `Dual`, and `Plur`, whereas Wiktionary `*se-` carries no `Number` tag (5 numberless `Case` slots in `slot_order.PRON`, with Nominative marked `*se-` unattested).
+    - Wiktionary lists unstressed variants (`ik`, `mik`, `þik`, `sik`, `wit`, `wiz`) plus `jut`/`jit` and `jūz`/`jīz` variants absent from Swift. Accepted differences / `SF-380` canonical form selection are parked on `SF-426`.
+16. **Gendered pronouns and irregular determiners (`Swift` vs Wiktionary `gem-pro-2026-10-01.jsonl`)**:
+    - `iz` (`30` Sing+Plur slots, `PronounInflectionData.swift:109-124`) and `bai` (`15` Plur slots, `IrregularDeterminers.swift:13-23`) match Wiktionary with zero differences.
+    - `sa` (`30` slots, `IrregularDeterminers.swift:24-41`) matches Wiktionary except Wiktionary adds `þatō` alongside `þat` in Neut Nom/Acc Sing.
+    - `hiz` (`30` slots, `IrregularDeterminers.swift:42-59`) matches Wiktionary except Wiktionary marks Fem Nom Sing uncertain (`hijō?`, recorded as `hijō` with `SF-426` verification note).
+    - `hwaz` (`15` Sing slots, `PronounInflectionData.swift:52-59`) matches Wiktionary except Wiktionary lists `["hwē", "hwī", "hwō"]` in Ins Masc/Neut Sing (Swift splits `hwē` Masc vs `hwō` Neut).
+    - `hwazuh` (`15` Sing slots, `PronounInflectionData.swift:41-51`) has two Swift copy-paste errors vs Wiktionary: Swift uses `"hwōhw"` in Acc Fem Sing where Wiktionary has `hwǭhw`, and Swift splits Ins Masc/Neut Sing (`hwēhw`/`hwōhw`) where Wiktionary lists `["hwēhw", "hwīhw", "hwōhw"]`.
+    - `saī` (`30` slots, `PronounInflectionData.swift:77-92`) has two Swift copy-paste errors vs Wiktionary: Swift has `"þanzuh"` in Acc Masc Plur and `"þôzī"` in Acc Fem Plur, where Wiktionary has `þanzī` and `þōzī`.
+    - `sahw` (`30` slots, `PronounInflectionData.swift:61-76`) is present in Swift but absent from the pinned `2026-10-01` Wiktionary extract (`SF-380` / `SF-426` decide inclusion).
+    - `selbaz` (`PronounInflectionData.swift:93-108`) models 30 strong-only slots in Swift, whereas Wiktionary `pron:selbaz` has the full 60 strong+weak `adj.a` slots (`64` forms with `-at`/`-atō`/`-is`, `Strength=Strong/Weak`), matching `adj.a`.
+    - Two regular enclitic determiners in the extract (`det:hwarjazuh`, `32` forms, and `det:hwaþerazuh`, `32` forms) behave as strong `adj.ja`/`adj.a` + `-uh` rather than `pron.full` overrides (`SF-380` / `SF-426`).
+17. **`slot_order.PRON` finalization and `pronouns.toml` inclusion**: Finalized `slot_order.PRON` to 50 canonical slots (`5` transnumeral `Case`, `15` `Case|Number`, `30` `Case|Gender|Number`; `Voc` omitted matching Wiktionary and Swift `PronounInflectionData`/`IrregularDeterminers`), and restored `pronouns.toml` (`pron.full`, `pos = "PRON"`, `stem = { full_override = true }`) in `TABLE_FILES` (`docs/spec.md` line 120 flagged for `SF-426`).
 
 ### Adjectives, Determiners, Numerals (`pos = "adj"`, `"det"`, `"num"`)
 
@@ -164,12 +179,13 @@ Note on spec vs extract: `docs/spec.md` lists Wiktionary templates `gem-decl-adj
 | `gem-conj-irreg,gem-conj-st` | `7c` | 1 | dual-template verb entry |
 | `gem-conj-st-j,gem-conj-wk1` | `1,7 j-present` | 1 | dual-template verb entry |
 
-### Pronouns, Names, and Suffixes (`pos = "pron"`, `"name"`, `"suffix"`)
+### Pronouns, Determiners, Names, and Suffixes (`pos = "pron"`, `"det"`, `"name"`, `"suffix"`)
 
 | POS | Template | Class tag | Count | Notes |
 | --- | --- | --- | --- | --- |
-| `pron` | `gem-decl-num-pron,gem-decl-pron-hwaz` | `(none)` | 1 | `hwaz` (`pron.full`, SF-373) |
-| `pron` | `(none)` | `a-stem` | 1 | headword-tagged pronoun |
+| `pron` | `gem-decl-num-pron,gem-decl-pron-hwaz` | `(none)` | 1 | `hwaz` (`pron.full`, `SF-373`) |
+| `pron` | `(none)` | `a-stem` | 1 | `selbaz` (Wiktionary renders full `adj.a` 60-slot table) |
+| `pron` / `det` | `gem-pron` / `gem-det` (custom tables in extract) | `(none)` | 12 | Personal/reflexive (`ek`, `þū`, `*se-`), demonstratives/interrogatives (`iz`, `sa`, `saī`, `hiz`, `hwazuh`, `bai`, `hwarjazuh`, `hwaþerazuh`), plus possessives (`mīnaz`, etc. tagged `adj.a`); Swift also includes `sahw` |
 | `name` | `gem-decl-noun` | `a-stem` / `u-stem` / `i-stem` / `ja-stem` / `ō-stem` / `an-stem` / `ōn-stem` / `ī/jō-stem` / `(none)` | 104 | 47 `a-stem`, 12 `u-stem`, 12 `(none)`, 9 `i-stem`, 8 `ja-stem`, 8 `ō-stem`, 5 `an-stem`, 2 `ōn-stem`, 1 `ī/jō-stem`; share noun stem classes |
 | `suffix` | `gem-decl-noun` / `gem-decl-adj` / `gem-conj-wk*` / `(none)` | various | 39 | 23 `gem-decl-noun`, 8 `gem-decl-adj`, 3 `gem-conj-*`, 5 `(none)` headword-tagged entries |
 
