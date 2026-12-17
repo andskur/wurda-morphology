@@ -163,7 +163,6 @@ fn all_twenty_one_noun_classes_load_from_builtin_and_runtime_pack() {
 fn noun_classes_match_reference_paradigms() {
     let morph = Morphology::builtin();
 
-    // To be re-run through Morphology::generate() in SF-374.
     let cases: &[(&str, &str, &[&[&str]])] = &[
         // Source: wiktionary:Reconstruction:Proto-Germanic/dagaz; NounInflectionServiceTest.swift:14-32 (without -ōs/-is variants).
         (

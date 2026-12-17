@@ -172,7 +172,6 @@ fn all_seven_adjective_classes_load_from_builtin_and_runtime_pack() {
 fn adjective_classes_match_reference_paradigms() {
     let morph = Morphology::builtin();
 
-    // To be re-run through Morphology::generate() in SF-374.
     // 1. adj.a: ainaburanaz (all 60 attested positive slots), plus mikilaz and langaz.
     // Sources:
     // - wiktionary:Reconstruction:Proto-Germanic/ainaburanaz (unified gem-decl-adj: all 60 positive

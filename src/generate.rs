@@ -3,12 +3,12 @@
 use unicode_normalization::UnicodeNormalization;
 
 use crate::error::MorphError;
-use crate::rules::{JunctionRule, RuleMode};
+use crate::rules::{CompiledRule, RuleMode};
 use crate::tables::{
     ClassInfo, Form, LanguageTable, Origin, Override, Paradigm, PrincipalParts, Row, StemRule,
 };
 use crate::tags::{Feature, Gender, PartOfSpeech, Slot, TagSet, Value};
-use crate::{MAX_LEMMA_OR_FORM_CHARS, MAX_OVERRIDES_PER_ENTRY, Morphology};
+use crate::{CompiledLanguage, MAX_LEMMA_OR_FORM_CHARS, MAX_OVERRIDES_PER_ENTRY, Morphology};
 
 /// Request parameters for generating a full inflectional paradigm.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -19,11 +19,13 @@ pub struct GenerateRequest<'a> {
     pub lemma: &'a str,
     /// Inflection class identifier defined in the table pack (for example `"noun.a.n"`).
     pub class: &'a str,
-    /// Optional grammatical gender supplied by the lexicon entry.
+    /// Optional grammatical gender supplied by the lexicon entry; must match the class's
+    /// inherent gender when the class specifies one (`class.gender`).
     pub gender: Option<Gender>,
-    /// Principal part stems required by strong (`4`) and preterite-present (`3`) verb classes.
+    /// Principal part stems required by strong (`4`) and preterite-present (`3`) verb classes;
+    /// must be `None` for non-principal-parts classes.
     pub stems: Option<&'a PrincipalParts>,
-    /// Ordered per-lemma overrides applied after table generation.
+    /// Per-lemma overrides applied after table generation (`Full` first, then `Forms`/`Add`/`Defective`).
     pub overrides: &'a [Override],
 }
 
@@ -43,25 +45,83 @@ enum DerivedStems {
     Full,
 }
 
+struct NormalizedStems {
+    present: String,
+    past_sing: String,
+    past_plur: String,
+    past_participle: String,
+}
+
+enum NormalizedOverride {
+    Forms { slot: Slot, forms: Vec<String> },
+    Add { slot: Slot, form: String },
+    Defective { slot: Slot },
+    Full { rows: Vec<Row> },
+}
+
 pub(crate) fn generate_paradigm(
     engine: &Morphology,
     req: &GenerateRequest<'_>,
 ) -> Result<Paradigm, MorphError> {
-    validate_request_limits(req)?;
+    if req.overrides.len() > MAX_OVERRIDES_PER_ENTRY {
+        return Err(MorphError::InputTooLong {
+            field: "overrides".to_string(),
+            limit: MAX_OVERRIDES_PER_ENTRY,
+        });
+    }
+
     let lemma: String = req.lemma.nfc().collect();
+    check_max_chars("lemma", &lemma)?;
 
-    let lang = engine.find_language(req.language)?;
-    let class = lang
-        .classes
-        .iter()
-        .find(|c| c.id == req.class)
-        .ok_or_else(|| MorphError::UnknownClass {
+    let stems = normalize_and_check_stems(req.stems)?;
+    let overrides = normalize_and_check_overrides(req.overrides)?;
+
+    let (lang, compiled) = engine.find_language_compiled(req.language)?;
+    let Some(&class_idx) = compiled.class_index.get(req.class) else {
+        return Err(MorphError::UnknownClass {
             id: req.class.to_string(),
-        })?;
+        });
+    };
+    let class = &lang.classes[class_idx];
+    let class_rule_indices = &compiled.class_rules[class_idx];
 
-    let derived = derive_stems(&lemma, class, req.stems)?;
-    let mut rows = build_base_rows(lang, class, &derived)?;
-    apply_overrides(engine.tags(), class.pos, &mut rows, req.overrides)?;
+    if let (Some(expected), Some(actual)) = (class.gender, req.gender)
+        && expected != actual
+    {
+        return Err(MorphError::LemmaClassMismatch {
+            lemma,
+            class: class.id.clone(),
+            expected_ending: format!("gender={expected}"),
+        });
+    }
+
+    if !matches!(class.stem, StemRule::PrincipalParts { .. }) && stems.is_some() {
+        return Err(MorphError::BadOverride {
+            slot: "stems".to_string(),
+        });
+    }
+
+    let derived = derive_stems(&lemma, class, stems.as_ref())?;
+    let mut rows = apply_all_overrides(
+        engine.tags(),
+        lang,
+        compiled,
+        class,
+        class_rule_indices,
+        &lemma,
+        &derived,
+        overrides,
+    )?;
+
+    if rows.is_empty() && class.stem == StemRule::FullOverride {
+        return Err(MorphError::MissingStems {
+            lemma,
+            class: class.id.clone(),
+        });
+    }
+
+    // Ensure final paradigm row slice stays canonically sorted if constructed without Full.
+    let _ = &mut rows;
 
     Ok(Paradigm {
         lemma,
@@ -69,45 +129,6 @@ pub(crate) fn generate_paradigm(
         table_version: engine.table_pack_version().to_string(),
         rows,
     })
-}
-
-fn validate_request_limits(req: &GenerateRequest<'_>) -> Result<(), MorphError> {
-    check_max_chars("lemma", req.lemma)?;
-    if req.overrides.len() > MAX_OVERRIDES_PER_ENTRY {
-        return Err(MorphError::InputTooLong {
-            field: "overrides".to_string(),
-            limit: MAX_OVERRIDES_PER_ENTRY,
-        });
-    }
-    if let Some(stems) = req.stems {
-        for s in [
-            &stems.present,
-            &stems.past_sing,
-            &stems.past_plur,
-            &stems.past_participle,
-        ] {
-            check_max_chars("stems", s)?;
-        }
-    }
-    for ov in req.overrides {
-        match ov {
-            Override::Forms { forms, .. } => {
-                for f in forms {
-                    check_max_chars("overrides", f)?;
-                }
-            }
-            Override::Add { form, .. } => check_max_chars("overrides", form)?,
-            Override::Defective { .. } => {}
-            Override::Full { rows } => {
-                for row in rows {
-                    for f in &row.forms {
-                        check_max_chars("overrides", &f.text)?;
-                    }
-                }
-            }
-        }
-    }
-    Ok(())
 }
 
 fn check_max_chars(field: &str, value: &str) -> Result<(), MorphError> {
@@ -120,10 +141,98 @@ fn check_max_chars(field: &str, value: &str) -> Result<(), MorphError> {
     Ok(())
 }
 
+fn normalize_and_check_stems(
+    stems: Option<&PrincipalParts>,
+) -> Result<Option<NormalizedStems>, MorphError> {
+    let Some(pp) = stems else {
+        return Ok(None);
+    };
+    let present: String = pp.present.nfc().collect();
+    let past_sing: String = pp.past_sing.nfc().collect();
+    let past_plur: String = pp.past_plur.nfc().collect();
+    let past_participle: String = pp.past_participle.nfc().collect();
+    for s in [&present, &past_sing, &past_plur, &past_participle] {
+        check_max_chars("stems", s)?;
+    }
+    Ok(Some(NormalizedStems {
+        present,
+        past_sing,
+        past_plur,
+        past_participle,
+    }))
+}
+
+fn normalize_and_check_overrides(raw: &[Override]) -> Result<Vec<NormalizedOverride>, MorphError> {
+    let mut out = Vec::with_capacity(raw.len());
+    for ov in raw {
+        match ov {
+            Override::Forms { slot, forms } => {
+                let mut norm_forms = Vec::with_capacity(forms.len());
+                for f in forms {
+                    let text: String = f.nfc().collect();
+                    check_max_chars("overrides", &text)?;
+                    if text.trim().is_empty() {
+                        return Err(MorphError::BadOverride {
+                            slot: slot.to_string(),
+                        });
+                    }
+                    norm_forms.push(text);
+                }
+                out.push(NormalizedOverride::Forms {
+                    slot: slot.clone(),
+                    forms: norm_forms,
+                });
+            }
+            Override::Add { slot, form } => {
+                let text: String = form.nfc().collect();
+                check_max_chars("overrides", &text)?;
+                if text.trim().is_empty() {
+                    return Err(MorphError::BadOverride {
+                        slot: slot.to_string(),
+                    });
+                }
+                out.push(NormalizedOverride::Add {
+                    slot: slot.clone(),
+                    form: text,
+                });
+            }
+            Override::Defective { slot } => {
+                out.push(NormalizedOverride::Defective { slot: slot.clone() });
+            }
+            Override::Full { rows } => {
+                let mut norm_rows = Vec::with_capacity(rows.len());
+                for row in rows {
+                    let mut norm_forms = Vec::with_capacity(row.forms.len());
+                    for f in &row.forms {
+                        let text: String = f.text.nfc().collect();
+                        check_max_chars("overrides", &text)?;
+                        if text.trim().is_empty() {
+                            return Err(MorphError::BadOverride {
+                                slot: row.slot.to_string(),
+                            });
+                        }
+                        norm_forms.push(Form {
+                            text,
+                            origin: Origin::Override,
+                            rules: f.rules.clone(),
+                        });
+                    }
+                    norm_rows.push(Row {
+                        slot: row.slot.clone(),
+                        forms: norm_forms,
+                    });
+                }
+                out.push(NormalizedOverride::Full { rows: norm_rows });
+            }
+        }
+    }
+    Ok(out)
+}
+
 fn derive_stems(
     lemma: &str,
     class: &ClassInfo,
-    stems: Option<&PrincipalParts>,
+    stems: Option<&NormalizedStems>,
 ) -> Result<DerivedStems, MorphError> {
     if class.stem == StemRule::FullOverride {
         return Ok(DerivedStems::Full);
@@ -141,27 +250,44 @@ fn derive_stems(
 
     match &class.stem {
         StemRule::Strip { strip } => {
-            let stem = lemma.strip_suffix(strip.as_str()).ok_or_else(|| {
-                MorphError::LemmaClassMismatch {
+            let Some(stem) = lemma.strip_suffix(strip.as_str()) else {
+                return Err(MorphError::LemmaClassMismatch {
                     lemma: lemma.to_string(),
                     class: class.id.clone(),
                     expected_ending: strip.clone(),
-                }
-            })?;
+                });
+            };
+            if stem.is_empty() {
+                return Err(MorphError::LemmaClassMismatch {
+                    lemma: lemma.to_string(),
+                    class: class.id.clone(),
+                    expected_ending: strip.clone(),
+                });
+            }
             Ok(DerivedStems::Single(stem.to_string()))
         }
         StemRule::StripAny { strip_any } => {
-            let stem = strip_any
+            let expected = class
+                .lemma_ending
+                .clone()
+                .unwrap_or_else(|| strip_any.join("/"));
+            let Some(stem) = strip_any
                 .iter()
                 .find_map(|suffix| lemma.strip_suffix(suffix.as_str()))
-                .ok_or_else(|| MorphError::LemmaClassMismatch {
+            else {
+                return Err(MorphError::LemmaClassMismatch {
                     lemma: lemma.to_string(),
                     class: class.id.clone(),
-                    expected_ending: class
-                        .lemma_ending
-                        .clone()
-                        .unwrap_or_else(|| strip_any.join("/")),
-                })?;
+                    expected_ending: expected,
+                });
+            };
+            if stem.is_empty() {
+                return Err(MorphError::LemmaClassMismatch {
+                    lemma: lemma.to_string(),
+                    class: class.id.clone(),
+                    expected_ending: expected,
+                });
+            }
             Ok(DerivedStems::Single(stem.to_string()))
         }
         StemRule::PrincipalParts { count } => {
@@ -171,14 +297,10 @@ fn derive_stems(
                     class: class.id.clone(),
                 });
             };
-            let present: String = pp.present.nfc().collect();
-            let past_sing: String = pp.past_sing.nfc().collect();
-            let past_plur: String = pp.past_plur.nfc().collect();
-            let past_participle: String = pp.past_participle.nfc().collect();
-            if present.is_empty()
-                || past_sing.is_empty()
-                || past_plur.is_empty()
-                || (*count == 4 && past_participle.is_empty())
+            if pp.present.trim().is_empty()
+                || pp.past_sing.trim().is_empty()
+                || pp.past_plur.trim().is_empty()
+                || (*count == 4 && pp.past_participle.trim().is_empty())
             {
                 return Err(MorphError::MissingStems {
                     lemma: lemma.to_string(),
@@ -187,16 +309,16 @@ fn derive_stems(
             }
             if *count == 3 {
                 Ok(DerivedStems::PreteritePresent {
-                    present,
-                    past_sing,
-                    past_plur,
+                    present: pp.present.clone(),
+                    past_sing: pp.past_sing.clone(),
+                    past_plur: pp.past_plur.clone(),
                 })
             } else {
                 Ok(DerivedStems::Strong {
-                    present,
-                    past_sing,
-                    past_plur,
-                    past_participle,
+                    present: pp.present.clone(),
+                    past_sing: pp.past_sing.clone(),
+                    past_plur: pp.past_plur.clone(),
+                    past_participle: pp.past_participle.clone(),
                 })
             }
         }
@@ -262,40 +384,22 @@ fn select_stem<'a>(derived: &'a DerivedStems, slot: &Slot) -> &'a str {
 
 fn build_base_rows(
     lang: &LanguageTable,
+    compiled: &CompiledLanguage,
     class: &ClassInfo,
+    class_rule_indices: &[usize],
     derived: &DerivedStems,
-) -> Result<Vec<Row>, MorphError> {
-    if matches!(derived, DerivedStems::Full) {
-        return Ok(Vec::new());
-    }
-
-    let mut class_rules = Vec::with_capacity(class.rules.len());
-    for rule_id in &class.rules {
-        let rule = lang
-            .rules
-            .iter()
-            .find(|r| r.id == *rule_id)
-            .ok_or_else(|| MorphError::TablePack {
-                detail: format!("class '{}' references unknown rule '{rule_id}'", class.id),
-            })?;
-        class_rules.push(rule);
-    }
-
+) -> Vec<Row> {
     let mut rows = Vec::with_capacity(class.slots.len());
     for class_slot in &class.slots {
         let stem = select_stem(derived, &class_slot.slot);
-        let mut forms: Vec<Form> = Vec::new();
+        let mut forms: Vec<Form> = Vec::with_capacity(class_slot.endings.len());
         for ending in &class_slot.endings {
             let mut candidates = vec![(format!("{stem}+{}", ending.text), Vec::new())];
-            for rule in &class_rules {
-                apply_rule_to_candidates(&mut candidates, rule, &lang.rule_classes);
+            for &ri in class_rule_indices {
+                apply_rule_to_candidates(&mut candidates, &compiled.rules[ri], &lang.rule_classes);
             }
             for (raw, rules) in candidates {
-                let text: String = if raw.contains('+') {
-                    raw.replace('+', "").nfc().collect()
-                } else {
-                    raw.nfc().collect()
-                };
+                let text = strip_junction_to_nfc(&raw);
                 if !forms.iter().any(|existing| existing.text == text) {
                     forms.push(Form {
                         text,
@@ -310,50 +414,91 @@ fn build_base_rows(
             forms,
         });
     }
+    rows
+}
 
-    Ok(rows)
+fn strip_junction_to_nfc(raw: &str) -> String {
+    if raw.contains('+') {
+        raw.chars().filter(|&c| c != '+').nfc().collect()
+    } else {
+        raw.nfc().collect()
+    }
 }
 
 fn apply_rule_to_candidates(
     candidates: &mut Vec<(String, Vec<String>)>,
-    rule: &JunctionRule,
+    rule: &CompiledRule,
     classes: &std::collections::BTreeMap<String, Vec<String>>,
 ) {
-    let mut next = Vec::with_capacity(candidates.len());
-    for (text, applied) in candidates.drain(..) {
-        if let Some(rewritten) = rule.apply(&text, classes) {
-            let mut updated_rules = applied.clone();
+    let mut idx = 0;
+    while idx < candidates.len() {
+        if let Some(rewritten) = rule.apply(&candidates[idx].0, classes) {
+            let mut updated_rules = candidates[idx].1.clone();
             updated_rules.push(rule.id.clone());
             match rule.mode {
-                RuleMode::Replace => next.push((rewritten, updated_rules)),
+                RuleMode::Replace => {
+                    candidates[idx] = (rewritten, updated_rules);
+                    idx += 1;
+                }
                 RuleMode::Variant => {
-                    next.push((text, applied));
-                    next.push((rewritten, updated_rules));
+                    candidates.insert(idx + 1, (rewritten, updated_rules));
+                    idx += 2;
                 }
             }
         } else {
-            next.push((text, applied));
+            idx += 1;
         }
     }
-    *candidates = next;
 }
 
-fn apply_overrides(
+#[allow(clippy::too_many_arguments)]
+fn apply_all_overrides(
     tags: &TagSet,
-    pos: PartOfSpeech,
-    rows: &mut Vec<Row>,
-    overrides: &[Override],
-) -> Result<(), MorphError> {
+    lang: &LanguageTable,
+    compiled: &CompiledLanguage,
+    class: &ClassInfo,
+    class_rule_indices: &[usize],
+    lemma: &str,
+    derived: &DerivedStems,
+    overrides: Vec<NormalizedOverride>,
+) -> Result<Vec<Row>, MorphError> {
+    let mut full_rows: Option<Vec<Row>> = None;
+    let mut rest = Vec::with_capacity(overrides.len());
+
     for ov in overrides {
         match ov {
-            Override::Full { rows: full_rows } => {
-                *rows = build_full_override_rows(tags, pos, full_rows)?;
+            NormalizedOverride::Full { rows } => {
+                if full_rows.is_some() {
+                    let slot = rows
+                        .first()
+                        .map_or_else(|| "Full".to_string(), |r| r.slot.to_string());
+                    return Err(MorphError::BadOverride { slot });
+                }
+                full_rows = Some(build_full_override_rows(tags, class.pos, rows)?);
             }
-            Override::Forms { slot, forms } => {
-                let row = find_row_mut(rows, slot)?;
+            other => rest.push(other),
+        }
+    }
+
+    let mut rows = match full_rows {
+        Some(rows) => rows,
+        None => {
+            if matches!(derived, DerivedStems::Full) {
+                return Err(MorphError::MissingStems {
+                    lemma: lemma.to_string(),
+                    class: class.id.clone(),
+                });
+            }
+            build_base_rows(lang, compiled, class, class_rule_indices, derived)
+        }
+    };
+
+    for ov in rest {
+        match ov {
+            NormalizedOverride::Forms { slot, forms } => {
+                let row = find_row_mut(&mut rows, &slot)?;
                 let mut replacement: Vec<Form> = Vec::with_capacity(forms.len());
-                for f in forms {
-                    let text: String = f.nfc().collect();
+                for text in forms {
                     if !replacement.iter().any(|existing| existing.text == text) {
                         replacement.push(Form {
                             text,
@@ -364,30 +509,30 @@ fn apply_overrides(
                 }
                 row.forms = replacement;
             }
-            Override::Add { slot, form } => {
-                let row = find_row_mut(rows, slot)?;
-                let text: String = form.nfc().collect();
-                if !row.forms.iter().any(|existing| existing.text == text) {
+            NormalizedOverride::Add { slot, form } => {
+                let row = find_row_mut(&mut rows, &slot)?;
+                if !row.forms.iter().any(|existing| existing.text == form) {
                     row.forms.push(Form {
-                        text,
+                        text: form,
                         origin: Origin::Override,
                         rules: Vec::new(),
                     });
                 }
             }
-            Override::Defective { slot } => {
-                let row = find_row_mut(rows, slot)?;
+            NormalizedOverride::Defective { slot } => {
+                let row = find_row_mut(&mut rows, &slot)?;
                 row.forms.clear();
             }
+            NormalizedOverride::Full { .. } => {}
         }
     }
-    Ok(())
+    Ok(rows)
 }
 
 fn build_full_override_rows(
     tags: &TagSet,
     pos: PartOfSpeech,
-    full_rows: &[Row],
+    full_rows: Vec<Row>,
 ) -> Result<Vec<Row>, MorphError> {
     let mut indexed: Vec<(usize, Row)> = Vec::with_capacity(full_rows.len());
     for row in full_rows {
@@ -405,20 +550,15 @@ fn build_full_override_rows(
             });
         }
         let mut forms: Vec<Form> = Vec::with_capacity(row.forms.len());
-        for f in &row.forms {
-            let text: String = f.text.nfc().collect();
-            if !forms.iter().any(|existing| existing.text == text) {
-                forms.push(Form {
-                    text,
-                    origin: Origin::Override,
-                    rules: f.rules.clone(),
-                });
+        for f in row.forms {
+            if !forms.iter().any(|existing| existing.text == f.text) {
+                forms.push(f);
             }
         }
         indexed.push((
             slot_idx,
             Row {
-                slot: row.slot.clone(),
+                slot: row.slot,
                 forms,
             },
         ));

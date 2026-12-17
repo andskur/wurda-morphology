@@ -177,7 +177,7 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Question**: How should `st.3..5` `e -> i` raising, `st.2` `eu -> iu` raising, heavy `wk1` `i+i` alternations, and strong/pp `2s` `-t` spirantization be handled?
 - **Options**: (1) Reuse `gem.raise-e` (`mode = "variant"`) on verbs and hardcode per-lemma past `2s` forms, or (2) Add `gem.raise-e-verb` (`mode = "replace"`), `gem.raise-eu` (`mode = "replace"`), `gem.wk1-*`, and 12 `gem.past2s-*` rules before `#` in `data/gem-pro/rules.toml`.
 - **Choice**: Option (2), declared replace-mode verb junction rules in `rules.toml`.
-- **Reason**: Wiktionary strong verbs show only raised `birizi`/`biridi`/`birid` and `biudizi`/`biudidi`/`biudid` without unraised variants, so `verb.st.3..5` require `mode = "replace"` (`gem.raise-e-verb`) rather than `gem.raise-e` (`mode = "variant"`, kept untouched for `noun.a.n`). Together with `gem.wk1-*` (630/631 `gem-conj-wk1` forms) and the 12 `gem.past2s-*` rules (552/553 `gem-conj-st`/`st-j`/`pp` `2s` forms), only `bregdaną` (`brahst`), 6 Verner `past_indc_stem` verbs, and `sniumijaną` remain as `SF-380` overrides.
+- **Reason**: Wiktionary strong verbs show only raised `birizi`/`biridi`/`birid` and `biudizi`/`biudidi`/`biudid` without unraised variants, so `verb.st.3..5` require `mode = "replace"` (`gem.raise-e-verb`) rather than `gem.raise-e` (`mode = "variant"`, previously kept for `noun.a.n`; superseded by `SF-374`: `gem.raise-e` changed to `mode = "replace"`). Together with `gem.wk1-*` (630/631 `gem-conj-wk1` forms) and the 12 `gem.past2s-*` rules (552/553 `gem-conj-st`/`st-j`/`pp` `2s` forms), only `bregdaną` (`brahst`), 6 Verner `past_indc_stem` verbs, and `sniumijaną` remain as `SF-380` overrides.
 - **Spec section**: Junction rules (`docs/spec.md` lines 171-180)
 - **PR**: `wurda-morphology#8` (`SF-372`)
 
@@ -219,4 +219,14 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Choice**: Option (2), set `gem.raise-e` to `mode = "replace"` in `data/gem-pro/rules.toml`.
 - **Reason**: `data/gem-pro/nouns.toml` already lists both `"as"` and `"is"` endings in `Case=Gen|Number=Sing`, so `"as"` produces `"swerdas"` directly and `"is"` must produce only `"swirdis"`. In the 2026-10-01 Wiktionary extract, 0 of 105 monosyllabic-stem `e` a-stem nouns (nor `*weruz`, `*speru`, `*hertô`) emit both raised and unraised variants. The temporary `SF-370` test stand-in (`noun_tables_tests.rs`) previously masked this by applying `gem.raise-e` as a replacement. `SF-426` tracks updating `docs/spec.md` line 179 accordingly.
 - **Spec section**: Junction rules (`docs/spec.md` line 179; tracked on `SF-426`)
-- **PR**: `SF-374`
+- **PR**: `wurda-morphology#10` (`SF-374`)
+
+## Generator validation, rule matching, and override precedence
+
+- **Date**: 2026-12-17
+- **Question**: How should `Morphology::generate()` handle `req.gender`, override ordering with `Override::Full`, missing `Override::Full` on `full_override` classes, unexpected `stems`, empty derived stems, NFC limit counting, and multiple rule matches?
+- **Options**: (1) Ignore `req.gender`/unexpected `stems`, apply `Full` only at index 0, and return 0 rows without `Full`, or (2) Define explicit deterministic rules reusing existing spec `MorphError` codes (`lemma_class_mismatch`, `missing_stems`, `bad_override`, `input_too_long`).
+- **Choice**: Option (2): validate `req.gender` against `class.gender` when both are `Some` (`lemma_class_mismatch` on conflict; `None` allowed); reject empty derived stems (`lemma_class_mismatch`); require `Override::Full` on `full_override` classes (`missing_stems` when absent); reject `stems` on non-principal-parts classes and empty/whitespace override texts (`bad_override`); enforce `48`-char limits after NFC normalization; apply `Override::Full` first (at most one) followed by `Forms`, `Add`, and `Defective` in list order; and scan junction rule matches left-to-right across all non-overlapping matches without re-matching replacement text (matching Alphabet's rule model).
+- **Reason**: Matches `docs/spec.md` Errors, Limits, Junction rules, and Testing ("generates without error, or is listed in the report with a reason") while pre-compiling rule contexts and class rule indices on table pack load so strong verb generation runs well below the 100 us budget.
+- **Spec section**: Generator, Junction rules, Overrides, Errors, Limits (`docs/spec.md` lines 164-203, 251-320)
+- **PR**: `wurda-morphology#10` (`SF-374`)

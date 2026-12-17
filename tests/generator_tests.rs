@@ -612,4 +612,435 @@ fn nfd_inputs_normalize_to_nfc_and_errors_return_spec_codes() {
             limit: MAX_LEMMA_OR_FORM_CHARS,
         }
     );
+
+    // NFD lemma > 48 code points that fits 48 NFC chars is accepted after NFC normalization.
+    let nfd_48 = format!("{}a\u{0328}", "b".repeat(47));
+    assert_eq!(nfd_48.chars().count(), 49);
+    let nfc_ok = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: &nfd_48,
+            class: "noun.a.n",
+            gender: Some(Gender::Neut),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("48 NFC chars accepted");
+    assert_eq!(nfc_ok.lemma.chars().count(), 48);
+
+    // Empty derived stem returns lemma_class_mismatch.
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "az",
+            class: "noun.a.m",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect_err("empty derived stem");
+    assert_eq!(err.code(), "lemma_class_mismatch");
+
+    // Empty / whitespace-only override forms and unexpected stems on non-PP classes fail cleanly.
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "dagaz",
+            class: "noun.a.m",
+            gender: None,
+            stems: None,
+            overrides: &[Override::Add {
+                slot: Slot::parse("Case=Nom|Number=Sing").expect("slot"),
+                form: "   ".to_string(),
+            }],
+        })
+        .expect_err("blank override form");
+    assert_eq!(err.code(), "bad_override");
+
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "dagaz",
+            class: "noun.a.m",
+            gender: None,
+            stems: Some(&empty_pp),
+            overrides: &[],
+        })
+        .expect_err("stems on noun class");
+    assert_eq!(err.code(), "bad_override");
+}
+
+#[test]
+fn full_override_requires_override_full_and_applies_full_before_slot_overrides() {
+    let morph = Morphology::builtin();
+
+    // Missing Override::Full on verb.irreg and pron.full returns missing_stems.
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "dōną",
+            class: "verb.irreg",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect_err("verb.irreg without Override::Full");
+    assert_eq!(err.code(), "missing_stems");
+
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "ek",
+            class: "pron.full",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect_err("pron.full without Override::Full");
+    assert_eq!(err.code(), "missing_stems");
+
+    // Override::Full applies first even when placed after Add / Defective in req.overrides.
+    let nom_slot = Slot::parse("Case=Nom").expect("slot");
+    let acc_slot = Slot::parse("Case=Acc").expect("slot");
+    let full_first = Override::Full {
+        rows: vec![
+            Row {
+                slot: nom_slot.clone(),
+                forms: vec![],
+            },
+            Row {
+                slot: acc_slot.clone(),
+                forms: vec![Form {
+                    text: "sek".to_string(),
+                    origin: Origin::Override,
+                    rules: Vec::new(),
+                }],
+            },
+        ],
+    };
+    let add_sik = Override::Add {
+        slot: acc_slot.clone(),
+        form: "sik".to_string(),
+    };
+    let paradigm = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "se-",
+            class: "pron.full",
+            gender: None,
+            stems: None,
+            overrides: &[add_sik.clone(), full_first.clone()],
+        })
+        .expect("Add before Full still succeeds with Full first");
+    assert_eq!(paradigm.rows[1].forms.len(), 2);
+    assert_eq!(paradigm.rows[1].forms[0].text, "sek");
+    assert_eq!(paradigm.rows[1].forms[1].text, "sik");
+
+    // Multiple Override::Full entries return bad_override.
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "se-",
+            class: "pron.full",
+            gender: None,
+            stems: None,
+            overrides: &[full_first.clone(), full_first],
+        })
+        .expect_err("duplicate Override::Full");
+    assert_eq!(err.code(), "bad_override");
+}
+
+#[test]
+fn gender_is_validated_against_class_inherent_gender() {
+    let morph = Morphology::builtin();
+
+    // Matching gender succeeds.
+    assert!(
+        morph
+            .generate(&GenerateRequest {
+                language: "gem-pro",
+                lemma: "swerdą",
+                class: "noun.a.n",
+                gender: Some(Gender::Neut),
+                stems: None,
+                overrides: &[],
+            })
+            .is_ok()
+    );
+
+    // None is accepted on intrinsic-gender classes.
+    assert!(
+        morph
+            .generate(&GenerateRequest {
+                language: "gem-pro",
+                lemma: "swerdą",
+                class: "noun.a.n",
+                gender: None,
+                stems: None,
+                overrides: &[],
+            })
+            .is_ok()
+    );
+
+    // Conflicting gender fails with lemma_class_mismatch.
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "swerdą",
+            class: "noun.a.n",
+            gender: Some(Gender::Masc),
+            stems: None,
+            overrides: &[],
+        })
+        .expect_err("conflicting gender");
+    assert_eq!(err.code(), "lemma_class_mismatch");
+
+    // Any gender is allowed on common-gender classes (class.gender == None).
+    assert!(
+        morph
+            .generate(&GenerateRequest {
+                language: "gem-pro",
+                lemma: "fadēr",
+                class: "noun.r",
+                gender: Some(Gender::Masc),
+                stems: None,
+                overrides: &[],
+            })
+            .is_ok()
+    );
+}
+
+#[test]
+fn non_overlapping_multi_match_quantifiers_and_combining_mark_boundaries() {
+    let base = Morphology::builtin();
+    let mut rule_classes = BTreeMap::new();
+    rule_classes.insert("X".to_string(), vec!["k".to_string(), "t".to_string()]);
+    rule_classes.insert("Nasal".to_string(), vec!["į".to_string(), "į̄".to_string()]);
+
+    let rules = vec![
+        // Rewrites all non-overlapping 'a' left-to-right when preceded by @X* and followed by [bc]?.
+        JunctionRule {
+            id: "test.multi".to_string(),
+            description: None,
+            match_pattern: "a".to_string(),
+            left_context: "@X*".to_string(),
+            right_context: "[bc]?".to_string(),
+            action: RuleAction::Replace {
+                replace: "ā".to_string(),
+            },
+            mode: RuleMode::Replace,
+            sources: vec!["unit-test".to_string()],
+            examples: vec!["kābāz".to_string()],
+        },
+        // Inline set with '*' and combining-mark boundary check: [ǫ] must NOT match base of ǫ̂.
+        JunctionRule {
+            id: "test.combining-set".to_string(),
+            description: None,
+            match_pattern: "e".to_string(),
+            left_context: "".to_string(),
+            right_context: "[d]* [ǫ]".to_string(),
+            action: RuleAction::Replace {
+                replace: "i".to_string(),
+            },
+            mode: RuleMode::Replace,
+            sources: vec!["unit-test".to_string()],
+            examples: vec!["diǫ".to_string()],
+        },
+        // Multi-code-point NFC letter į̄ vs į boundary check: only exact į before consonant fires.
+        JunctionRule {
+            id: "test.combining-class".to_string(),
+            description: None,
+            match_pattern: "o".to_string(),
+            left_context: "".to_string(),
+            right_context: "@Nasal [z]".to_string(),
+            action: RuleAction::Replace {
+                replace: "u".to_string(),
+            },
+            mode: RuleMode::Replace,
+            sources: vec!["unit-test".to_string()],
+            examples: vec!["suį̄z".to_string()],
+        },
+    ];
+
+    let slot_nom = Slot::parse("Case=Nom|Number=Sing").expect("slot");
+    let slot_acc = Slot::parse("Case=Acc|Number=Sing").expect("slot");
+    let slot_gen = Slot::parse("Case=Gen|Number=Sing").expect("slot");
+    let slot_dat = Slot::parse("Case=Dat|Number=Sing").expect("slot");
+    let slot_ins = Slot::parse("Case=Ins|Number=Sing").expect("slot");
+
+    let custom_class = ClassInfo {
+        id: "noun.ctx".to_string(),
+        pos: PartOfSpeech::Noun,
+        gender: Some(Gender::Masc),
+        lemma_ending: Some("z".to_string()),
+        subclasses: Vec::new(),
+        stem: StemRule::Strip {
+            strip: "z".to_string(),
+        },
+        rules: vec![
+            "test.multi".to_string(),
+            "test.combining-set".to_string(),
+            "test.combining-class".to_string(),
+        ],
+        source: "unit-test".to_string(),
+        slots: vec![
+            ClassSlot {
+                slot: slot_nom,
+                endings: vec![Ending {
+                    text: "az".to_string(),
+                    source: None,
+                }],
+            },
+            ClassSlot {
+                slot: slot_acc,
+                endings: vec![Ending {
+                    text: "ǫ".to_string(),
+                    source: None,
+                }],
+            },
+            ClassSlot {
+                slot: slot_gen,
+                endings: vec![Ending {
+                    text: "ǫ̂".to_string(),
+                    source: None,
+                }],
+            },
+            ClassSlot {
+                slot: slot_dat,
+                endings: vec![Ending {
+                    text: "į̄z".to_string(),
+                    source: None,
+                }],
+            },
+            ClassSlot {
+                slot: slot_ins,
+                endings: vec![Ending {
+                    text: "įz".to_string(),
+                    source: None,
+                }],
+            },
+        ],
+    };
+
+    let payload = TablePackPayload {
+        format_version: 1,
+        tags: base.tags().clone(),
+        languages: vec![LanguageTable {
+            language: "x-ctx".to_string(),
+            classes: vec![custom_class],
+            rule_classes,
+            rules,
+            accepted: Vec::new(),
+        }],
+    };
+    let bytes = encode_table_pack("1.0.0", &payload).expect("encode");
+    let engine = Morphology::from_table_pack(&bytes).expect("decode");
+
+    // Lemma "kabaz" -> stem "kaba", slot_nom "+az" -> "kaba+az": all three non-overlapping 'a'
+    // positions match left-to-right (@X* matches 'k' or empty; [bc]? matches 'b' or empty) -> "kābāāz".
+    let multi = engine
+        .generate(&GenerateRequest {
+            language: "x-ctx",
+            lemma: "kabaz",
+            class: "noun.ctx",
+            gender: Some(Gender::Masc),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("multi match");
+    assert_eq!(multi.rows[0].forms[0].text, "kābāāz");
+    assert_eq!(multi.rows[0].forms[0].rules, vec!["test.multi".to_string()]);
+
+    // Lemma "dedz" -> stem "ded": Acc "+ǫ" fires [d]* [ǫ] -> "didǫ";
+    // Gen "+ǫ̂" must NOT let [ǫ] prefix-match base of "ǫ̂" -> remains "dedǫ̂"!
+    let comb = engine
+        .generate(&GenerateRequest {
+            language: "x-ctx",
+            lemma: "dedz",
+            class: "noun.ctx",
+            gender: Some(Gender::Masc),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("combining boundary");
+    assert_eq!(comb.rows[1].forms[0].text, "didǫ");
+    assert_eq!(
+        comb.rows[1].forms[0].rules,
+        vec!["test.combining-set".to_string()]
+    );
+    assert_eq!(comb.rows[2].forms[0].text, "dedǫ̂");
+    assert!(comb.rows[2].forms[0].rules.is_empty());
+
+    // Lemma "soz" -> stem "so": Dat "+į̄z" and Ins "+įz" match @Nasal [z] cleanly.
+    // Remove "į̄" from Nasal and ensure plain "į" does NOT prefix-match "į̄":
+    let mut no_long_nasal = BTreeMap::new();
+    no_long_nasal.insert("X".to_string(), vec!["k".to_string(), "t".to_string()]);
+    no_long_nasal.insert("Nasal".to_string(), vec!["į".to_string()]);
+    let payload2 = TablePackPayload {
+        format_version: 1,
+        tags: base.tags().clone(),
+        languages: vec![LanguageTable {
+            language: "x-ctx2".to_string(),
+            classes: vec![engine.class("x-ctx", "noun.ctx").expect("cls").clone()],
+            rule_classes: no_long_nasal,
+            rules: engine.rules("x-ctx").expect("rules").to_vec(),
+            accepted: Vec::new(),
+        }],
+    };
+    let bytes2 = encode_table_pack("1.0.0", &payload2).expect("encode2");
+    let engine2 = Morphology::from_table_pack(&bytes2).expect("decode2");
+    let nasal_check = engine2
+        .generate(&GenerateRequest {
+            language: "x-ctx2",
+            lemma: "soz",
+            class: "noun.ctx",
+            gender: Some(Gender::Masc),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("nasal combining boundary");
+    assert_eq!(nasal_check.rows[3].forms[0].text, "soį̄z");
+    assert!(nasal_check.rows[3].forms[0].rules.is_empty());
+    assert_eq!(nasal_check.rows[4].forms[0].text, "suįz");
+    assert_eq!(
+        nasal_check.rows[4].forms[0].rules,
+        vec!["test.combining-class".to_string()]
+    );
+}
+
+#[test]
+fn bregdana_strong_verb_generates_under_budget_in_release() {
+    let morph = Morphology::builtin();
+    let stems = PrincipalParts {
+        present: "bregd".to_string(),
+        past_sing: "bragd".to_string(),
+        past_plur: "brugd".to_string(),
+        past_participle: "brugdan".to_string(),
+    };
+    let req = GenerateRequest {
+        language: "gem-pro",
+        lemma: "bregdaną",
+        class: "verb.st.3",
+        gender: None,
+        stems: Some(&stems),
+        overrides: &[],
+    };
+
+    // Warm up once and verify output before timing.
+    let warmup = morph.generate(&req).expect("bregdaną");
+    assert_eq!(warmup.rows.len(), 51);
+
+    let iters = 200u32;
+    let start = std::time::Instant::now();
+    for _ in 0..iters {
+        let p = morph.generate(&req).expect("bregdaną");
+        std::hint::black_box(p);
+    }
+    let per_call_us = start.elapsed().as_secs_f64() * 1_000_000.0 / f64::from(iters);
+    eprintln!("bregdaną generate() average: {per_call_us:.2} us");
+    #[cfg(not(debug_assertions))]
+    assert!(
+        per_call_us < 100.0,
+        "bregdaną release generation exceeded 100 us budget: {per_call_us:.2} us"
+    );
 }

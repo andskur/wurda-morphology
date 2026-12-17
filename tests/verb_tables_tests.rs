@@ -200,8 +200,6 @@ fn all_seventeen_verb_classes_load_from_builtin_and_runtime_pack() {
 fn verb_classes_match_reference_paradigms() {
     let morph = Morphology::builtin();
 
-    // To be re-run through Morphology::generate() in SF-374.
-
     // Class verb.st.1: bītaną
     // Source: wiktionary:Reconstruction:Proto-Germanic/bītaną
     let cls_bitana = morph.class("gem-pro", "verb.st.1").expect("verb.st.1");

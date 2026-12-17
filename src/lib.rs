@@ -3,6 +3,7 @@
 
 //! Wurda Morphology engine crate: tag set, paradigm table format, and `WURDATP\0` loader.
 
+use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
 pub mod error;
@@ -20,6 +21,7 @@ use authoring::compiler as authoring_compiler;
 
 pub use error::MorphError;
 pub use generate::GenerateRequest;
+use rules::CompiledRule;
 pub use rules::{ContextAtom, JunctionRule, Quantifier, RuleAction, RuleMode, parse_context};
 pub use tables::{
     AcceptedDifference, ClassInfo, ClassSlot, Ending, Form, LanguageInfo, LanguageTable, Origin,
@@ -44,12 +46,21 @@ pub const fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
+/// Pre-compiled per-language rule and class-rule index built on table pack load.
+#[derive(Clone, Debug)]
+pub(crate) struct CompiledLanguage {
+    pub(crate) rules: Vec<CompiledRule>,
+    pub(crate) class_index: BTreeMap<String, usize>,
+    pub(crate) class_rules: Vec<Vec<usize>>,
+}
+
 /// Immutable, deterministic morphology engine backed by a loaded table pack.
 #[derive(Clone, Debug)]
 pub struct Morphology {
     version: String,
     payload: TablePackPayload,
     language_infos: Vec<LanguageInfo>,
+    compiled_languages: Vec<CompiledLanguage>,
 }
 
 impl Morphology {
@@ -78,10 +89,12 @@ impl Morphology {
                 class_count: lang.classes.len(),
             })
             .collect();
+        let compiled_languages = compile_languages(&payload.languages)?;
         Ok(Self {
             version,
             payload,
             language_infos,
+            compiled_languages,
         })
     }
 
@@ -142,7 +155,21 @@ impl Morphology {
         generate::generate_paradigm(self, req)
     }
 
-    pub(crate) fn find_language(&self, language: &str) -> Result<&LanguageTable, MorphError> {
+    pub(crate) fn find_language_compiled(
+        &self,
+        language: &str,
+    ) -> Result<(&LanguageTable, &CompiledLanguage), MorphError> {
+        self.payload
+            .languages
+            .iter()
+            .zip(self.compiled_languages.iter())
+            .find(|(lang, _)| lang.language == language)
+            .ok_or_else(|| MorphError::UnknownLanguage {
+                id: language.to_string(),
+            })
+    }
+
+    fn find_language(&self, language: &str) -> Result<&LanguageTable, MorphError> {
         self.payload
             .languages
             .iter()
@@ -151,4 +178,44 @@ impl Morphology {
                 id: language.to_string(),
             })
     }
+}
+
+fn compile_languages(languages: &[LanguageTable]) -> Result<Vec<CompiledLanguage>, MorphError> {
+    let mut compiled = Vec::with_capacity(languages.len());
+    for lang in languages {
+        let mut rules = Vec::with_capacity(lang.rules.len());
+        let mut rule_idx_by_id = BTreeMap::new();
+        for (ri, rule) in lang.rules.iter().enumerate() {
+            let compiled_rule =
+                rule.compile(&lang.rule_classes)
+                    .map_err(|detail| MorphError::TablePack {
+                        detail: format!("rule '{}': {detail}", rule.id),
+                    })?;
+            rule_idx_by_id.insert(rule.id.as_str(), ri);
+            rules.push(compiled_rule);
+        }
+
+        let mut class_index = BTreeMap::new();
+        let mut class_rules = Vec::with_capacity(lang.classes.len());
+        for (ci, cls) in lang.classes.iter().enumerate() {
+            class_index.insert(cls.id.clone(), ci);
+            let mut indices = Vec::with_capacity(cls.rules.len());
+            for rule_id in &cls.rules {
+                let Some(&ri) = rule_idx_by_id.get(rule_id.as_str()) else {
+                    return Err(MorphError::TablePack {
+                        detail: format!("class '{}' references unknown rule '{rule_id}'", cls.id),
+                    });
+                };
+                indices.push(ri);
+            }
+            class_rules.push(indices);
+        }
+
+        compiled.push(CompiledLanguage {
+            rules,
+            class_index,
+            class_rules,
+        });
+    }
+    Ok(compiled)
 }

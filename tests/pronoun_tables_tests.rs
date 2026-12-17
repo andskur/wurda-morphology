@@ -2,8 +2,8 @@ use std::collections::BTreeMap;
 
 use wurda_morphology::tablepack::encode_table_pack;
 use wurda_morphology::{
-    Form, GenerateRequest, LanguageTable, Morphology, Origin, Override, PartOfSpeech, Row, Slot,
-    StemRule, TablePackPayload,
+    Form, GenerateRequest, LanguageTable, Morphology, Origin, Override, Paradigm, PartOfSpeech,
+    Row, Slot, StemRule, TablePackPayload,
 };
 
 const PRONOUN_FIXTURE: &str = include_str!("fixtures/gem-pro-pronoun-paradigms.tsv");
@@ -48,13 +48,8 @@ fn load_fixture() -> BTreeMap<&'static str, Vec<FixtureRow<'static>>> {
 
 /// Builds `Override::Full` from the committed provenance-attributed fixture and verifies:
 /// 1. Every slot exists in `slot_order.PRON` in canonical monotonic order.
-/// 2. `Override::Full` and `Paradigm` roundtrip cleanly through `postcard`.
-/// 3. The decoded forms match the committed provenance fixture row-for-row.
-///
-/// Scope note: SF-373 validates `pron.full`, the 50-slot `slot_order.PRON` shape/order, and
-/// `Override::Full` serialization against these sourced tables. `SF-374` owns running them
-/// through `Morphology::generate()`, and `SF-436` populates them as `overrides.set`
-/// (`kind = "full"`) YAML entries in `wurda-lexicon-data`.
+/// 2. `Override::Full` and generated `Paradigm` roundtrip cleanly through `postcard`.
+/// 3. `Morphology::generate` output matches the committed provenance fixture row-for-row.
 fn assert_override_matches_fixture<'a>(
     morph: &Morphology,
     fixture: &'a BTreeMap<&'static str, Vec<FixtureRow<'static>>>,
@@ -138,12 +133,19 @@ fn assert_override_matches_fixture<'a>(
             overrides: &[decoded],
         })
         .expect("generate pron.full paradigm");
-    assert_eq!(paradigm.lemma, lemma);
-    assert_eq!(paradigm.class, "pron.full");
-    assert_eq!(paradigm.table_version, morph.table_pack_version());
-    assert_eq!(paradigm.rows.len(), expected_rows.len());
+    let p_bytes = postcard::to_allocvec(&paradigm).expect("serialize Paradigm");
+    let p_decoded: Paradigm = postcard::from_bytes(&p_bytes).expect("deserialize Paradigm");
+    assert_eq!(
+        p_decoded, paradigm,
+        "Paradigm roundtrip mismatch for {lemma}"
+    );
 
-    for (row, expected) in paradigm.rows.iter().zip(expected_rows.iter()) {
+    assert_eq!(p_decoded.lemma, lemma);
+    assert_eq!(p_decoded.class, "pron.full");
+    assert_eq!(p_decoded.table_version, morph.table_pack_version());
+    assert_eq!(p_decoded.rows.len(), expected_rows.len());
+
+    for (row, expected) in p_decoded.rows.iter().zip(expected_rows.iter()) {
         assert_eq!(
             row.slot.to_string(),
             expected.slot,
