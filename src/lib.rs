@@ -1,18 +1,126 @@
 #![forbid(unsafe_code)]
 
-//! Wurda Morphology engine crate.
+//! Wurda Morphology engine crate: tag set, paradigm table format, and table pack loader.
 
-/// Returns the crate version string.
-pub const fn version() -> &'static str {
-    env!("CARGO_PKG_VERSION")
+use std::sync::OnceLock;
+
+pub mod error;
+pub mod rules;
+pub mod tablepack;
+pub mod tables;
+pub mod tags;
+
+#[cfg(feature = "authoring")]
+pub mod authoring;
+#[cfg(feature = "authoring")]
+pub mod toml_compiler;
+
+pub use error::MorphError;
+pub use rules::{JunctionRule, RuleAction, RuleMode};
+pub use tables::{
+    AcceptedDifference, ClassInfo, ClassSlot, Form, LanguageInfo, LanguageTable, Origin, Override,
+    Paradigm, PrincipalParts, Row, StemRule, TablePackPayload,
+};
+pub use tags::{Feature, FeatureDef, Gender, PartOfSpeech, Slot, TagSet, Value, ValueDef};
+
+/// Maximum lemma or inflected form length in Unicode scalar values.
+pub const MAX_LEMMA_OR_FORM_CHARS: usize = 48;
+/// Default maximum number of candidate analyses returned.
+pub const DEFAULT_MAX_ANALYSES: u8 = 10;
+/// Hard upper bound on candidate analyses returned.
+pub const MAX_ANALYSES: u8 = 20;
+/// Maximum number of per-lemma overrides allowed on one request.
+pub const MAX_OVERRIDES_PER_ENTRY: usize = 256;
+
+static BUILTIN_PACK: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/builtin.wurdatp"));
+static BUILTIN_MORPHOLOGY: OnceLock<Morphology> = OnceLock::new();
+
+/// Immutable, deterministic morphology engine backed by a loaded table pack.
+#[derive(Clone, Debug)]
+pub struct Morphology {
+    version: String,
+    payload: TablePackPayload,
+    language_infos: Vec<LanguageInfo>,
 }
 
-#[cfg(test)]
-mod tests {
-    use super::version;
+impl Morphology {
+    /// Returns the compiled-in default morphology engine instance.
+    pub fn builtin() -> &'static Morphology {
+        BUILTIN_MORPHOLOGY.get_or_init(|| match Self::from_table_pack(BUILTIN_PACK) {
+            Ok(engine) => engine,
+            Err(err) => panic!("compiled-in table pack must be valid: {err}"),
+        })
+    }
 
-    #[test]
-    fn version_is_non_empty() {
-        assert!(!version().is_empty());
+    /// Loads a morphology engine from `WURDATP\0` table pack bytes without disk I/O.
+    pub fn from_table_pack(bytes: &[u8]) -> Result<Self, MorphError> {
+        let (version, payload) = tablepack::decode_table_pack(bytes)?;
+        let language_infos = payload
+            .languages
+            .iter()
+            .map(|lang| LanguageInfo {
+                id: lang.language.clone(),
+                class_count: lang.classes.len(),
+            })
+            .collect();
+        Ok(Self {
+            version,
+            payload,
+            language_infos,
+        })
+    }
+
+    /// Returns the content version string recorded in the loaded table pack.
+    pub fn table_pack_version(&self) -> &str {
+        &self.version
+    }
+
+    /// Returns the compiled UD + Wurda feature tag set and slot orders.
+    pub fn tags(&self) -> &TagSet {
+        &self.payload.tags
+    }
+
+    /// Lists all languages present in the loaded table pack in deterministic order.
+    pub fn languages(&self) -> &[LanguageInfo] {
+        &self.language_infos
+    }
+
+    /// Lists all paradigm classes defined for `language`.
+    pub fn classes(&self, language: &str) -> Result<&[ClassInfo], MorphError> {
+        self.find_language(language)
+            .map(|lang| lang.classes.as_slice())
+    }
+
+    /// Returns a single paradigm class by ID for `language`.
+    pub fn class(&self, language: &str, class_id: &str) -> Result<&ClassInfo, MorphError> {
+        let lang = self.find_language(language)?;
+        lang.classes
+            .iter()
+            .find(|c| c.id == class_id)
+            .ok_or_else(|| MorphError::UnknownClass {
+                id: class_id.to_string(),
+            })
+    }
+
+    /// Lists all junction rules defined for `language`.
+    pub fn rules(&self, language: &str) -> Result<&[JunctionRule], MorphError> {
+        self.find_language(language)
+            .map(|lang| lang.rules.as_slice())
+    }
+
+    /// Lists accepted Wiktionary comparison differences for `language`.
+    pub fn accepted(&self, language: &str) -> Result<&[AcceptedDifference], MorphError> {
+        self.find_language(language)
+            .map(|lang| lang.accepted.as_slice())
+    }
+
+    fn find_language(&self, language: &str) -> Result<&LanguageTable, MorphError> {
+        self.payload
+            .languages
+            .iter()
+            .find(|lang| lang.language == language)
+            .ok_or_else(|| MorphError::UnknownLanguage {
+                id: language.to_string(),
+            })
     }
 }

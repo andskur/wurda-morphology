@@ -1,0 +1,188 @@
+format_version = 1
+language = "gem-pro"
+
+[[class]]
+id = "noun.a.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "az"
+stem = { strip = "az" }
+rules = ["gem.raise-e"]
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.a.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "ą"
+stem = { strip = "ą" }
+rules = ["gem.raise-e"]
+source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ą"]
+"Case=Nom|Number=Plur" = ["ō"]
+"Case=Voc|Number=Sing" = ["ą"]
+"Case=Voc|Number=Plur" = ["ō"]
+"Case=Acc|Number=Sing" = ["ą"]
+"Case=Acc|Number=Plur" = ["ō"]
+"Case=Gen|Number=Sing" = ["as", "is"]
+"Case=Gen|Number=Plur" = ["ǫ̂"]
+"Case=Dat|Number=Sing" = ["ai"]
+"Case=Dat|Number=Plur" = ["amaz"]
+"Case=Ins|Number=Sing" = ["ō"]
+"Case=Ins|Number=Plur" = ["amiz"]
+
+[[class]]
+id = "noun.ja.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "az"
+stem = { strip = "az" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.ja.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "ą"
+stem = { strip = "ą" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.o.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "ō"
+stem = { strip = "ō" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.jo.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "ō"
+stem = { strip = "ō" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.i-jo.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip_any = ["ō", "ī"] }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.i.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "iz"
+stem = { strip = "iz" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.i.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "iz"
+stem = { strip = "iz" }
+source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["iz"]
+"Case=Nom|Number=Plur" = ["īz"]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Voc|Number=Plur" = ["īz"]
+"Case=Acc|Number=Sing" = ["į"]
+"Case=Acc|Number=Plur" = ["inz"]
+"Case=Gen|Number=Sing" = ["īz"]
+"Case=Gen|Number=Plur" = ["ijǫ̂"]
+"Case=Dat|Number=Sing" = ["ī"]
+"Case=Dat|Number=Plur" = ["imaz"]
+"Case=Ins|Number=Sing" = ["ī"]
+"Case=Ins|Number=Plur" = ["imiz"]
+
+[[class]]
+id = "noun.i.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "i"
+stem = { strip = "i" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.u.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "uz"
+stem = { strip = "uz" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.u.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "uz"
+stem = { strip = "uz" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.u.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "u"
+stem = { strip = "u" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.an.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "ô"
+stem = { strip = "ô" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.an.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "ô"
+stem = { strip = "ô" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.on.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "ǭ"
+stem = { strip = "ǭ" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.in.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "į̄"
+stem = { strip = "į̄" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.r"
+pos = "NOUN"
+lemma_ending = "ēr"
+stem = { strip = "ēr" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.z.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "az"
+stem = { strip = "az" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.root"
+pos = "NOUN"
+stem = { strip_any = ["z", "s"] }
+source = "wiktionary:gem-decl-noun"

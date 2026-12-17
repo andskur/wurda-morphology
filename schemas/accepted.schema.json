@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wurda.dev/schemas/morphology/accepted.schema.json",
+  "title": "Wurda Morphology Accepted Differences",
+  "type": "object",
+  "required": ["format_version", "language", "accepted"],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[a-z0-9]{2,8})*$"
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entry_id",
+          "slot",
+          "wurda_forms",
+          "wiktionary_forms",
+          "reason",
+          "reviewer",
+          "date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slot": {
+            "type": "string",
+            "pattern": "^[A-Za-z]+=[A-Za-z0-9]+(\\|[A-Za-z]+=[A-Za-z0-9]+)*$"
+          },
+          "wurda_forms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wiktionary_forms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    }
+  }
+}

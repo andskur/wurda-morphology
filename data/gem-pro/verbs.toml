@@ -1,0 +1,158 @@
+format_version = 1
+language = "gem-pro"
+
+[[class]]
+id = "verb.st.1"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = ["gem.raise-e"]
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.2"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = ["gem.raise-e"]
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.3"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = ["gem.raise-e"]
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.4"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = ["gem.raise-e"]
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.5"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = ["gem.raise-e"]
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.6"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.7"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.7a"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.7b"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.7c"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.7d"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st.7e"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st"
+
+[[class]]
+id = "verb.st-j.5"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st-j"
+
+[[class]]
+id = "verb.st-j.6"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st-j"
+
+[[class]]
+id = "verb.st-j.7"
+pos = "VERB"
+stem = { principal_parts = 4 }
+source = "wiktionary:gem-conj-st-j"
+
+[[class]]
+id = "verb.wk.1"
+pos = "VERB"
+lemma_ending = "janą"
+stem = { strip = "janą" }
+source = "wiktionary:gem-conj-wk1"
+
+[[class]]
+id = "verb.wk.1-j"
+pos = "VERB"
+lemma_ending = "janą"
+stem = { strip = "janą" }
+source = "wiktionary:gem-conj-wk1-j"
+
+[[class]]
+id = "verb.wk.2"
+pos = "VERB"
+lemma_ending = "ōną"
+stem = { strip = "ōną" }
+source = "wiktionary:gem-conj-wk2"
+
+[[class]]
+id = "verb.wk.3"
+pos = "VERB"
+lemma_ending = "ēną"
+stem = { strip = "ēną" }
+source = "wiktionary:gem-conj-wk3"
+
+[[class]]
+id = "verb.wk.3-j"
+pos = "VERB"
+lemma_ending = "janą"
+stem = { strip = "janą" }
+source = "wiktionary:gem-conj-wk3-j"
+
+[[class]]
+id = "verb.wk.4"
+pos = "VERB"
+lemma_ending = "ną"
+stem = { strip = "ną" }
+source = "wiktionary:gem-conj-wk4"
+
+[[class]]
+id = "verb.wk.nosuff"
+pos = "VERB"
+lemma_ending = "aną"
+stem = { strip = "aną" }
+source = "wiktionary:gem-conj-wk-nosuff"
+
+[[class]]
+id = "verb.pp"
+pos = "VERB"
+stem = { principal_parts = 3 }
+source = "wiktionary:gem-conj-pp"
+
+[[class]]
+id = "verb.irreg"
+pos = "VERB"
+stem = { full_override = true }
+source = "wiktionary:gem-conj-irreg"

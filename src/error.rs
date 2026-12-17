@@ -1,0 +1,69 @@
+use core::fmt;
+
+/// Error returned by the Morphology runtime engine and table pack loader.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum MorphError {
+    /// No tables exist for the requested language ID.
+    UnknownLanguage { id: String },
+    /// The requested inflection class is missing for the language.
+    UnknownClass { id: String },
+    /// The lemma does not end as the class expects.
+    LemmaClassMismatch {
+        lemma: String,
+        class: String,
+        expected_ending: String,
+    },
+    /// A strong or preterite-present verb request lacks principal parts.
+    MissingStems { lemma: String, class: String },
+    /// An override references a slot that the class does not define.
+    BadOverride { slot: String },
+    /// An input exceeded a configured engine limit.
+    InputTooLong { field: String, limit: usize },
+    /// Table pack decoding, integrity verification, or validation failed.
+    TablePack { detail: String },
+}
+
+impl MorphError {
+    /// Returns the stable machine-readable error code defined by the specification.
+    pub const fn code(&self) -> &'static str {
+        match self {
+            Self::UnknownLanguage { .. } => "unknown_language",
+            Self::UnknownClass { .. } => "unknown_class",
+            Self::LemmaClassMismatch { .. } => "lemma_class_mismatch",
+            Self::MissingStems { .. } => "missing_stems",
+            Self::BadOverride { .. } => "bad_override",
+            Self::InputTooLong { .. } => "input_too_long",
+            Self::TablePack { .. } => "table_pack",
+        }
+    }
+}
+
+impl fmt::Display for MorphError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::UnknownLanguage { id } => write!(f, "unknown_language: no tables for '{id}'"),
+            Self::UnknownClass { id } => write!(f, "unknown_class: class '{id}' not found"),
+            Self::LemmaClassMismatch {
+                lemma,
+                class,
+                expected_ending,
+            } => write!(
+                f,
+                "lemma_class_mismatch: lemma '{lemma}' for class '{class}' must end with '{expected_ending}'"
+            ),
+            Self::MissingStems { lemma, class } => write!(
+                f,
+                "missing_stems: principal parts required for '{lemma}' in class '{class}'"
+            ),
+            Self::BadOverride { slot } => {
+                write!(f, "bad_override: invalid or unknown slot '{slot}'")
+            }
+            Self::InputTooLong { field, limit } => {
+                write!(f, "input_too_long: field '{field}' exceeds limit {limit}")
+            }
+            Self::TablePack { detail } => write!(f, "table_pack: {detail}"),
+        }
+    }
+}
+
+impl std::error::Error for MorphError {}
