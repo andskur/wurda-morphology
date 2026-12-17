@@ -132,13 +132,13 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Spec section**: Rust API (`docs/spec.md`; spec update tracked on `SF-426`)
 - **PR**: `wurda-morphology#7` (`SF-371`)
 
-## `VERB` slot order trimmed to 51 attested slots and Kaikki verb quirks confirmed
+## `VERB` slot order trimmed to 51 slots and Kaikki verb tags audited
 
 - **Date**: 2026-12-17
-- **Question**: Should `slot_order.VERB` retain `Mood=Imp|Number=Plur|Person=1` and `Mood=Sub|Number=Sing|Person=1|...|Voice=Pass` when all 1,835 extract verbs mark them `"-"`?
-- **Options**: (1) Keep 53 slots with two universally unattested rows, or (2) Remove those two rows, leaving the 51 attested Proto-Germanic verb slots.
+- **Question**: Should `slot_order.VERB` retain `Mood=Imp|Number=Plur|Person=1` and `Mood=Sub|Number=Sing|Person=1|...|Voice=Pass`, and what finite tags exist in the Kaikki extract?
+- **Options**: (1) Keep 53 slots with one defective and one `'?'` row, or (2) Remove those two rows to leave the 51 attested Proto-Germanic verb slots (parking `'?'` policy on `SF-426`).
 - **Choice**: Option (2), 51 canonical `VERB` slots in `data/tags.toml`.
-- **Reason**: Across all 1,835 verbs in the 2026-10-01 extract (including all 7 irregular verbs) and `VerbInflectionService.swift`, neither `1p` Imperative Active nor `1s` Present Subjunctive Passive is ever attested, and `schemas/paradigm-table.schema.json` requires at least 1 ending per declared slot. Confirmed also that Kaikki omits `Tense=Pres`/`Past` and `VerbForm=Fin` on finite rows and tags past participles with `subjunctive` (to be handled by `SF-376`).
+- **Reason**: Across all 1,835 verbs in the 2026-10-01 extract (and `VerbInflectionService.swift`), `1p` Imperative Active is defective (em dash on Wiktionary) and `1s` Present Subjunctive Passive is unknown (`'?'` on live Wiktionary `beraną`, `rīdaną`, `aināną`, `fijāną`, `þulāną`, rendered as `'-'` in Kaikki). Whether `'?'` slots stay omitted or use old-app forms is parked on `SF-426`. Extract audit also showed `0` finite verb rows carry `'present'`, `'past'`, or `'finite'` (present vs past active finite rows carry identical mood/person/number/voice tags distinguished only by row order, while participle rows carry `'present'` or `'past'` and past participles carry `'subjunctive'`). Because the spec's `Tense` rule (*"a finite verb form with no tense tag is present"*) does not hold for Kaikki past finite rows, updating `Tense` and comparison mapping is queued on `SF-426` / `SF-376`.
 - **Spec section**: Tag set (`docs/spec.md` lines 67-84; tracked on `SF-426`)
 - **PR**: `wurda-morphology#8` (`SF-372`)
 
@@ -148,25 +148,35 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Question**: How do `principal_parts = 4` (`verb.st.*`, `verb.st-j.*`) and `principal_parts = 3` (`verb.pp`) map stems to `[class.slots]`?
 - **Options**: (1) Add per-slot stem indices to the table pack schema, or (2) Keep `[class.slots]` uniform and derive principal-part selection deterministically from `(StemRule::PrincipalParts, Slot)`.
 - **Choice**: Option (2), deterministic slot-to-stem mapping without changing the table pack format.
-- **Reason**: For `principal_parts = 4`: `stems[0]` supplies `Inf`, `Tense=Pres` (Ind/Sub/Imp, Act/Pass), and `Pres Part` (`st-j` `stems[0]` = lemma minus `-aną`, i.e. Wiktionary arg `1` + `j`); `stems[1]` supplies `Past Ind Sing` (`1s/2s/3s`); `stems[2]` supplies `Past Ind Dual/Plur` and `Past Sub`; `stems[3]` supplies `Past Part`. For `principal_parts = 3` (`verb.pp`): `stems[0]` supplies `Inf`, `Pres Ind Dual/Plur`, `Pres Sub`, and `Pres Part`; `stems[1]` supplies `Pres Ind Sing` (`1s/2s/3s`); `stems[2]` supplies all `Tense=Past` finite slots and `Past Part`.
-- **Spec section**: Stems and principal parts (`docs/spec.md` lines 164-170)
+- **Reason**: For `principal_parts = 4`: `stems[0]` supplies `Inf`, `Tense=Pres` (Ind/Sub/Imp, Act/Pass), and `Pres Part` (`st-j` `stems[0]` = `arg 1 + the template's j= value`, i.e. `'j'` on light stems such as `bidjaną` and `'ij'` on heavy stems such as `wahsijaną` and `wōpijaną`, noting that `docs/spec.md`'s `Stems` section saying the builder copies stems straight from template arguments does not hold as written for `st-j`, parked on `SF-426`); `stems[1]` supplies `Past Ind Sing` (`1s/2s/3s`); `stems[2]` supplies `Past Ind Dual/Plur` and `Past Sub`; `stems[3]` supplies `Past Part`. For `principal_parts = 3` (`verb.pp`): `stems[0]` supplies `Inf`, `Pres Ind Dual/Plur`, `Pres Sub`, and `Pres Part`; `stems[1]` supplies `Pres Ind Sing` (`1s/2s/3s`); `stems[2]` supplies all `Tense=Past` finite slots and `Past Part`.
+- **Spec section**: Stems and principal parts (`docs/spec.md` lines 164-170; `st-j` stem note tracked on `SF-426`)
 - **PR**: `wurda-morphology#8` (`SF-372`)
 
-## Weak verb stem choices (`verb.wk.1`, `verb.wk.3`, `verb.wk.3-j`, `verb.wk.4`)
+## Weak verb stem choices (`verb.wk.1`, `verb.wk.3`, `verb.wk.4`)
 
 - **Date**: 2026-12-17
-- **Question**: How should `verb.wk.1` heavy/light stems, `verb.wk.3` `-āną`/subjunctive, `verb.wk.3-j`, and `verb.wk.4` `-naną` be modeled?
-- **Options**: (1) Force literal spec strings (`-ēną`, `-ną`) that reject extract lemmas, or (2) Align `verbs.toml` with the attested Wiktionary paradigms and park spec updates on `SF-426`.
-- **Choice**: Option (2): `verb.wk.1` keeps `strip = "janą"` with 3 `i+i` junction rules (`gem.wk1-long-i-cons`, `gem.wk1-long-i-end`, `gem.wk1-short-i-past`); `verb.wk.3` uses `strip = "āną"` (78/78 extract lemmas) and omits Wiktionary-defective Present Subjunctive and `1s` Pass Ind; `verb.wk.3-j` is included (`strip = "janą"`, 7/7 uniform); `verb.wk.4` uses `strip = "naną"`, short `-a-` dual/plural, and omits Passive and Past Participle (`19/19` extract lemmas and `ParticipleInflectionService.swift:239`). `gem-conj-wk1-j` (28 verbs) and `gem-conj-wk-nosuff` (3 verbs) rely on `SF-380` past overrides (or dedicated classes on `SF-426`).
-- **Spec section**: Classes (`docs/spec.md` line 111; tracked on `SF-426`)
+- **Question**: How should `verb.wk.1` heavy/light stems, `verb.wk.3` `-āną`/unknown `'?'` slots, and `verb.wk.4` `-naną` be modeled?
+- **Options**: (1) Force literal spec strings (`-ēną`, `-ną`) that reject extract lemmas, or (2) Intentionally align `verbs.toml` with attested Wiktionary paradigms (`-āną`, `-naną`) and queue spec updates on `SF-426`.
+- **Choice**: Option (2): `verb.wk.1` keeps `strip = "janą"` with 3 `i+i` junction rules (`gem.wk1-long-i-cons`, `gem.wk1-long-i-end`, `gem.wk1-short-i-past`); `verb.wk.3` strips `"āną"` (78/78 extract lemmas, intentional departure from spec `-ēną`) and omits Wiktionary `'?'` (unknown) Present Subjunctive and `1s` Pass Ind slots (`VerbInflectionService.swift:416-508` alternative parked on `SF-426`); `verb.wk.4` strips `"naną"` (22 single-template entries: 1 suffix `-naną` + 21 verbs, plus dual-template `turnaną` = 23 total; intentional departure from spec `-ną`), uses short `-a-` dual/plural, and omits defective Passive and Past Participle (`ParticipleInflectionService.swift:239`).
+- **Spec section**: Classes (`docs/spec.md` line 111; `-āną`/`-naną` and `'?'` slots queued on `SF-426`)
 - **PR**: `wurda-morphology#8` (`SF-372`)
 
-## Verb junction rules (`gem.raise-eu`, `gem.wk1-*`, `gem.past2s-*`)
+## `verb.wk.3-j` included while `gem-conj-wk1-j` and `gem-conj-wk-nosuff` stay out as overrides
 
 - **Date**: 2026-12-17
-- **Question**: How should `st.2` `eu -> iu` raising, heavy `wk1` `i+i` alternations, and strong/pp `2s` `-t` spirantization be handled?
-- **Options**: (1) Hardcode per-lemma past `2s` forms in `SF-380`, or (2) Declare ordered junction rules in `data/gem-pro/rules.toml` (`gem.raise-eu`, `gem.wk1-*`, and 12 `gem.past2s-*` rules before `#`).
-- **Choice**: Option (2), declared junction rules in `rules.toml`.
-- **Reason**: Matches 552/553 `gem-conj-st`/`st-j`/`pp` `2s` forms and 630/631 `gem-conj-wk1` forms mechanically (`bregdaną -> brahst`, 6 Verner `past_indc_stem` verbs, and `sniumijaną` Wiktionary typo remain `SF-380` overrides). Keeps `gem.raise-e` untouched for `SF-370` compatibility; `SF-374` resolves replacement semantics on verb triggers.
+- **Question**: Why add `verb.wk.3-j` to `data/gem-pro/verbs.toml` when `docs/spec.md` lists only `verb.wk.1` to `verb.wk.4` and `gem-conj-wk1-j` / `gem-conj-wk-nosuff` remain omitted?
+- **Options**: (1) Omit all three extra weak templates until spec update, or (2) Include `verb.wk.3-j` as a regular class and keep `gem-conj-wk1-j` and `gem-conj-wk-nosuff` as `SF-380` overrides, queueing `verb.wk.3-j` on `SF-426`.
+- **Choice**: Option (2), include `verb.wk.3-j` and park `gem-conj-wk1-j` and `gem-conj-wk-nosuff` as `SF-380` overrides.
+- **Reason**: Per `docs/spec.md` line 116 (*"The exact list of class labels and template names comes from counting them in the pinned extract"*), `gem-conj-wk3-j` (`7` entries: `furaisagjaną`, `gahabjaną`, `habjaną`, `hugjaną`, `libjaną`, `sagjaną`, `þagjaną`) is a completely uniform 40-slot single-stem class (`lemma_ending = "janą"`, `stem = { strip = "janą" }`, passive defective) requiring zero per-lemma overrides. By contrast, `gem-conj-wk1-j` (`28` entries) has lexically irregular dental-syncopated past stems (`sōhtǭ`, `buhtǭ`, `alastǭ`) alongside regular `verb.wk.1` present/participles, and `gem-conj-wk-nosuff` (`3` entries: `bringaną`/`branht`, `brūkaną`/`brūht`, `būaną`/`būd`) has 3 irregular mixed verbs that cannot be derived from a single stripped stem without per-lemma `SF-380` overrides (or multi-stem classes if `SF-426` adds them). `SF-426` tracks adding `verb.wk.3-j` to the spec `Classes` table.
+- **Spec section**: Classes (`docs/spec.md` lines 111, 116; tracked on `SF-426`)
+- **PR**: `wurda-morphology#8` (`SF-372`)
+
+## Verb junction rules (`gem.raise-e-verb`, `gem.raise-eu`, `gem.wk1-*`, `gem.past2s-*`)
+
+- **Date**: 2026-12-17
+- **Question**: How should `st.3..5` `e -> i` raising, `st.2` `eu -> iu` raising, heavy `wk1` `i+i` alternations, and strong/pp `2s` `-t` spirantization be handled?
+- **Options**: (1) Reuse `gem.raise-e` (`mode = "variant"`) on verbs and hardcode per-lemma past `2s` forms, or (2) Add `gem.raise-e-verb` (`mode = "replace"`), `gem.raise-eu` (`mode = "replace"`), `gem.wk1-*`, and 12 `gem.past2s-*` rules before `#` in `data/gem-pro/rules.toml`.
+- **Choice**: Option (2), declared replace-mode verb junction rules in `rules.toml`.
+- **Reason**: Wiktionary strong verbs show only raised `birizi`/`biridi`/`birid` and `biudizi`/`biudidi`/`biudid` without unraised variants, so `verb.st.3..5` require `mode = "replace"` (`gem.raise-e-verb`) rather than `gem.raise-e` (`mode = "variant"`, kept untouched for `noun.a.n`). Together with `gem.wk1-*` (630/631 `gem-conj-wk1` forms) and the 12 `gem.past2s-*` rules (552/553 `gem-conj-st`/`st-j`/`pp` `2s` forms), only `bregdaną` (`brahst`), 6 Verner `past_indc_stem` verbs, and `sniumijaną` remain as `SF-380` overrides.
 - **Spec section**: Junction rules (`docs/spec.md` lines 171-180)
 - **PR**: `wurda-morphology#8` (`SF-372`)

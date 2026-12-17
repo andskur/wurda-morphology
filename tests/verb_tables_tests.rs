@@ -53,11 +53,11 @@ fn select_principal_part<'a>(stems: &'a [&'a str], slot: &str) -> &'a str {
 }
 
 /// Temporary SF-372 stand-in helper simulating principal-part selection, stem extraction,
-/// ending concatenation, and declared verb junction rules (`gem.raise-e`, `gem.raise-eu`,
+/// ending concatenation, and declared verb junction rules (`gem.raise-e-verb`, `gem.raise-eu`,
 /// `gem.sievers-ij`, `gem.vocalize-ji`, `gem.wk1-*`, and `gem.past2s-*`).
-/// Limitations of this temporary stand-in: each rule applies only one match (`rfind` for
-/// e/eu-raising and `find` for junction-anchored rules), and `gem.raise-e` is applied as a
-/// replacement on raising triggers before `Morphology::generate()` lands.
+/// Limitations of this temporary stand-in: it hardcodes rule matching by rule ID (`rfind` for
+/// `gem.raise-e-verb`/`gem.raise-eu` and first-match `find` with hardcoded `@C`/`""`/`#`/`d`/`[sþ]`
+/// context checks, panicking on any other context). Every rule applied here must be `RuleMode::Replace`.
 /// All reference paradigms below must be re-run through `Morphology::generate()` in SF-374.
 fn build_verb_slot_forms(
     morph: &Morphology,
@@ -96,9 +96,15 @@ fn build_verb_slot_forms(
                         .iter()
                         .find(|r| r.id == *rule_id)
                         .expect("declared rule must exist");
+                    assert_eq!(
+                        rule.mode,
+                        RuleMode::Replace,
+                        "stand-in helper only executes RuleMode::Replace rules cleanly ({})",
+                        rule.id
+                    );
                     let RuleAction::Replace { replace } = &rule.action;
                     match rule.id.as_str() {
-                        "gem.raise-e" | "gem.raise-eu" => {
+                        "gem.raise-e-verb" | "gem.raise-eu" => {
                             if let Some(pos) = joined.rfind(&rule.match_pattern) {
                                 let tail = &joined[pos + rule.match_pattern.len()..];
                                 let after_consonants: String = tail
@@ -258,7 +264,15 @@ fn all_seventeen_verb_classes_load_from_builtin_and_runtime_pack() {
     );
 
     let rules = runtime.rules("gem-pro").expect("rules");
-    assert_eq!(rules.len(), 19);
+    assert_eq!(rules.len(), 20);
+    let raise_e_verb = rules
+        .iter()
+        .find(|r| r.id == "gem.raise-e-verb")
+        .expect("gem.raise-e-verb");
+    assert_eq!(raise_e_verb.match_pattern, "e");
+    assert_eq!(raise_e_verb.right_context, "@C* [iīj]");
+    assert_eq!(raise_e_verb.mode, RuleMode::Replace);
+    assert_eq!(raise_e_verb.examples, vec!["birizi", "biridi", "birid"]);
     let raise_eu = rules
         .iter()
         .find(|r| r.id == "gem.raise-eu")

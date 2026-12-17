@@ -129,7 +129,7 @@ fn build_slot_forms(
 fn rules_toml_definitions_match_expected_junction_specs() {
     let morph = Morphology::builtin();
     let rules = morph.rules("gem-pro").expect("gem-pro rules");
-    assert!(rules.len() >= 3);
+    assert_eq!(rules.len(), 20);
 
     let raise_e = &rules[0];
     assert_eq!(raise_e.id, "gem.raise-e");

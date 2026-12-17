@@ -148,8 +148,10 @@ wiktionary = ["past"]
 id = "VerbForm"
 local = false
 
-# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki (confirmed in SF-372);
-# Kaikki also omits Tense=Pres/Past on finite slots and adds spurious subjunctive on past participles (SF-376).
+# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki (confirmed in SF-372).
+# Note: all 1,835 templated verbs in Kaikki omit both 'present' and 'past' on finite slots
+# (present vs past active finite rows carry identical tags; SF-426 updates the Tense row)
+# and past participles carry a spurious 'subjunctive' tag (to be handled in SF-376).
 [[feature.value]]
 id = "Fin"
 implied = true

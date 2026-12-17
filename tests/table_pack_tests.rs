@@ -114,7 +114,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert_eq!(st7.subclasses, vec!["7a", "7b", "7c", "7d", "7e"]);
 
     let rules = morph.rules("gem-pro").expect("gem-pro rules");
-    assert!(rules.len() >= 19);
+    assert_eq!(rules.len(), 20);
     assert_eq!(rules[0].id, "gem.raise-e");
     assert_eq!(rules[0].right_context, "@C* [iīj]");
 
