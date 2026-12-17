@@ -15,3 +15,25 @@ action = { replace = "i" }
 mode = "variant"
 sources = ["wiktionary:Appendix:Proto-Germanic", "wiktionary:swirdis", "Ringe 2017"]
 examples = ["swirdis", "birizi", "biridi"]
+
+[[rule]]
+id = "gem.sievers-ij"
+description = "Contract iji to long i across a stem-ending junction in heavy ja-stems."
+match = "iji"
+left_context = ""
+right_context = ""
+action = { replace = "ī" }
+mode = "replace"
+sources = ["wiktionary:abnīs", "wiktionary:hirdī", "Ringe 2017"]
+examples = ["abnīs", "hirdī", "hirdīs"]
+
+[[rule]]
+id = "gem.vocalize-ji"
+description = "Vocalize post-consonantal ji to i across a stem-ending junction in light ja-stems."
+match = "ji"
+left_context = "@C"
+right_context = ""
+action = { replace = "i" }
+mode = "replace"
+sources = ["wiktionary:hari", "wiktionary:haris", "wiktionary:kunis", "Ringe 2017"]
+examples = ["hari", "haris", "kunis"]
