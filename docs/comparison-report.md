@@ -3,14 +3,14 @@
 - Language: `gem-pro`
 - Table pack version: `2026.12.7`
 - Total extract lines: `5764`
-- Entries compared: `4992` (clean: `4117`, accepted only: `0`, with differences: `875`)
+- Entries compared: `5007` (clean: `4121`, accepted only: `0`, with differences: `886`)
 - Generation errors: `6`
-- Skipped entries: `766`
-- Reconciliation: `4992 + 6 + 766 = 5764` (of `5764` lines)
+- Skipped entries: `751`
+- Reconciliation: `5007 + 6 + 751 = 5764` (of `5764` lines)
 - Accepted slot differences: `0`
-- Unexplained slot differences: `4503`
+- Unexplained slot differences: `4578`
   - `missing in Wurda`: `94`
-  - `extra in Wurda`: `2525`
+  - `extra in Wurda`: `2600`
   - `different form`: `1884`
   - `Wurda defective`: `0`
   - `Wiktionary defective`: `0`
@@ -25,24 +25,24 @@
 | `adj.ja` | 62 | 0 | 0 | 62 | 0 | 222 | 0 | 192 | 30 | 0 | 0 |
 | `adj.n` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `adj.u` | 34 | 3 | 0 | 31 | 0 | 572 | 0 | 56 | 516 | 0 | 0 |
-| `noun.a.m` | 534 | 530 | 0 | 4 | 0 | 26 | 0 | 13 | 13 | 0 | 0 |
+| `noun.a.m` | 537 | 530 | 0 | 7 | 0 | 47 | 0 | 34 | 13 | 0 | 0 |
 | `noun.a.n` | 428 | 419 | 0 | 9 | 0 | 55 | 0 | 6 | 49 | 0 | 0 |
 | `noun.an.m` | 278 | 260 | 0 | 18 | 0 | 145 | 0 | 50 | 95 | 0 | 0 |
 | `noun.an.n` | 13 | 10 | 0 | 3 | 0 | 28 | 0 | 0 | 28 | 0 | 0 |
-| `noun.i-jo.f` | 21 | 14 | 0 | 7 | 0 | 70 | 0 | 0 | 70 | 0 | 0 |
+| `noun.i-jo.f` | 22 | 15 | 0 | 7 | 0 | 70 | 0 | 0 | 70 | 0 | 0 |
 | `noun.i.f` | 163 | 152 | 0 | 11 | 0 | 41 | 0 | 0 | 41 | 0 | 0 |
-| `noun.i.m` | 108 | 61 | 0 | 47 | 0 | 50 | 0 | 4 | 46 | 0 | 0 |
+| `noun.i.m` | 109 | 61 | 0 | 48 | 0 | 56 | 0 | 10 | 46 | 0 | 0 |
 | `noun.i.n` | 3 | 2 | 0 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | `noun.in.f` | 53 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `noun.ja.m` | 37 | 36 | 0 | 1 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| `noun.ja.m` | 39 | 37 | 0 | 2 | 0 | 10 | 0 | 8 | 2 | 0 | 0 |
 | `noun.ja.n` | 97 | 95 | 0 | 2 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
-| `noun.o.f` | 348 | 346 | 0 | 2 | 0 | 12 | 0 | 12 | 0 | 0 | 0 |
-| `noun.on.f` | 167 | 165 | 0 | 2 | 0 | 14 | 0 | 0 | 14 | 0 | 0 |
+| `noun.o.f` | 349 | 346 | 0 | 3 | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| `noun.on.f` | 168 | 166 | 0 | 2 | 0 | 14 | 0 | 0 | 14 | 0 | 0 |
 | `noun.r` | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `noun.root` | 15 | 14 | 0 | 1 | 0 | 11 | 0 | 0 | 11 | 0 | 0 |
-| `noun.root.s` | 33 | 28 | 0 | 5 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
+| `noun.root.s` | 34 | 29 | 0 | 5 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
 | `noun.u.f` | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `noun.u.m` | 104 | 102 | 0 | 2 | 0 | 12 | 6 | 0 | 6 | 0 | 0 |
+| `noun.u.m` | 109 | 102 | 0 | 7 | 0 | 46 | 6 | 34 | 6 | 0 | 0 |
 | `noun.u.n` | 4 | 3 | 0 | 1 | 0 | 6 | 0 | 6 | 0 | 0 | 0 |
 | `noun.z.n` | 34 | 33 | 0 | 1 | 0 | 9 | 0 | 6 | 3 | 0 | 0 |
 | `verb.pp` | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -66,11 +66,11 @@
 
 | Category | Count |
 | --- | ---: |
-| SF-426: Sievers -j- vs -ij- on light i/i-jo/u stems | 603 |
+| SF-426: Sievers -j- vs -ij- on light i/i-jo/u stems | 614 |
 | SF-426: adj Degree=Cmp/Sup unattested in bare {{gem-adj}} | 1400 |
 | SF-426: adj.a/adj.ja -at variant omitted on legacy {{gem-decl-adj-a}} | 878 |
-| SF-426: adj.in superlative or lexical comparative | 42 |
-| Unexplained (not yet accepted or resolved) | 1580 |
+| SF-426: adj.in superlative | 2 |
+| Unexplained (not yet accepted or resolved) | 1684 |
 
 ## Class Details and Examples
 
@@ -149,20 +149,20 @@
 | `gem-pro/anguz-1` | `anguz` | `Case=Gen|Gender=Fem|Number=Sing|Strength=Strong` | different form | angijaizōz | angwijaizōz |
 | `gem-pro/anguz-1` | `anguz` | `Case=Gen|Gender=Neut|Number=Sing|Strength=Strong` | different form | angijas, angīs | angwijas, angwīs |
 
-### `noun.a.m` (4 entries with diffs, 26 unexplained)
+### `noun.a.m` (7 entries with diffs, 47 unexplained)
 
 | Entry ID | Lemma | Slot | Kind | Wurda | Wiktionary |
 | --- | --- | --- | --- | --- | --- |
+| `gem-pro/audawakraz-1` | `Audawakraz` | `Case=Nom|Number=Plur` | extra in Wurda | Audawakrōs, Audawakrōz | (empty) |
+| `gem-pro/audawakraz-1` | `Audawakraz` | `Case=Voc|Number=Plur` | extra in Wurda | Audawakrōs, Audawakrōz | (empty) |
+| `gem-pro/audawakraz-1` | `Audawakraz` | `Case=Acc|Number=Plur` | extra in Wurda | Audawakranz | (empty) |
+| `gem-pro/audawakraz-1` | `Audawakraz` | `Case=Gen|Number=Sing` | extra in Wurda | Audawakras, Audawakris | (empty) |
+| `gem-pro/audawakraz-1` | `Audawakraz` | `Case=Gen|Number=Plur` | extra in Wurda | Audawakrǫ̂ | (empty) |
+| `gem-pro/audawakraz-1` | `Audawakraz` | `Case=Dat|Number=Plur` | extra in Wurda | Audawakramaz | (empty) |
+| `gem-pro/audawakraz-1` | `Audawakraz` | `Case=Ins|Number=Plur` | extra in Wurda | Audawakramiz | (empty) |
 | `gem-pro/auziwandilaz-1` | `Auziwandilaz` | `Case=Nom|Number=Plur` | extra in Wurda | Auziwandilōs, Auziwandilōz | (empty) |
 | `gem-pro/auziwandilaz-1` | `Auziwandilaz` | `Case=Voc|Number=Plur` | extra in Wurda | Auziwandilōs, Auziwandilōz | (empty) |
 | `gem-pro/auziwandilaz-1` | `Auziwandilaz` | `Case=Acc|Number=Plur` | extra in Wurda | Auziwandilanz | (empty) |
-| `gem-pro/auziwandilaz-1` | `Auziwandilaz` | `Case=Gen|Number=Sing` | extra in Wurda | Auziwandilas, Auziwandilis | (empty) |
-| `gem-pro/auziwandilaz-1` | `Auziwandilaz` | `Case=Gen|Number=Plur` | extra in Wurda | Auziwandilǫ̂ | (empty) |
-| `gem-pro/auziwandilaz-1` | `Auziwandilaz` | `Case=Dat|Number=Plur` | extra in Wurda | Auziwandilamaz | (empty) |
-| `gem-pro/auziwandilaz-1` | `Auziwandilaz` | `Case=Ins|Number=Plur` | extra in Wurda | Auziwandilamiz | (empty) |
-| `gem-pro/ehwaz-1` | `ehwaz` | `Case=Gen|Number=Sing` | different form | ehwas, ihwis | ehwas, ehwis |
-| `gem-pro/tat-t-uraz-1` | `tat(t)uraz` | `Case=Nom|Number=Sing` | different form | tat(t)uraz | tatturaz, taturaz |
-| `gem-pro/tat-t-uraz-1` | `tat(t)uraz` | `Case=Nom|Number=Plur` | different form | tat(t)urōs, tat(t)urōz | tatturōs, tatturōz, taturōs, taturōz |
 
 ### `noun.a.n` (9 entries with diffs, 55 unexplained)
 
@@ -239,7 +239,7 @@
 | `gem-pro/burthiz-1` | `burþiz` | `Case=Ins|Number=Sing` | different form | burþī | burdī |
 | `gem-pro/burthiz-1` | `burþiz` | `Case=Ins|Number=Plur` | different form | burþimiz | burdimiz |
 
-### `noun.i.m` (47 entries with diffs, 50 unexplained)
+### `noun.i.m` (48 entries with diffs, 56 unexplained)
 
 | Entry ID | Lemma | Slot | Kind | Wurda | Wiktionary |
 | --- | --- | --- | --- | --- | --- |
@@ -247,12 +247,12 @@
 | `gem-pro/alamanniz-1` | `Alamanniz` | `Case=Gen|Number=Plur` | extra in Wurda | Alamannijǫ̂ | (empty) |
 | `gem-pro/alamanniz-1` | `Alamanniz` | `Case=Dat|Number=Sing` | extra in Wurda | Alamannī | (empty) |
 | `gem-pro/alamanniz-1` | `Alamanniz` | `Case=Ins|Number=Sing` | extra in Wurda | Alamannī | (empty) |
-| `gem-pro/akiz-1` | `akiz` | `Case=Gen|Number=Plur` | different form | akijǫ̂ | akjǫ̂ |
-| `gem-pro/brukiz-2` | `brukiz` | `Case=Gen|Number=Plur` | different form | brukijǫ̂ | brukjǫ̂ |
-| `gem-pro/bruniz-1` | `bruniz` | `Case=Gen|Number=Plur` | different form | brunijǫ̂ | brunjǫ̂ |
-| `gem-pro/budaskapiz-1` | `budaskapiz` | `Case=Gen|Number=Plur` | different form | budaskapijǫ̂ | budaskapjǫ̂ |
-| `gem-pro/bugiz-1` | `bugiz` | `Case=Gen|Number=Plur` | different form | bugijǫ̂ | bugjǫ̂ |
-| `gem-pro/buriz-1` | `buriz` | `Case=Gen|Number=Plur` | different form | burijǫ̂ | burjǫ̂ |
+| `gem-pro/balthawiniz-1` | `Balþawiniz` | `Case=Nom|Number=Plur` | extra in Wurda | Balþawinīz | (empty) |
+| `gem-pro/balthawiniz-1` | `Balþawiniz` | `Case=Voc|Number=Plur` | extra in Wurda | Balþawinīz | (empty) |
+| `gem-pro/balthawiniz-1` | `Balþawiniz` | `Case=Acc|Number=Plur` | extra in Wurda | Balþawininz | (empty) |
+| `gem-pro/balthawiniz-1` | `Balþawiniz` | `Case=Gen|Number=Plur` | extra in Wurda | Balþawinijǫ̂ | (empty) |
+| `gem-pro/balthawiniz-1` | `Balþawiniz` | `Case=Dat|Number=Plur` | extra in Wurda | Balþawinimaz | (empty) |
+| `gem-pro/balthawiniz-1` | `Balþawiniz` | `Case=Ins|Number=Plur` | extra in Wurda | Balþawinimiz | (empty) |
 
 ### `noun.i.n` (1 entries with diffs, 1 unexplained)
 
@@ -260,10 +260,18 @@
 | --- | --- | --- | --- | --- | --- |
 | `gem-pro/mari-1` | `mari` | `Case=Gen|Number=Plur` | different form | marijǫ̂ | marjǫ̂ |
 
-### `noun.ja.m` (1 entries with diffs, 2 unexplained)
+### `noun.ja.m` (2 entries with diffs, 10 unexplained)
 
 | Entry ID | Lemma | Slot | Kind | Wurda | Wiktionary |
 | --- | --- | --- | --- | --- | --- |
+| `gem-pro/raginaharjaz-1` | `Raginaharjaz` | `Case=Nom|Number=Plur` | extra in Wurda | Raginaharjōs, Raginaharjōz | (empty) |
+| `gem-pro/raginaharjaz-1` | `Raginaharjaz` | `Case=Voc|Number=Sing` | extra in Wurda | Raginahari | (empty) |
+| `gem-pro/raginaharjaz-1` | `Raginaharjaz` | `Case=Voc|Number=Plur` | extra in Wurda | Raginaharjōs, Raginaharjōz | (empty) |
+| `gem-pro/raginaharjaz-1` | `Raginaharjaz` | `Case=Acc|Number=Plur` | extra in Wurda | Raginaharjanz | (empty) |
+| `gem-pro/raginaharjaz-1` | `Raginaharjaz` | `Case=Gen|Number=Sing` | extra in Wurda | Raginaharis, Raginaharjas | (empty) |
+| `gem-pro/raginaharjaz-1` | `Raginaharjaz` | `Case=Gen|Number=Plur` | extra in Wurda | Raginaharjǫ̂ | (empty) |
+| `gem-pro/raginaharjaz-1` | `Raginaharjaz` | `Case=Dat|Number=Plur` | extra in Wurda | Raginaharjamaz | (empty) |
+| `gem-pro/raginaharjaz-1` | `Raginaharjaz` | `Case=Ins|Number=Plur` | extra in Wurda | Raginaharjamiz | (empty) |
 | `gem-pro/bajaz-1` | `bajaz` | `Case=Voc|Number=Sing` | different form | baji | bai |
 | `gem-pro/bajaz-1` | `bajaz` | `Case=Gen|Number=Sing` | different form | bajas, bajis | bais, bajas |
 
@@ -274,20 +282,20 @@
 | `gem-pro/ajja-1` | `ajją` | `Case=Gen|Number=Sing` | different form | ajjas, ajjis | ajis, ajjas |
 | `gem-pro/muja-1` | `mują` | `Case=Gen|Number=Sing` | different form | mujas, mujis | muis, mujas |
 
-### `noun.o.f` (2 entries with diffs, 12 unexplained)
+### `noun.o.f` (3 entries with diffs, 18 unexplained)
 
 | Entry ID | Lemma | Slot | Kind | Wurda | Wiktionary |
 | --- | --- | --- | --- | --- | --- |
+| `gem-pro/gudagebo-1` | `Gudagebō` | `Case=Nom|Number=Plur` | extra in Wurda | Gudagebôz | (empty) |
+| `gem-pro/gudagebo-1` | `Gudagebō` | `Case=Voc|Number=Plur` | extra in Wurda | Gudagebôz | (empty) |
+| `gem-pro/gudagebo-1` | `Gudagebō` | `Case=Acc|Number=Plur` | extra in Wurda | Gudagebōz | (empty) |
+| `gem-pro/gudagebo-1` | `Gudagebō` | `Case=Gen|Number=Plur` | extra in Wurda | Gudagebǫ̂ | (empty) |
+| `gem-pro/gudagebo-1` | `Gudagebō` | `Case=Dat|Number=Plur` | extra in Wurda | Gudagebōmaz | (empty) |
+| `gem-pro/gudagebo-1` | `Gudagebō` | `Case=Ins|Number=Plur` | extra in Wurda | Gudagebōmiz | (empty) |
 | `gem-pro/fawitho-1` | `fawiþō` | `Case=Nom|Number=Plur` | extra in Wurda | fawiþôz | (empty) |
 | `gem-pro/fawitho-1` | `fawiþō` | `Case=Voc|Number=Plur` | extra in Wurda | fawiþôz | (empty) |
 | `gem-pro/fawitho-1` | `fawiþō` | `Case=Acc|Number=Plur` | extra in Wurda | fawiþōz | (empty) |
 | `gem-pro/fawitho-1` | `fawiþō` | `Case=Gen|Number=Plur` | extra in Wurda | fawiþǫ̂ | (empty) |
-| `gem-pro/fawitho-1` | `fawiþō` | `Case=Dat|Number=Plur` | extra in Wurda | fawiþōmaz | (empty) |
-| `gem-pro/fawitho-1` | `fawiþō` | `Case=Ins|Number=Plur` | extra in Wurda | fawiþōmiz | (empty) |
-| `gem-pro/wegitho-1` | `wēgiþō` | `Case=Nom|Number=Plur` | extra in Wurda | wēgiþôz | (empty) |
-| `gem-pro/wegitho-1` | `wēgiþō` | `Case=Voc|Number=Plur` | extra in Wurda | wēgiþôz | (empty) |
-| `gem-pro/wegitho-1` | `wēgiþō` | `Case=Acc|Number=Plur` | extra in Wurda | wēgiþōz | (empty) |
-| `gem-pro/wegitho-1` | `wēgiþō` | `Case=Gen|Number=Plur` | extra in Wurda | wēgiþǫ̂ | (empty) |
 
 ### `noun.on.f` (2 entries with diffs, 14 unexplained)
 
@@ -334,20 +342,20 @@
 | `gem-pro/stuths-1` | `stuþs` | `Case=Dat|Number=Sing` | different form | stuþi | studi |
 | `gem-pro/stuths-1` | `stuþs` | `Case=Dat|Number=Plur` | different form | stuþumaz | studumaz |
 
-### `noun.u.m` (2 entries with diffs, 12 unexplained)
+### `noun.u.m` (7 entries with diffs, 46 unexplained)
 
 | Entry ID | Lemma | Slot | Kind | Wurda | Wiktionary |
 | --- | --- | --- | --- | --- | --- |
-| `gem-pro/grunduz-1` | `grunduz` | `Case=Nom|Number=Sing` | different form | grunduz | grumþuz |
-| `gem-pro/grunduz-1` | `grunduz` | `Case=Nom|Number=Plur` | different form | grundiwiz | grumþiwiz |
-| `gem-pro/grunduz-1` | `grunduz` | `Case=Voc|Number=Sing` | different form | grundu | grumþu |
-| `gem-pro/grunduz-1` | `grunduz` | `Case=Voc|Number=Plur` | different form | grundiwiz | grumþiwiz |
-| `gem-pro/grunduz-1` | `grunduz` | `Case=Acc|Number=Sing` | different form | grundų | grumþų |
-| `gem-pro/grunduz-1` | `grunduz` | `Case=Acc|Number=Plur` | different form | grundunz | grumþunz |
-| `gem-pro/wintruz-1` | `wintruz` | `Case=Nom|Number=Plur` | missing in Wurda | wintriwiz | wintriwiz, wintriz |
-| `gem-pro/wintruz-1` | `wintruz` | `Case=Voc|Number=Plur` | missing in Wurda | wintriwiz | wintriwiz, wintriz |
-| `gem-pro/wintruz-1` | `wintruz` | `Case=Gen|Number=Sing` | missing in Wurda | wintrauz | wintrauz, wintriz |
-| `gem-pro/wintruz-1` | `wintruz` | `Case=Gen|Number=Plur` | missing in Wurda | wintriwǫ̂ | wintriwǫ̂, wintrǫ̂ |
+| `gem-pro/audawarduz-1` | `Audawarduz` | `Case=Nom|Number=Plur` | extra in Wurda | Audawardiwiz | (empty) |
+| `gem-pro/audawarduz-1` | `Audawarduz` | `Case=Voc|Number=Plur` | extra in Wurda | Audawardiwiz | (empty) |
+| `gem-pro/audawarduz-1` | `Audawarduz` | `Case=Acc|Number=Plur` | extra in Wurda | Audawardunz | (empty) |
+| `gem-pro/audawarduz-1` | `Audawarduz` | `Case=Gen|Number=Plur` | extra in Wurda | Audawardiwǫ̂ | (empty) |
+| `gem-pro/audawarduz-1` | `Audawarduz` | `Case=Dat|Number=Sing` | extra in Wurda | Audawardiwi | (empty) |
+| `gem-pro/audawarduz-1` | `Audawarduz` | `Case=Dat|Number=Plur` | extra in Wurda | Audawardumaz | (empty) |
+| `gem-pro/audawarduz-1` | `Audawarduz` | `Case=Ins|Number=Plur` | extra in Wurda | Audawardumiz | (empty) |
+| `gem-pro/bernuharduz-1` | `Bernuharduz` | `Case=Nom|Number=Plur` | extra in Wurda | Bernuhardiwiz | (empty) |
+| `gem-pro/bernuharduz-1` | `Bernuharduz` | `Case=Voc|Number=Plur` | extra in Wurda | Bernuhardiwiz | (empty) |
+| `gem-pro/bernuharduz-1` | `Bernuharduz` | `Case=Acc|Number=Plur` | extra in Wurda | Bernuhardunz | (empty) |
 
 ### `noun.u.n` (1 entries with diffs, 6 unexplained)
 
@@ -536,7 +544,7 @@
 | no forms (verb) | 62 |
 | noun a-stem Fem | 2 |
 | noun class tags a-stem,an-stem | 2 |
-| noun multi-gender or unknown gender | 18 |
+| noun multi-gender or unknown gender | 3 |
 | noun templates (none) | 10 |
 | noun templates gem-conj-wk1 | 1 |
 | noun untagged irregular (SF-436) | 24 |

@@ -251,6 +251,13 @@ fn wiktionary_committed_samples_verify_oracle_and_report() {
     assert!(!md.contains('\u{2014}') && !md.contains('\u{2013}'));
 }
 
+/// Full pinned extract audit (`gem-pro-2026-10-01.jsonl`, 5,764 entries).
+///
+/// Every CI build (`andskur/wurda-ci/.github/workflows/rust-ci.yml@main` running
+/// `cargo test --workspace --all-features`) runs `wiktionary_committed_samples_verify_oracle_and_report`
+/// against the committed 49-entry fixture `tests/wiktionary/gem-pro-samples.jsonl`.
+/// Running this full-extract comparison in CI on every data release waits on uploading
+/// `gem-pro-2026-10-01.jsonl.zst` in `SF-378` (tracked on `SF-426`).
 #[cfg(feature = "authoring")]
 #[test]
 #[ignore]
@@ -270,14 +277,14 @@ fn wiktionary_full_extract_comparison_audit() {
     let diff_entries: usize = report.by_class.values().map(|s| s.diff_entries).sum();
     let gen_errors: usize = report.generation_errors.values().map(Vec::len).sum();
     let skipped: usize = report.skipped_by_reason.values().sum();
-    assert_eq!(total_entries, 4_992);
-    assert_eq!(clean_entries, 4_117);
-    assert_eq!(diff_entries, 875);
+    assert_eq!(total_entries, 5_007);
+    assert_eq!(clean_entries, 4_121);
+    assert_eq!(diff_entries, 886);
     assert_eq!(gen_errors, 6);
-    assert_eq!(skipped, 766);
+    assert_eq!(skipped, 751);
     assert_eq!(total_entries + gen_errors + skipped, report.total_lines);
     assert_eq!(report.total_accepted, 0);
-    assert_eq!(report.total_unexplained, 4_503);
+    assert_eq!(report.total_unexplained, 4_578);
     assert!(report.suffix_only_wiktionary_cells.is_empty());
     assert!(report.uncompared_verb_slots.is_empty());
 

@@ -297,8 +297,7 @@ pub fn compare_extract_jsonl(
         total_accepted: 0,
     };
 
-    let mut slug_counts: BTreeMap<String, usize> = BTreeMap::new();
-
+    let mut parsed_lines: Vec<JsonValue> = Vec::new();
     for (line_idx, raw_line) in jsonl.lines().enumerate() {
         if raw_line.trim().is_empty() {
             continue;
@@ -308,13 +307,18 @@ pub fn compare_extract_jsonl(
             serde_json::from_str(raw_line).map_err(|err| MorphError::TablePack {
                 detail: format!("invalid extract JSON at line {}: {err}", line_idx + 1),
             })?;
+        parsed_lines.push(value);
+    }
 
+    let assigned_ids = assign_lexicon_ids(language, &parsed_lines);
+
+    for (value, assigned_id) in parsed_lines.iter().zip(assigned_ids.iter()) {
         match parse_extract_entry(
-            &value,
+            value,
             language,
             tags,
             &class_map,
-            &mut slug_counts,
+            assigned_id.as_deref(),
             &mut report,
         ) {
             ParsedExtractEntry::Skip(reason) => {
@@ -394,12 +398,159 @@ pub fn compare_extract_jsonl(
     Ok(report)
 }
 
+#[derive(Clone, Eq, Ord, PartialEq, PartialOrd)]
+struct LexiconImportKey {
+    page: String,
+    pos: String,
+    etymology_number: String,
+}
+
+#[derive(Eq, Ord, PartialEq, PartialOrd)]
+enum EtymSortKey<'a> {
+    Absent,
+    Num(u64),
+    Text(&'a str),
+}
+
+fn etym_sort_key(raw: &str) -> EtymSortKey<'_> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        EtymSortKey::Absent
+    } else if let Ok(num) = trimmed.parse::<u64>() {
+        EtymSortKey::Num(num)
+    } else {
+        EtymSortKey::Text(trimmed)
+    }
+}
+
+fn is_imported_pos(pos: &str) -> bool {
+    matches!(
+        pos,
+        "noun"
+            | "name"
+            | "verb"
+            | "adj"
+            | "adv"
+            | "pron"
+            | "det"
+            | "num"
+            | "prep"
+            | "conj"
+            | "particle"
+            | "intj"
+            | "prefix"
+            | "suffix"
+    )
+}
+
+fn has_importable_gloss(entry: &JsonValue) -> bool {
+    let Some(senses) = entry.get("senses").and_then(JsonValue::as_array) else {
+        // Slimmed test fixtures omit `senses`; treat absent `senses` as importable.
+        return true;
+    };
+    senses.iter().any(|s| {
+        let glosses = s
+            .get("glosses")
+            .and_then(JsonValue::as_array)
+            .filter(|arr| !arr.is_empty())
+            .or_else(|| s.get("raw_glosses").and_then(JsonValue::as_array));
+        glosses.is_some_and(|arr| {
+            arr.iter()
+                .filter_map(JsonValue::as_str)
+                .any(|t| !t.trim().is_empty())
+        })
+    })
+}
+
+/// Assigns permanent-style `<lang>/<slug>-<n>` IDs matching `wurda-lexicon-builder`'s `ids.rs`:
+/// skips duplicate `(page, pos, etymology_number)` keys, sorts unique imported records
+/// (including affixes sharing the slug) by `(page, pos, etymology_number, lemma)`, and numbers
+/// `-1`, `-2`, ... per `<lang>/<slug>`.
+fn assign_lexicon_ids(language: &str, entries: &[JsonValue]) -> Vec<Option<String>> {
+    let mut assigned = vec![None; entries.len()];
+    let mut by_key: BTreeMap<LexiconImportKey, Vec<usize>> = BTreeMap::new();
+    let mut lemmas: Vec<String> = vec![String::new(); entries.len()];
+
+    for (idx, entry) in entries.iter().enumerate() {
+        let pos = entry["pos"].as_str().unwrap_or("");
+        if !is_imported_pos(pos) || !has_importable_gloss(entry) {
+            continue;
+        }
+        let raw_word = entry["word"].as_str().unwrap_or("").trim();
+        let lemma: String = raw_word
+            .strip_prefix('*')
+            .unwrap_or(raw_word)
+            .nfc()
+            .collect();
+        if lemma.is_empty() {
+            continue;
+        }
+        let page = entry["original_title"]
+            .as_str()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| entry["word"].as_str().unwrap_or(""))
+            .to_string();
+        let etymology_number = entry
+            .get("etymology_number")
+            .and_then(|v| {
+                v.as_str()
+                    .map(str::to_string)
+                    .or_else(|| v.as_u64().map(|n| n.to_string()))
+            })
+            .unwrap_or_default();
+
+        lemmas[idx] = lemma;
+        by_key
+            .entry(LexiconImportKey {
+                page,
+                pos: pos.to_string(),
+                etymology_number,
+            })
+            .or_default()
+            .push(idx);
+    }
+
+    let mut unique: Vec<(usize, LexiconImportKey)> = Vec::new();
+    for (key, idxs) in by_key {
+        if idxs.len() == 1 {
+            unique.push((idxs[0], key));
+        }
+    }
+
+    unique.sort_by(|(idx_a, key_a), (idx_b, key_b)| {
+        (
+            key_a.page.as_str(),
+            key_a.pos.as_str(),
+            etym_sort_key(&key_a.etymology_number),
+            lemmas[*idx_a].as_str(),
+        )
+            .cmp(&(
+                key_b.page.as_str(),
+                key_b.pos.as_str(),
+                etym_sort_key(&key_b.etymology_number),
+                lemmas[*idx_b].as_str(),
+            ))
+    });
+
+    let mut slug_counts: BTreeMap<String, usize> = BTreeMap::new();
+    for (idx, _) in unique {
+        let slug = lemma_slug(&lemmas[idx]);
+        let prefix = format!("{language}/{slug}");
+        let next_n = slug_counts.get(&prefix).copied().unwrap_or(0) + 1;
+        slug_counts.insert(prefix.clone(), next_n);
+        assigned[idx] = Some(format!("{prefix}-{next_n}"));
+    }
+
+    assigned
+}
+
 fn parse_extract_entry(
     entry: &JsonValue,
     language: &str,
     tags: &TagSet,
     class_map: &BTreeMap<&str, &ClassInfo>,
-    slug_counts: &mut BTreeMap<String, usize>,
+    assigned_id: Option<&str>,
     report: &mut ComparisonReport,
 ) -> ParsedExtractEntry {
     let pos = entry["pos"].as_str().unwrap_or("");
@@ -409,11 +560,9 @@ fn parse_extract_entry(
         return ParsedExtractEntry::Skip(format!("affix or empty word ({pos})"));
     }
 
-    let slug = lemma_slug(&lemma);
-    let prefix = format!("{language}/{slug}");
-    let next_n = slug_counts.get(&prefix).copied().unwrap_or(0) + 1;
-    slug_counts.insert(prefix.clone(), next_n);
-    let entry_id = format!("{prefix}-{next_n}");
+    let entry_id = assigned_id
+        .map(str::to_string)
+        .unwrap_or_else(|| format!("{language}/{}-unassigned", lemma_slug(&lemma)));
 
     if lemma.chars().count() > MAX_LEMMA_OR_FORM_CHARS {
         return ParsedExtractEntry::Skip("over 48 chars".to_string());
@@ -796,40 +945,63 @@ fn parse_verb_entry(
     }
 }
 
+fn parse_gender_tag(tag: &str) -> Option<Gender> {
+    match tag.trim() {
+        "m" | "m-p" => Some(Gender::Masc),
+        "f" | "f-p" => Some(Gender::Fem),
+        "n" | "n-p" => Some(Gender::Neut),
+        _ => None,
+    }
+}
+
+fn insert_category_gender(cat_val: &JsonValue, set: &mut BTreeSet<Gender>) {
+    let name = cat_val
+        .as_str()
+        .or_else(|| cat_val.get("name").and_then(JsonValue::as_str));
+    if let Some(cat) = name {
+        if cat.contains("masculine") {
+            set.insert(Gender::Masc);
+        }
+        if cat.contains("feminine") {
+            set.insert(Gender::Fem);
+        }
+        if cat.contains("neuter") {
+            set.insert(Gender::Neut);
+        }
+    }
+}
+
 fn extract_noun_genders(entry: &JsonValue) -> Vec<Gender> {
     let mut set = BTreeSet::new();
     if let Some(heads) = entry["head_templates"].as_array() {
         for h in heads {
-            if h["name"].as_str() == Some("gem-noun")
-                && let Some(g) = h["args"]["1"].as_str()
-            {
-                match g {
-                    "m" => {
-                        set.insert(Gender::Masc);
+            let name = h["name"].as_str().unwrap_or("");
+            if matches!(name, "gem-noun" | "gem-proper noun") {
+                if let Some(g) = h["args"]["1"].as_str().and_then(parse_gender_tag) {
+                    set.insert(g);
+                }
+            } else if name == "head" {
+                for key in ["g", "g2", "g3"] {
+                    if let Some(g) = h["args"][key].as_str().and_then(parse_gender_tag) {
+                        set.insert(g);
                     }
-                    "f" => {
-                        set.insert(Gender::Fem);
-                    }
-                    "n" => {
-                        set.insert(Gender::Neut);
-                    }
-                    _ => {}
                 }
             }
         }
     }
-    if set.is_empty()
-        && let Some(cats) = entry["categories"].as_array()
-    {
-        for cat in cats.iter().filter_map(JsonValue::as_str) {
-            if cat.contains("masculine") {
-                set.insert(Gender::Masc);
+    if set.is_empty() {
+        if let Some(cats) = entry["categories"].as_array() {
+            for cat in cats {
+                insert_category_gender(cat, &mut set);
             }
-            if cat.contains("feminine") {
-                set.insert(Gender::Fem);
-            }
-            if cat.contains("neuter") {
-                set.insert(Gender::Neut);
+        }
+        if let Some(senses) = entry["senses"].as_array() {
+            for sense in senses {
+                if let Some(cats) = sense["categories"].as_array() {
+                    for cat in cats {
+                        insert_category_gender(cat, &mut set);
+                    }
+                }
             }
         }
     }
@@ -1120,7 +1292,10 @@ fn classify_difference_bucket(class_id: &str, diff: &Difference) -> &'static str
         if diff.wiktionary_forms.is_empty() {
             return "SF-426: adj Degree=Cmp/Sup unattested in bare {{gem-adj}}";
         }
-        return "SF-426: adj.in superlative or lexical comparative";
+        if class_id == "adj.in" {
+            return "SF-426: adj.in superlative";
+        }
+        return "Unexplained (not yet accepted or resolved)";
     }
     if matches!(class_id, "adj.a" | "adj.ja")
         && (slot_str == "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong"
@@ -1130,14 +1305,14 @@ fn classify_difference_bucket(class_id: &str, diff: &Difference) -> &'static str
     {
         return "SF-426: adj.a/adj.ja -at variant omitted on legacy {{gem-decl-adj-a}}";
     }
-    if (matches!(class_id, "noun.i.m" | "noun.i.f" | "noun.i.n")
+    if ((matches!(class_id, "noun.i.m" | "noun.i.f" | "noun.i.n")
         && slot_str == "Case=Gen|Number=Plur")
-        || (matches!(class_id, "noun.i-jo.f" | "adj.i" | "adj.u")
-            && diff
-                .wurda_forms
+        || matches!(class_id, "noun.i-jo.f" | "adj.i" | "adj.u"))
+        && diff.wurda_forms.iter().any(|w| {
+            diff.wiktionary_forms
                 .iter()
-                .zip(diff.wiktionary_forms.iter())
-                .any(|(w, k)| w.replace("ij", "j") == *k || k.replace("j", "ij") == *w))
+                .any(|k| w.replace("ij", "j") == *k || k.replace("ij", "j") == *w)
+        })
     {
         return "SF-426: Sievers -j- vs -ij- on light i/i-jo/u stems";
     }
@@ -1149,5 +1324,82 @@ fn join_slice(items: &[&str]) -> String {
         "(none)".to_string()
     } else {
         items.join(",")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{assign_lexicon_ids, extract_noun_genders};
+    use crate::tags::Gender;
+    use serde_json::json;
+
+    #[test]
+    fn lexicon_id_assignment_matches_builder_ordering_and_affix_numbering() {
+        let records = vec![
+            json!({"word": "*wintruz", "pos": "noun", "original_title": "Reconstruction:Proto-Germanic/wintruz", "senses": [{"glosses": ["winter"]}]}),
+            json!({"word": "*-wintruz", "pos": "suffix", "original_title": "Reconstruction:Proto-Germanic/-wintruz", "senses": [{"glosses": ["suffix"]}]}),
+            json!({"word": "*dēdiz", "pos": "noun", "original_title": "Reconstruction:Proto-Germanic/dēdiz", "etymology_number": 1, "senses": [{"glosses": ["deed"]}]}),
+            json!({"word": "*dēdiz", "pos": "adj", "original_title": "Reconstruction:Proto-Germanic/dēdiz", "etymology_number": 2, "senses": [{"glosses": ["doing"]}]}),
+            json!({"word": "*armaz", "pos": "noun", "original_title": "Reconstruction:Proto-Germanic/armaz", "etymology_number": 1, "senses": [{"glosses": ["arm"]}]}),
+            json!({"word": "*armaz", "pos": "adj", "original_title": "Reconstruction:Proto-Germanic/armaz", "etymology_number": 2, "senses": [{"glosses": ["poor"]}]}),
+            json!({"word": "*atjaną", "pos": "verb", "original_title": "Reconstruction:Proto-Germanic/atjaną", "etymology_number": 2, "senses": [{"glosses": ["verb2"]}]}),
+            json!({"word": "*atjaną", "pos": "verb", "original_title": "Reconstruction:Proto-Germanic/atjaną", "etymology_number": 1, "senses": [{"glosses": ["verb1"]}]}),
+            json!({"word": "*-atjaną", "pos": "verb", "original_title": "Reconstruction:Proto-Germanic/-atjaną", "senses": [{"glosses": ["suff"]}]}),
+            json!({"word": "*kunþaz", "pos": "verb", "original_title": "Reconstruction:Proto-Germanic/kunþaz", "senses": [{"glosses": ["ptcp"]}]}),
+            json!({"word": "*kunþaz", "pos": "adj", "original_title": "Reconstruction:Proto-Germanic/kunþaz", "senses": [{"glosses": ["known"]}]}),
+            json!({"word": "*sunnǭ", "pos": "noun", "original_title": "Reconstruction:Proto-Germanic/sunnǭ", "senses": [{"glosses": ["sun"]}]}),
+            json!({"word": "*sunnô", "pos": "noun", "original_title": "Reconstruction:Proto-Germanic/sunnô", "senses": [{"glosses": ["sun"]}]}),
+            json!({"word": "*Sunnǭ", "pos": "name", "original_title": "Reconstruction:Proto-Germanic/Sunnǭ", "senses": [{"glosses": ["Sun"]}]}),
+            json!({"word": "*iz", "pos": "pron", "original_title": "Reconstruction:Proto-Germanic/iz", "senses": [{"glosses": ["he"]}]}),
+            json!({"word": "*-īz", "pos": "suffix", "original_title": "Reconstruction:Proto-Germanic/-īz", "senses": [{"glosses": ["suff"]}]}),
+            json!({"word": "*-iz", "pos": "suffix", "original_title": "Reconstruction:Proto-Germanic/-iz", "etymology_number": 2, "senses": [{"glosses": ["suff2"]}]}),
+            json!({"word": "*-iz", "pos": "suffix", "original_title": "Reconstruction:Proto-Germanic/-iz", "etymology_number": 1, "senses": [{"glosses": ["suff1"]}]}),
+            json!({"word": "*-iz", "pos": "suffix", "original_title": "Reconstruction:Proto-Germanic/-iz", "etymology_number": 3, "senses": [{"glosses": ["suff3"]}]}),
+        ];
+
+        let ids: Vec<&str> = assign_lexicon_ids("gem-pro", &records)
+            .into_iter()
+            .map(|o| Box::leak(o.expect("assigned").into_boxed_str()) as &str)
+            .collect();
+
+        assert_eq!(
+            ids,
+            vec![
+                "gem-pro/wintruz-2",
+                "gem-pro/wintruz-1",
+                "gem-pro/dediz-2",
+                "gem-pro/dediz-1",
+                "gem-pro/armaz-2",
+                "gem-pro/armaz-1",
+                "gem-pro/atjana-3",
+                "gem-pro/atjana-2",
+                "gem-pro/atjana-1",
+                "gem-pro/kunthaz-2",
+                "gem-pro/kunthaz-1",
+                "gem-pro/sunno-3",
+                "gem-pro/sunno-2",
+                "gem-pro/sunno-1",
+                "gem-pro/iz-5",
+                "gem-pro/iz-4",
+                "gem-pro/iz-2",
+                "gem-pro/iz-1",
+                "gem-pro/iz-3",
+            ]
+        );
+    }
+
+    #[test]
+    fn extract_noun_genders_handles_proper_noun_plural_and_category_objects() {
+        let proper = json!({"head_templates": [{"name": "gem-proper noun", "args": {"1": "m-p"}}]});
+        assert_eq!(extract_noun_genders(&proper), vec![Gender::Masc]);
+
+        let head_g = json!({"head_templates": [{"name": "head", "args": {"1": "gem-pro", "2": "noun", "g": "f-p"}}]});
+        assert_eq!(extract_noun_genders(&head_g), vec![Gender::Fem]);
+
+        let cat_obj = json!({
+            "head_templates": [{"name": "head", "args": {"1": "gem-pro", "2": "noun"}}],
+            "senses": [{"categories": [{"name": "Proto-Germanic neuter nouns"}]}]
+        });
+        assert_eq!(extract_noun_genders(&cat_obj), vec![Gender::Neut]);
     }
 }
