@@ -121,3 +121,13 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Reason**: The unified `{{gem-decl-adj}}` template emits `-ą, -at, -atō` for both `a-stem` and `ja-stem` entries in the 2026-10-01 extract (while older `{{gem-decl-adj-a}}` omits `-at`, parked on `SF-426`); `{{gem-adj}}` provides regular `-izô`/`-istaz`, while lexical `-ōzô`/`-ōstaz` adjectives (12 extract entries), suppletives (`gōdaz`, `mikilaz`, etc.), and labiovelar `u`-stems (`anguz`, `ganhuz`, `hnaskuz`, `þekuz`) require per-lemma `SF-380` overrides.
 - **Spec section**: Paradigm tables and Overrides (`docs/spec.md` lines 118-192)
 - **PR**: `wurda-morphology#7` (`SF-371`)
+
+## `Morphology::rule_classes()` exposed alongside table accessors
+
+- **Date**: 2026-12-17
+- **Question**: Should `Morphology::rule_classes()` be public on `Morphology` before `SF-374`?
+- **Options**: (1) Keep `rule_classes` private on `LanguageTable` until `SF-374`, or (2) Expose `Morphology::rule_classes(&self, language: &str)` alongside `class()`, `rules()`, and `accepted()`.
+- **Choice**: Option (2), expose `rule_classes()`, and track updating the `Rust API` section of `docs/spec.md` (`class()`, `rules()`, `accepted()`, `rule_classes()`) on `SF-426`.
+- **Reason**: Allows callers and table verification tests to inspect declared rule letter classes (`@C`) directly from the loaded pack without hardcoding duplicate sets.
+- **Spec section**: Rust API (`docs/spec.md`; spec update tracked on `SF-426`)
+- **PR**: `wurda-morphology#7` (`SF-371`)

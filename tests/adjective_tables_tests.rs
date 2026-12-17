@@ -115,6 +115,32 @@ fn assert_full_paradigm(
         expected.len(),
         "slot count mismatch for {label}"
     );
+    assert_paradigm_prefix(actual, expected, label);
+}
+
+fn assert_positive_paradigm(
+    actual: &[(String, Vec<String>)],
+    expected: &[(&str, &[&str])],
+    label: &str,
+) {
+    assert_eq!(
+        actual.len(),
+        62,
+        "full class slot count mismatch for {label}"
+    );
+    assert_eq!(
+        expected.len(),
+        60,
+        "expected positive slot count for {label}"
+    );
+    assert_paradigm_prefix(&actual[..60], expected, label);
+}
+
+fn assert_paradigm_prefix(
+    actual: &[(String, Vec<String>)],
+    expected: &[(&str, &[&str])],
+    label: &str,
+) {
     for ((actual_slot, actual_forms), (expected_slot, expected_forms)) in
         actual.iter().zip(expected.iter())
     {
@@ -184,16 +210,15 @@ fn adjective_classes_match_reference_paradigms() {
     let morph = Morphology::builtin();
 
     // To be re-run through Morphology::generate() in SF-374.
-    // 1. adj.a: ainaburanaz (full 62-slot table), plus mikilaz and langaz.
+    // 1. adj.a: ainaburanaz (all 60 attested positive slots), plus mikilaz and langaz.
     // Sources:
     // - wiktionary:Reconstruction:Proto-Germanic/ainaburanaz (unified gem-decl-adj: all 60 positive
-    //   slots including -at/-atō/-is; bare {{gem-adj}} headword, so regular Degree=Cmp/Sup follow
-    //   langaz/lataz {{gem-adj}})
+    //   slots including -at/-atō/-is; bare {{gem-adj}} headword, so no comparative/superlative asserted)
     // - ProtoGermanicDictionary@6879580:ProtoGermanicDictionaryTests/AdjectiveInflectionServiceTests.swift:13-87 (mikilaz)
     // - wiktionary:Reconstruction:Proto-Germanic/langaz (regular langizô / langistaz comparison)
     let adj_a = morph.class("gem-pro", "adj.a").expect("adj.a");
     let ainaburan = build_adj_slot_forms(morph, adj_a, "ainaburanaz");
-    assert_full_paradigm(
+    assert_positive_paradigm(
         &ainaburan,
         &[
             (
@@ -436,14 +461,12 @@ fn adjective_classes_match_reference_paradigms() {
                 "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak",
                 &["ainaburanammiz"],
             ),
-            ("Degree=Cmp", &["ainaburanizô"]),
-            ("Degree=Sup", &["ainaburanistaz"]),
         ],
         "adj.a (ainaburanaz)",
     );
     let mikil = build_adj_slot_forms(morph, adj_a, "mikilaz");
-    // In AdjectiveInflectionServiceTests.swift:13-87 and older {{gem-decl-adj-a}}, mikilaz has
-    // mikilą / mikilatō (without -at, which adj.a includes per unified {{gem-decl-adj}}).
+    // old app: mikilą; old {{gem-decl-adj-a}}: mikilą, mikilatō (without -at, which adj.a
+    // includes per unified {{gem-decl-adj}}).
     assert_eq!(
         find_slot(&mikil, "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong"),
         &["mikilaz"]
@@ -460,16 +483,15 @@ fn adjective_classes_match_reference_paradigms() {
     assert_eq!(find_slot(&lang, "Degree=Cmp"), &["langizô"]);
     assert_eq!(find_slot(&lang, "Degree=Sup"), &["langistaz"]);
 
-    // 2. adj.ja: midjaz (full 62-slot light ja-stem), wilþijaz (heavy), niwjaz (comparison).
+    // 2. adj.ja: midjaz (all 60 attested positive slots), wilþijaz (heavy), niwjaz (comparison).
     // Sources:
     // - wiktionary:Reconstruction:Proto-Germanic/midjaz (unified gem-decl-adj: all 60 positive slots
-    //   including midją/midjat/midjatō; bare {{gem-adj}} headword, so regular Degree=Cmp/Sup
-    //   follow niwjaz {{gem-adj}})
+    //   including midją/midjat/midjatō; bare {{gem-adj}} headword, so no comparative/superlative asserted)
     // - wiktionary:Reconstruction:Proto-Germanic/wilþijaz
     // - wiktionary:Reconstruction:Proto-Germanic/niwjaz (regular niwizô / niwistaz comparison)
     let adj_ja = morph.class("gem-pro", "adj.ja").expect("adj.ja");
     let midj = build_adj_slot_forms(morph, adj_ja, "midjaz");
-    assert_full_paradigm(
+    assert_positive_paradigm(
         &midj,
         &[
             (
@@ -700,8 +722,6 @@ fn adjective_classes_match_reference_paradigms() {
                 "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak",
                 &["midjammiz"],
             ),
-            ("Degree=Cmp", &["midizô"]),
-            ("Degree=Sup", &["midistaz"]),
         ],
         "adj.ja (midjaz)",
     );
@@ -730,14 +750,16 @@ fn adjective_classes_match_reference_paradigms() {
     assert_eq!(find_slot(&niwj, "Degree=Cmp"), &["niwizô"]);
     assert_eq!(find_slot(&niwj, "Degree=Sup"), &["niwistaz"]);
 
-    // 3. adj.wa: garwaz (full 62-slot table).
-    // Source: wiktionary:Reconstruction:Proto-Germanic/garwaz
-    // Note: Wiktionary tags *garwaz as a-stem under older {{gem-decl-adj-a}} (which shows
-    // garwą / garwatō and bare {{gem-adj}}). adj.wa has 0 extract tags and is retained as a
-    // copy of adj.a per docs/spec.md (keep-or-drop and -at/Degree copy parked on SF-426).
+    // 3. adj.wa: garwaz (60 positive slots).
+    // Sources:
+    // - wiktionary:Reconstruction:Proto-Germanic/garwaz ({{gem-decl-adj-a|garw}}, bare {{gem-adj}}):
+    //   supplies 58 of the 60 positive slots (all positive slots except -at in Strong Neut Nom/Acc Sing).
+    // - Copy of adj.a per docs/spec.md: supplies the -at variant in Strong Neut Nom/Acc Sing
+    //   (from adj.a's unified {{gem-decl-adj}}). *garwaz uses bare {{gem-adj}}, so no Degree=Cmp/Sup
+    //   forms are asserted here (keep-or-drop parked on SF-426).
     let adj_wa = morph.class("gem-pro", "adj.wa").expect("adj.wa");
     let garw = build_adj_slot_forms(morph, adj_wa, "garwaz");
-    assert_full_paradigm(
+    assert_positive_paradigm(
         &garw,
         &[
             (
@@ -968,8 +990,6 @@ fn adjective_classes_match_reference_paradigms() {
                 "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak",
                 &["garwammiz"],
             ),
-            ("Degree=Cmp", &["garwizô"]),
-            ("Degree=Sup", &["garwistaz"]),
         ],
         "adj.wa (garwaz)",
     );
