@@ -539,7 +539,7 @@ fn is_documented_short_syncretic_slot(
             matches!(
                 e.text.as_str(),
                 "" | "i" | "ī" | "ō" | "ai" | "andai" | "aindau"
-            )
+            ) || (matches!(cls.stem, StemRule::PrincipalParts { .. }) && e.text == "id")
         })
 }
 

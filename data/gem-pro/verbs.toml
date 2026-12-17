@@ -65,7 +65,7 @@ source = "wiktionary:gem-conj-st"
 id = "verb.st.2"
 pos = "VERB"
 stem = { principal_parts = 4 }
-rules = ["gem.raise-eu", "gem.past2s-labiovelar-gw", "gem.past2s-labiovelar-kw", "gem.past2s-labiovelar-hw", "gem.past2s-cluster-sk", "gem.past2s-cluster-st", "gem.past2s-dental-d", "gem.past2s-dental-t", "gem.past2s-dental-th", "gem.past2s-velar-g", "gem.past2s-velar-k", "gem.past2s-labial-b", "gem.past2s-labial-p"]
+rules = ["gem.raise-eu", "gem.raise-e-verb", "gem.past2s-labiovelar-gw", "gem.past2s-labiovelar-kw", "gem.past2s-labiovelar-hw", "gem.past2s-cluster-sk", "gem.past2s-cluster-st", "gem.past2s-dental-d", "gem.past2s-dental-t", "gem.past2s-dental-th", "gem.past2s-velar-g", "gem.past2s-velar-k", "gem.past2s-labial-b", "gem.past2s-labial-p"]
 source = "wiktionary:gem-conj-st"
 
 [class.slots]

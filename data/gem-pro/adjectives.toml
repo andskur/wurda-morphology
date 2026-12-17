@@ -291,6 +291,7 @@ id = "adj.u"
 pos = "ADJ"
 lemma_ending = "uz"
 stem = { strip = "uz" }
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-adj"
 
 [class.slots]
@@ -362,6 +363,7 @@ id = "adj.n"
 pos = "ADJ"
 lemma_ending = "ô"
 stem = { strip = "ô" }
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-adj-n (e.g. alþizô, flaizô); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/AdjectiveInflectionService.swift:297-338"
 
 [class.slots]
@@ -401,6 +403,7 @@ id = "adj.in"
 pos = "ADJ"
 lemma_ending = "ô"
 stem = { strip = "ô" }
+rules = ["gem.raise-e", "gem.raise-eu"]
 source = "wiktionary:gem-decl-adj-anin (e.g. aftumô, ufumô); ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/AdjectiveInflectionService.swift:340-381"
 
 [class.slots]
