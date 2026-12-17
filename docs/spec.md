@@ -5,7 +5,7 @@
 
 ---
 
-Wurda Morphology engine. Specification, draft, 17 December 2026. Epic [SF-358](https://linear.app/felag/issue/SF-358), spec task [SF-344](https://linear.app/felag/issue/SF-344), name builder epic [SF-396](https://linear.app/felag/issue/SF-396). Parent: <mention url="https://app.notion.com/p/439a0a73ae618167bab3c21f86bd39cc">Wurda: high-level architecture, 17 December 2026</mention>.
+Wurda Morphology engine. Specification, draft, 17 December 2026. Epic [SF-358](https://linear.app/felag/issue/SF-358), spec task [SF-344](https://linear.app/felag/issue/SF-344), name builder epic [SF-396](https://linear.app/felag/issue/SF-396). Parent: [Wurda: high-level architecture, 17 December 2026](https://github.com/andskur/wurda/blob/main/docs/architecture.md).
 
 # Summary
 
