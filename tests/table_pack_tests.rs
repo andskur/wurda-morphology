@@ -45,7 +45,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert!(!version().is_empty());
 
     let morph = Morphology::builtin();
-    assert_eq!(morph.table_pack_version(), "2026.12.3");
+    assert_eq!(morph.table_pack_version(), "2026.12.4");
 
     let langs = morph.languages();
     assert_eq!(langs.len(), 1);
@@ -114,7 +114,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert_eq!(st7.subclasses, vec!["7a", "7b", "7c", "7d", "7e"]);
 
     let rules = morph.rules("gem-pro").expect("gem-pro rules");
-    assert_eq!(rules.len(), 3);
+    assert!(rules.len() >= 19);
     assert_eq!(rules[0].id, "gem.raise-e");
     assert_eq!(rules[0].right_context, "@C* [iīj]");
 

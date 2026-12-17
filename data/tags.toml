@@ -148,7 +148,8 @@ wiktionary = ["past"]
 id = "VerbForm"
 local = false
 
-# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki; to be confirmed in SF-372.
+# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki (confirmed in SF-372);
+# Kaikki also omits Tense=Pres/Past on finite slots and adds spurious subjunctive on past participles (SF-376).
 [[feature.value]]
 id = "Fin"
 implied = true
@@ -276,7 +277,6 @@ VERB = [
   "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
   "Mood=Imp|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
   "Mood=Imp|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
-  "Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
   "Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
   "Mood=Imp|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
   "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
@@ -301,7 +301,6 @@ VERB = [
   "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
   "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
   "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
-  "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
   "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
   "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
   "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",

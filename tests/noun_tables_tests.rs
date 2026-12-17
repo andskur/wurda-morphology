@@ -129,7 +129,7 @@ fn build_slot_forms(
 fn rules_toml_definitions_match_expected_junction_specs() {
     let morph = Morphology::builtin();
     let rules = morph.rules("gem-pro").expect("gem-pro rules");
-    assert_eq!(rules.len(), 3);
+    assert!(rules.len() >= 3);
 
     let raise_e = &rules[0];
     assert_eq!(raise_e.id, "gem.raise-e");
@@ -196,7 +196,7 @@ fn all_twenty_one_noun_classes_load_from_builtin_and_runtime_pack() {
             accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
         }],
     };
-    let bytes = encode_table_pack("2026.12.3", &payload).expect("encode");
+    let bytes = encode_table_pack("2026.12.4", &payload).expect("encode");
     let runtime = Morphology::from_table_pack(&bytes).expect("decode");
 
     let noun_classes: Vec<&ClassInfo> = runtime
