@@ -2,8 +2,8 @@ use std::collections::BTreeMap;
 
 use wurda_morphology::tablepack::encode_table_pack;
 use wurda_morphology::{
-    ClassInfo, LanguageTable, Morphology, PartOfSpeech, RuleAction, RuleMode, StemRule,
-    TablePackPayload,
+    ClassInfo, GenerateRequest, LanguageTable, Morphology, Origin, PartOfSpeech, RuleAction,
+    RuleMode, TablePackPayload,
 };
 
 fn expected_noun_slots() -> Vec<&'static str> {
@@ -23,104 +23,41 @@ fn expected_noun_slots() -> Vec<&'static str> {
     ]
 }
 
-fn strip_stem<'a>(lemma: &'a str, stem: &StemRule) -> &'a str {
-    match stem {
-        StemRule::Strip { strip } => lemma
-            .strip_suffix(strip.as_str())
-            .expect("lemma must match stem.strip"),
-        StemRule::StripAny { strip_any } => strip_any
-            .iter()
-            .find_map(|s| lemma.strip_suffix(s.as_str()))
-            .expect("lemma must match one of stem.strip_any"),
-        other => panic!("unexpected noun stem rule {other:?}"),
-    }
-}
-
-/// Temporary SF-370 stand-in helper simulating stem extraction, slot ending concatenation,
-/// and the declared junction rules (`gem.sievers-ij`, `gem.vocalize-ji`, `gem.raise-e`).
-/// Note: in SF-370, `gem.raise-e` is applied as a replacement on endings that trigger raising
-/// (such as `-is`, `-iwiz`, `-iniz`, `-izō`, `-riz`) so the table output can be checked before
-/// the full `Morphology::generate()` engine lands. All cases below must be re-run through
-/// `Morphology::generate()` in SF-374.
+/// Executes `Morphology::generate` for a reference noun class and verifies slot order.
 fn build_slot_forms(
     morph: &Morphology,
     class: &ClassInfo,
     lemma: &str,
-) -> Vec<(&'static str, Vec<String>)> {
-    let rules = morph.rules("gem-pro").expect("gem-pro rules");
-    let c_class: &[&str] = &[
-        "b", "d", "f", "g", "h", "k", "l", "m", "n", "p", "r", "s", "t", "w", "þ", "z",
-    ];
-    let stem = strip_stem(lemma, &class.stem);
+) -> Vec<(String, Vec<String>)> {
     let slot_names = expected_noun_slots();
     assert_eq!(class.slots.len(), slot_names.len());
 
-    class
-        .slots
-        .iter()
+    let paradigm = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma,
+            class: &class.id,
+            gender: class.gender,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("generate noun paradigm");
+    assert_eq!(paradigm.rows.len(), slot_names.len());
+
+    paradigm
+        .rows
+        .into_iter()
         .zip(slot_names)
-        .map(|(cs, expected_slot)| {
-            assert_eq!(cs.slot.to_string(), expected_slot);
-            assert!(!cs.endings.is_empty());
-            let mut forms = Vec::new();
-            for ending in &cs.endings {
-                let mut joined = format!("{stem}+{}", ending.text);
-                for rule_id in &class.rules {
-                    let rule = rules
-                        .iter()
-                        .find(|r| r.id == *rule_id)
-                        .expect("declared rule must exist");
-                    match rule.id.as_str() {
-                        "gem.sievers-ij" => {
-                            let RuleAction::Replace { replace } = &rule.action;
-                            if let Some(pos) = joined.find(&rule.match_pattern) {
-                                joined.replace_range(pos..pos + rule.match_pattern.len(), replace);
-                            }
-                        }
-                        "gem.vocalize-ji" => {
-                            let RuleAction::Replace { replace } = &rule.action;
-                            if let Some(pos) = joined.find(&rule.match_pattern) {
-                                let prev = joined[..pos].chars().next_back();
-                                if prev.is_some_and(|ch| {
-                                    let mut buf = [0u8; 4];
-                                    let s: &str = ch.encode_utf8(&mut buf);
-                                    c_class.contains(&s)
-                                }) {
-                                    joined.replace_range(
-                                        pos..pos + rule.match_pattern.len(),
-                                        replace,
-                                    );
-                                }
-                            }
-                        }
-                        "gem.raise-e" => {
-                            let RuleAction::Replace { replace } = &rule.action;
-                            if let Some(pos) = joined.rfind('e') {
-                                let tail = &joined[pos + 'e'.len_utf8()..];
-                                let after_consonants: String = tail
-                                    .chars()
-                                    .filter(|c| *c != '+')
-                                    .skip_while(|ch| {
-                                        let mut buf = [0u8; 4];
-                                        let s: &str = ch.encode_utf8(&mut buf);
-                                        c_class.contains(&s)
-                                    })
-                                    .collect();
-                                if after_consonants
-                                    .chars()
-                                    .next()
-                                    .is_some_and(|c| matches!(c, 'i' | 'ī' | 'j'))
-                                {
-                                    joined.replace_range(pos..pos + 1, replace);
-                                }
-                            }
-                        }
-                        other => panic!("unexpected rule {other}"),
-                    }
-                }
-                forms.push(joined.replace('+', ""));
-            }
-            (expected_slot, forms)
+        .map(|(row, expected_slot)| {
+            assert_eq!(row.slot.to_string(), expected_slot);
+            assert!(
+                row.forms.iter().all(|f| f.origin == Origin::Generated),
+                "expected Origin::Generated for {lemma} at {expected_slot}"
+            );
+            (
+                expected_slot.to_string(),
+                row.forms.into_iter().map(|f| f.text).collect(),
+            )
         })
         .collect()
 }
@@ -142,7 +79,7 @@ fn rules_toml_definitions_match_expected_junction_specs() {
             replace: "i".to_string()
         }
     );
-    assert_eq!(raise_e.mode, RuleMode::Variant);
+    assert_eq!(raise_e.mode, RuleMode::Replace);
     assert_eq!(raise_e.examples, vec!["swirdis", "birizi", "biridi"]);
 
     let sievers = &rules[1];
@@ -196,7 +133,7 @@ fn all_twenty_one_noun_classes_load_from_builtin_and_runtime_pack() {
             accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
         }],
     };
-    let bytes = encode_table_pack("2026.12.5", &payload).expect("encode");
+    let bytes = encode_table_pack("2026.12.6", &payload).expect("encode");
     let runtime = Morphology::from_table_pack(&bytes).expect("decode");
 
     let noun_classes: Vec<&ClassInfo> = runtime

@@ -210,3 +210,13 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Reason**: Two Swift copy-paste typos (`saī` Acc Masc Plur `"þanzuh"` and Acc Fem Plur `"þôzī"` vs Wiktionary `þanzī` and `þōzī`; `hwazuh` Acc Fem Sing `"hwōhw"` vs Wiktionary `hwǭhw`), `hwaz`/`hwazuh` `hwī` Ins variant, `sa` `þatō` variant, `hiz` uncertain `hijō?`, unstressed personal variants (`ik`, `mik`, `þik`, `sik`, `wit`, `wiz`, `jit`, `jīz`), `*se-` having no nominative (Wiktionary shows the stem `(*se-)` in parentheses, kept defective vs Swift `"se"`), old-app-only `sahw` (absent from Wiktionary and the extract), `selbaz` (Swift 30 strong slots vs Wiktionary `{{gem-decl-adj-a|selb}}` 60 strong+weak slots), strong-only possessives under `adj.a` (requiring weak slots marked defective), and regular enclitics `hwarjazuh`/`hwaþerazuh` all require curated `overrides.set` (`kind = "full"` or `defective`) entries in `SF-436` (`wurda-lexicon-data`) and human review on `SF-426` (`SF-373` has zero `accepted.toml` entries).
 - **Spec section**: Overrides and accepted differences (`docs/spec.md` lines 240-264)
 - **PR**: `wurda-morphology#9` (`SF-373`)
+
+## `gem.raise-e` set to `mode = "replace"` for nouns
+
+- **Date**: 2026-12-17
+- **Question**: When `Morphology::generate()` executes `data/gem-pro/rules.toml` directly on the `SF-370` noun reference words, `gem.raise-e` (`mode = "variant"`) emits unraised `"swerdis"`, `"weriwiz"`, `"speriwǫ̂"`, and `"hertiniz"` alongside raised forms. Should nouns keep `mode = "variant"` or switch `gem.raise-e` to `mode = "replace"`?
+- **Options**: (1) Keep `gem.raise-e` as `mode = "variant"` and accept unattested `"swerdis"`/`"weriwiz"` forms, or (2) Set `gem.raise-e` to `mode = "replace"` in `data/gem-pro/rules.toml` (while keeping `RuleMode::Variant` supported in the engine).
+- **Choice**: Option (2), set `gem.raise-e` to `mode = "replace"` in `data/gem-pro/rules.toml`.
+- **Reason**: `data/gem-pro/nouns.toml` already lists both `"as"` and `"is"` endings in `Case=Gen|Number=Sing`, so `"as"` produces `"swerdas"` directly and `"is"` must produce only `"swirdis"`. In the 2026-10-01 Wiktionary extract, 0 of 105 monosyllabic-stem `e` a-stem nouns (nor `*weruz`, `*speru`, `*hertô`) emit both raised and unraised variants. The temporary `SF-370` test stand-in (`noun_tables_tests.rs`) previously masked this by applying `gem.raise-e` as a replacement. `SF-426` tracks updating `docs/spec.md` line 179 accordingly.
+- **Spec section**: Junction rules (`docs/spec.md` line 179; tracked on `SF-426`)
+- **PR**: `SF-374`

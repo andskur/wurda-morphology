@@ -1,167 +1,56 @@
 use wurda_morphology::tablepack::encode_table_pack;
 use wurda_morphology::{
-    ClassInfo, LanguageTable, Morphology, PartOfSpeech, RuleAction, RuleMode, StemRule,
-    TablePackPayload,
+    ClassInfo, GenerateRequest, LanguageTable, Morphology, Origin, PartOfSpeech, PrincipalParts,
+    RuleMode, StemRule, TablePackPayload,
 };
 
-fn strip_stem<'a>(lemma: &'a str, stem: &StemRule) -> &'a str {
-    match stem {
-        StemRule::Strip { strip } => lemma
-            .strip_suffix(strip.as_str())
-            .expect("lemma must match stem.strip"),
-        other => panic!("unexpected weak verb stem rule {other:?}"),
-    }
-}
-
-fn select_principal_part<'a>(stems: &'a [&'a str], slot: &str) -> &'a str {
-    match stems.len() {
-        1 => stems[0],
-        4 => {
-            if slot == "VerbForm=Inf" || slot.contains("Tense=Pres") {
-                stems[0]
-            } else if slot == "Tense=Past|VerbForm=Part" {
-                stems[3]
-            } else if slot.contains("Mood=Ind")
-                && slot.contains("Number=Sing")
-                && slot.contains("Tense=Past")
-            {
-                stems[1]
-            } else {
-                stems[2]
-            }
-        }
-        3 => {
-            if slot == "VerbForm=Inf"
-                || slot == "Tense=Pres|VerbForm=Part"
-                || (slot.contains("Mood=Sub") && slot.contains("Tense=Pres"))
-                || (slot.contains("Mood=Ind")
-                    && slot.contains("Tense=Pres")
-                    && !slot.contains("Number=Sing"))
-            {
-                stems[0]
-            } else if slot.contains("Mood=Ind")
-                && slot.contains("Number=Sing")
-                && slot.contains("Tense=Pres")
-            {
-                stems[1]
-            } else {
-                stems[2]
-            }
-        }
-        other => panic!("unexpected principal part count {other}"),
-    }
-}
-
-/// Temporary SF-372 stand-in helper simulating principal-part selection, stem extraction,
-/// ending concatenation, and declared verb junction rules (`gem.raise-e-verb`, `gem.raise-eu`,
-/// `gem.sievers-ij`, `gem.vocalize-ji`, `gem.wk1-*`, and `gem.past2s-*`).
-/// Limitations of this temporary stand-in: it hardcodes rule matching by rule ID (`rfind` for
-/// `gem.raise-e-verb`/`gem.raise-eu` and first-match `find` with hardcoded `@C`/`""`/`#`/`d`/`[sþ]`
-/// context checks, panicking on any other context). Every rule applied here must be `RuleMode::Replace`.
-/// All reference paradigms below must be re-run through `Morphology::generate()` in SF-374.
+/// Executes `Morphology::generate` for a reference verb class (weak, strong, or `verb.pp`).
 fn build_verb_slot_forms(
     morph: &Morphology,
     class: &ClassInfo,
     lemma: &str,
     principal_parts: &[&str],
 ) -> Vec<(String, Vec<String>)> {
-    let rules = morph.rules("gem-pro").expect("gem-pro rules");
-    let rule_classes = morph.rule_classes("gem-pro").expect("gem-pro rule_classes");
-    let c_class = rule_classes.get("C").expect("@C rule class");
-
-    let owned_stems: Vec<&str> = match &class.stem {
-        StemRule::Strip { .. } => {
-            assert!(principal_parts.is_empty());
-            vec![strip_stem(lemma, &class.stem)]
-        }
-        StemRule::PrincipalParts { count } => {
-            assert_eq!(principal_parts.len(), usize::from(*count));
-            principal_parts.to_vec()
-        }
-        other => panic!("cannot build slots for {other:?}"),
+    let pp = match (&class.stem, principal_parts.len()) {
+        (StemRule::Strip { .. }, 0) => None,
+        (StemRule::PrincipalParts { count: 4 }, 4) => Some(PrincipalParts {
+            present: principal_parts[0].to_string(),
+            past_sing: principal_parts[1].to_string(),
+            past_plur: principal_parts[2].to_string(),
+            past_participle: principal_parts[3].to_string(),
+        }),
+        (StemRule::PrincipalParts { count: 3 }, 3) => Some(PrincipalParts {
+            present: principal_parts[0].to_string(),
+            past_sing: principal_parts[1].to_string(),
+            past_plur: principal_parts[2].to_string(),
+            past_participle: String::new(),
+        }),
+        other => panic!("unexpected stem configuration {other:?}"),
     };
 
-    class
-        .slots
-        .iter()
-        .map(|cs| {
-            let slot_str = cs.slot.to_string();
-            let stem = select_principal_part(&owned_stems, &slot_str);
-            assert!(!cs.endings.is_empty());
-            let mut forms = Vec::new();
-            for ending in &cs.endings {
-                let mut joined = format!("{stem}+{}", ending.text);
-                for rule_id in &class.rules {
-                    let rule = rules
-                        .iter()
-                        .find(|r| r.id == *rule_id)
-                        .expect("declared rule must exist");
-                    assert_eq!(
-                        rule.mode,
-                        RuleMode::Replace,
-                        "stand-in helper only executes RuleMode::Replace rules cleanly ({})",
-                        rule.id
-                    );
-                    let RuleAction::Replace { replace } = &rule.action;
-                    match rule.id.as_str() {
-                        "gem.raise-e-verb" | "gem.raise-eu" => {
-                            if let Some(pos) = joined.rfind(&rule.match_pattern) {
-                                let tail = &joined[pos + rule.match_pattern.len()..];
-                                let after_consonants: String = tail
-                                    .chars()
-                                    .filter(|c| *c != '+')
-                                    .skip_while(|ch| {
-                                        let mut buf = [0u8; 4];
-                                        let s: &str = ch.encode_utf8(&mut buf);
-                                        c_class.iter().any(|c| c == s)
-                                    })
-                                    .collect();
-                                if after_consonants
-                                    .chars()
-                                    .next()
-                                    .is_some_and(|c| matches!(c, 'i' | 'ī' | 'j'))
-                                {
-                                    joined.replace_range(
-                                        pos..pos + rule.match_pattern.len(),
-                                        replace,
-                                    );
-                                }
-                            }
-                        }
-                        _ => {
-                            if let Some(pos) = joined.find(&rule.match_pattern) {
-                                let lc_ok = if rule.left_context == "@C" {
-                                    joined[..pos].chars().next_back().is_some_and(|ch| {
-                                        let mut buf = [0u8; 4];
-                                        let s: &str = ch.encode_utf8(&mut buf);
-                                        c_class.iter().any(|c| c == s)
-                                    })
-                                } else {
-                                    true
-                                };
-                                let after = &joined[pos + rule.match_pattern.len()..];
-                                let rc_ok = match rule.right_context.as_str() {
-                                    "" => true,
-                                    "#" => after.is_empty(),
-                                    "d" => after.starts_with('d'),
-                                    "[sþ]" => {
-                                        after.chars().next().is_some_and(|c| c == 's' || c == 'þ')
-                                    }
-                                    other => panic!("unexpected right_context {other}"),
-                                };
-                                if lc_ok && rc_ok {
-                                    joined.replace_range(
-                                        pos..pos + rule.match_pattern.len(),
-                                        replace,
-                                    );
-                                }
-                            }
-                        }
-                    }
-                }
-                forms.push(joined.replace('+', ""));
-            }
-            (slot_str, forms)
+    let paradigm = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma,
+            class: &class.id,
+            gender: None,
+            stems: pp.as_ref(),
+            overrides: &[],
+        })
+        .expect("generate verb paradigm");
+
+    paradigm
+        .rows
+        .into_iter()
+        .map(|row| {
+            assert!(
+                row.forms.iter().all(|f| f.origin == Origin::Generated),
+                "expected Origin::Generated for {lemma}"
+            );
+            (
+                row.slot.to_string(),
+                row.forms.into_iter().map(|f| f.text).collect(),
+            )
         })
         .collect()
 }
@@ -213,7 +102,7 @@ fn all_seventeen_verb_classes_load_from_builtin_and_runtime_pack() {
             accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
         }],
     };
-    let bytes = encode_table_pack("2026.12.5", &payload).expect("encode");
+    let bytes = encode_table_pack("2026.12.6", &payload).expect("encode");
     let runtime = Morphology::from_table_pack(&bytes).expect("decode");
 
     let verb_classes: Vec<&ClassInfo> = runtime

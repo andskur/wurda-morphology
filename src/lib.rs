@@ -6,6 +6,7 @@
 use std::sync::OnceLock;
 
 pub mod error;
+pub mod generate;
 pub mod rules;
 pub mod tablepack;
 pub mod tables;
@@ -18,6 +19,7 @@ pub mod authoring;
 use authoring::compiler as authoring_compiler;
 
 pub use error::MorphError;
+pub use generate::GenerateRequest;
 pub use rules::{ContextAtom, JunctionRule, Quantifier, RuleAction, RuleMode, parse_context};
 pub use tables::{
     AcceptedDifference, ClassInfo, ClassSlot, Ending, Form, LanguageInfo, LanguageTable, Origin,
@@ -135,7 +137,12 @@ impl Morphology {
             .map(|lang| lang.accepted.as_slice())
     }
 
-    fn find_language(&self, language: &str) -> Result<&LanguageTable, MorphError> {
+    /// Generates the full paradigm for a lemma, class, optional principal parts, and overrides.
+    pub fn generate(&self, req: &GenerateRequest<'_>) -> Result<Paradigm, MorphError> {
+        generate::generate_paradigm(self, req)
+    }
+
+    pub(crate) fn find_language(&self, language: &str) -> Result<&LanguageTable, MorphError> {
         self.payload
             .languages
             .iter()
