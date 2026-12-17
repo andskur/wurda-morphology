@@ -1,8 +1,0 @@
-format_version = 1
-language = "gem-pro"
-
-[[class]]
-id = "pron.full"
-pos = "PRON"
-stem = { full_override = true }
-source = "wiktionary:gem-decl-pron"

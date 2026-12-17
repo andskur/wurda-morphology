@@ -1,4 +1,6 @@
-use std::collections::BTreeMap;
+//! Shared TOML-to-`WURDATP\0` table pack compiler.
+
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::Deserialize;
 use unicode_normalization::UnicodeNormalization;
@@ -6,19 +8,24 @@ use unicode_normalization::UnicodeNormalization;
 use crate::rules::{JunctionRule, RuleAction, RuleMode};
 use crate::tablepack::encode_table_pack;
 use crate::tables::{
-    AcceptedDifference, ClassInfo, ClassSlot, LanguageTable, StemRule, TablePackPayload,
+    AcceptedDifference, ClassInfo, ClassSlot, Ending, LanguageTable, StemRule, TablePackPayload,
+    validate_class,
 };
 use crate::tags::{Feature, FeatureDef, Gender, PartOfSpeech, Slot, TagSet, Value, ValueDef};
 
 /// Error produced when compiling TOML sources into a `WURDATP\0` table pack.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CompileError {
+    /// Source file name where the error occurred.
     pub file: String,
+    /// Offending field path inside the source file.
     pub field: String,
+    /// Human-readable diagnostic message.
     pub message: String,
 }
 
 impl CompileError {
+    /// Creates a compile error naming the offending file, field path, and message.
     pub fn new(
         file: impl Into<String>,
         field: impl Into<String>,
@@ -34,10 +41,20 @@ impl CompileError {
 
 /// Raw TOML inputs for one language directory.
 pub struct LanguageSources<'a> {
+    /// Language tag matching the directory name (for example `gem-pro`).
     pub language: &'a str,
+    /// Paradigm table `(file_name, toml_source)` pairs.
     pub tables: &'a [(&'a str, &'a str)],
+    /// Junction rules `(file_name, toml_source)`.
     pub rules_file: (&'a str, &'a str),
+    /// Accepted Wiktionary differences `(file_name, toml_source)`.
     pub accepted_file: (&'a str, &'a str),
+}
+
+#[derive(Deserialize)]
+struct RawManifestFile {
+    format_version: u16,
+    content_version: String,
 }
 
 #[derive(Deserialize)]
@@ -60,6 +77,8 @@ struct RawFeature {
 #[derive(Deserialize)]
 struct RawValue {
     id: String,
+    #[serde(default)]
+    implied: bool,
     wiktionary: Vec<String>,
 }
 
@@ -67,6 +86,8 @@ struct RawValue {
 struct RawRulesFile {
     format_version: u16,
     language: String,
+    #[serde(default)]
+    classes: BTreeMap<String, Vec<String>>,
     rule: Vec<RawRule>,
 }
 
@@ -104,12 +125,21 @@ struct RawClass {
     pos: String,
     gender: Option<String>,
     lemma_ending: Option<String>,
+    #[serde(default)]
+    subclasses: Vec<String>,
     stem: RawStemRule,
     #[serde(default)]
     rules: Vec<String>,
     source: String,
     #[serde(default)]
-    slots: BTreeMap<String, Vec<String>>,
+    slots: BTreeMap<String, Vec<RawEnding>>,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum RawEnding {
+    Simple(String),
+    Sourced { text: String, source: String },
 }
 
 #[derive(Deserialize)]
@@ -143,6 +173,27 @@ fn nfc(s: &str) -> String {
     s.nfc().collect()
 }
 
+/// Extracts `content_version` from a validated `manifest.toml` string.
+pub fn parse_manifest(file: &str, src: &str) -> Result<String, CompileError> {
+    let raw: RawManifestFile =
+        toml::from_str(src).map_err(|e| CompileError::new(file, "toml", e.to_string()))?;
+    if raw.format_version != 1 {
+        return Err(CompileError::new(
+            file,
+            "format_version",
+            format!("unsupported format_version {}", raw.format_version),
+        ));
+    }
+    if raw.content_version.is_empty() {
+        return Err(CompileError::new(
+            file,
+            "content_version",
+            "content_version must not be empty",
+        ));
+    }
+    Ok(nfc(&raw.content_version))
+}
+
 fn parse_tags(file: &str, src: &str) -> Result<TagSet, CompileError> {
     let raw: RawTagsFile =
         toml::from_str(src).map_err(|e| CompileError::new(file, "toml", e.to_string()))?;
@@ -174,6 +225,7 @@ fn parse_tags(file: &str, src: &str) -> Result<TagSet, CompileError> {
             })?;
             values.push(ValueDef {
                 id: val,
+                implied: v.implied,
                 wiktionary: v.wiktionary.into_iter().map(|w| nfc(&w)).collect(),
             });
         }
@@ -226,11 +278,12 @@ fn parse_tags(file: &str, src: &str) -> Result<TagSet, CompileError> {
     Ok(tag_set)
 }
 
-fn parse_rules(
-    file: &str,
-    expected_lang: &str,
-    src: &str,
-) -> Result<Vec<JunctionRule>, CompileError> {
+struct ParsedRules {
+    classes: BTreeMap<String, Vec<String>>,
+    rules: Vec<JunctionRule>,
+}
+
+fn parse_rules(file: &str, expected_lang: &str, src: &str) -> Result<ParsedRules, CompileError> {
     let raw: RawRulesFile =
         toml::from_str(src).map_err(|e| CompileError::new(file, "toml", e.to_string()))?;
     if raw.format_version != 1 {
@@ -250,6 +303,11 @@ fn parse_rules(
             ),
         ));
     }
+    let classes: BTreeMap<String, Vec<String>> = raw
+        .classes
+        .into_iter()
+        .map(|(k, v)| (k, v.into_iter().map(|s| nfc(&s)).collect()))
+        .collect();
     let mut rules = Vec::with_capacity(raw.rule.len());
     for (ri, r) in raw.rule.into_iter().enumerate() {
         let rule = JunctionRule {
@@ -265,11 +323,11 @@ fn parse_rules(
             sources: r.sources.into_iter().map(|s| nfc(&s)).collect(),
             examples: r.examples.into_iter().map(|e| nfc(&e)).collect(),
         };
-        rule.validate(&format!("rule[{ri}]"))
+        rule.validate(&format!("rule[{ri}]"), &classes)
             .map_err(|(field, msg)| CompileError::new(file, field, msg))?;
         rules.push(rule);
     }
-    Ok(rules)
+    Ok(ParsedRules { classes, rules })
 }
 
 fn parse_table_file(
@@ -277,6 +335,7 @@ fn parse_table_file(
     expected_lang: &str,
     src: &str,
     tags: &TagSet,
+    rule_ids: &BTreeSet<&str>,
 ) -> Result<Vec<ClassInfo>, CompileError> {
     let raw: RawTableFile =
         toml::from_str(src).map_err(|e| CompileError::new(file, "toml", e.to_string()))?;
@@ -338,7 +397,7 @@ fn parse_table_file(
         };
 
         let mut indexed_slots = Vec::with_capacity(c.slots.len());
-        for (slot_str, endings) in c.slots {
+        for (slot_str, raw_endings) in c.slots {
             let slot = Slot::parse(&slot_str).map_err(|msg| {
                 CompileError::new(file, format!("class[{ci}].slots.{slot_str}"), msg)
             })?;
@@ -359,28 +418,38 @@ fn parse_table_file(
                     ),
                 )
             })?;
-            let normalized_endings = endings.into_iter().map(|e| nfc(&e)).collect();
-            indexed_slots.push((
-                idx,
-                ClassSlot {
-                    slot,
-                    endings: normalized_endings,
-                },
-            ));
+            let endings = raw_endings
+                .into_iter()
+                .map(|e| match e {
+                    RawEnding::Simple(text) => Ending {
+                        text: nfc(&text),
+                        source: None,
+                    },
+                    RawEnding::Sourced { text, source } => Ending {
+                        text: nfc(&text),
+                        source: Some(nfc(&source)),
+                    },
+                })
+                .collect();
+            indexed_slots.push((idx, ClassSlot { slot, endings }));
         }
         indexed_slots.sort_by_key(|(idx, _)| *idx);
         let slots = indexed_slots.into_iter().map(|(_, s)| s).collect();
 
-        classes.push(ClassInfo {
+        let class = ClassInfo {
             id: nfc(&c.id),
             pos,
             gender,
             lemma_ending: c.lemma_ending.map(|s| nfc(&s)),
+            subclasses: c.subclasses.into_iter().map(|s| nfc(&s)).collect(),
             stem,
             rules: c.rules.into_iter().map(|r| nfc(&r)).collect(),
             source: nfc(&c.source),
             slots,
-        });
+        };
+        validate_class(&format!("class[{ci}]"), &class, rule_ids, tags)
+            .map_err(|(field, msg)| CompileError::new(file, field, msg))?;
+        classes.push(class);
     }
     Ok(classes)
 }
@@ -436,7 +505,8 @@ pub fn compile_sources(
     let tags = parse_tags(tags_file, tags_src)?;
     let mut lang_tables = Vec::with_capacity(languages.len());
     for lang in languages {
-        let rules = parse_rules(lang.rules_file.0, lang.language, lang.rules_file.1)?;
+        let parsed_rules = parse_rules(lang.rules_file.0, lang.language, lang.rules_file.1)?;
+        let rule_ids: BTreeSet<&str> = parsed_rules.rules.iter().map(|r| r.id.as_str()).collect();
         let accepted = parse_accepted(lang.accepted_file.0, lang.language, lang.accepted_file.1)?;
         let mut classes = Vec::new();
         for &(table_file, table_src) in lang.tables {
@@ -445,12 +515,14 @@ pub fn compile_sources(
                 lang.language,
                 table_src,
                 &tags,
+                &rule_ids,
             )?);
         }
         lang_tables.push(LanguageTable {
             language: lang.language.to_string(),
             classes,
-            rules,
+            rule_classes: parsed_rules.classes,
+            rules: parsed_rules.rules,
             accepted,
         });
     }

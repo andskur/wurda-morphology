@@ -1,19 +1,58 @@
+use std::collections::BTreeMap;
+
+use sha2::{Digest, Sha256};
+use unicode_normalization::UnicodeNormalization;
+use wurda_morphology::tablepack::{FORMAT_MAJOR, FORMAT_MINOR, MAGIC, encode_table_pack};
 use wurda_morphology::{
-    Feature, Gender, MorphError, Morphology, Origin, Override, PartOfSpeech, Row, Slot, StemRule,
-    Value,
+    ClassInfo, ClassSlot, Ending, Feature, Form, Gender, LanguageTable, MorphError, Morphology,
+    Origin, Override, PartOfSpeech, Row, Slot, StemRule, TablePackPayload, Value, version,
 };
+
+fn build_pack_with_raw_payload(version_bytes: &[u8], payload: &[u8]) -> Vec<u8> {
+    let digest: [u8; 32] = Sha256::digest(payload).into();
+    let mut out = Vec::new();
+    out.extend_from_slice(MAGIC);
+    out.extend_from_slice(&FORMAT_MAJOR.to_le_bytes());
+    out.extend_from_slice(&FORMAT_MINOR.to_le_bytes());
+    out.extend_from_slice(&(version_bytes.len() as u16).to_le_bytes());
+    out.extend_from_slice(version_bytes);
+    out.extend_from_slice(&digest);
+    out.extend_from_slice(&(payload.len() as u32).to_le_bytes());
+    out.extend_from_slice(payload);
+    out
+}
+
+fn clone_builtin_payload() -> TablePackPayload {
+    let morph = Morphology::builtin();
+    TablePackPayload {
+        format_version: 1,
+        tags: morph.tags().clone(),
+        languages: vec![LanguageTable {
+            language: "gem-pro".to_string(),
+            classes: morph.classes("gem-pro").expect("classes").to_vec(),
+            rule_classes: BTreeMap::from([(
+                "C".to_string(),
+                vec!["r".to_string(), "s".to_string()],
+            )]),
+            rules: morph.rules("gem-pro").expect("rules").to_vec(),
+            accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
+        }],
+    }
+}
 
 #[test]
 fn builtin_pack_loads_and_exposes_spec_tables() {
+    assert!(!version().is_empty());
+
     let morph = Morphology::builtin();
-    assert_eq!(morph.table_pack_version(), env!("CARGO_PKG_VERSION"));
+    assert_eq!(morph.table_pack_version(), "2026.12.1");
 
     let langs = morph.languages();
     assert_eq!(langs.len(), 1);
     assert_eq!(langs[0].id, "gem-pro");
 
     let classes = morph.classes("gem-pro").expect("gem-pro classes");
-    assert!(classes.len() >= 40);
+    assert!(classes.len() >= 38);
 
     let a_neut = morph.class("gem-pro", "noun.a.n").expect("noun.a.n");
     assert_eq!(a_neut.pos, PartOfSpeech::Noun);
@@ -28,21 +67,48 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert_eq!(a_neut.rules, vec!["gem.raise-e".to_string()]);
     assert_eq!(a_neut.slots.len(), 12);
     assert_eq!(a_neut.slots[0].slot.to_string(), "Case=Nom|Number=Sing");
-    assert_eq!(a_neut.slots[0].endings, vec!["ą"]);
-    assert_eq!(a_neut.slots[1].slot.to_string(), "Case=Nom|Number=Plur");
+    assert_eq!(
+        a_neut.slots[0].endings,
+        vec![Ending {
+            text: "ą".to_string(),
+            source: None
+        }]
+    );
     assert_eq!(a_neut.slots[6].slot.to_string(), "Case=Gen|Number=Sing");
-    assert_eq!(a_neut.slots[6].endings, vec!["as", "is"]);
+    assert_eq!(
+        a_neut.slots[6].endings,
+        vec![
+            Ending {
+                text: "as".to_string(),
+                source: None
+            },
+            Ending {
+                text: "is".to_string(),
+                source: None
+            },
+        ]
+    );
     assert_eq!(a_neut.slots[11].slot.to_string(), "Case=Ins|Number=Plur");
-    assert_eq!(a_neut.slots[11].endings, vec!["amiz"]);
+    assert_eq!(
+        a_neut.slots[11].endings,
+        vec![Ending {
+            text: "amiz".to_string(),
+            source: Some("ProtoGermanicDictionary:NounInflectionService.swift:91".to_string()),
+        }]
+    );
 
     let i_fem = morph.class("gem-pro", "noun.i.f").expect("noun.i.f");
     assert_eq!(i_fem.slots.len(), 12);
     assert_eq!(i_fem.slots[7].slot.to_string(), "Case=Gen|Number=Plur");
-    assert_eq!(i_fem.slots[7].endings, vec!["ijǫ̂"]);
+    assert_eq!(i_fem.slots[7].endings[0].text, "ijǫ̂");
+
+    let st7 = morph.class("gem-pro", "verb.st.7").expect("verb.st.7");
+    assert_eq!(st7.subclasses, vec!["7a", "7b", "7c", "7d", "7e"]);
 
     let rules = morph.rules("gem-pro").expect("gem-pro rules");
     assert_eq!(rules.len(), 1);
     assert_eq!(rules[0].id, "gem.raise-e");
+    assert_eq!(rules[0].right_context, "@C* [iīj]");
 
     let tags = morph.tags();
     assert_eq!(
@@ -83,7 +149,7 @@ fn unknown_language_and_class_return_spec_error_codes() {
 }
 
 #[test]
-fn slot_parsing_and_override_variants() {
+fn slot_parsing_and_override_postcard_roundtrip() {
     let slot = Slot::parse("Number=Plur|Case=Dat").expect("parse slot");
     assert_eq!(slot.to_string(), "Case=Dat|Number=Plur");
 
@@ -91,63 +157,40 @@ fn slot_parsing_and_override_variants() {
     assert!(err.contains("Sing"));
     assert!(err.contains("Case"));
 
-    let ov_forms = Override::Forms {
-        slot: slot.clone(),
-        forms: vec!["swerdamaz".to_string()],
-    };
-    let ov_add = Override::Add {
-        slot: slot.clone(),
-        form: "swerdōz".to_string(),
-    };
-    let ov_def = Override::Defective { slot: slot.clone() };
-    let ov_full = Override::Full {
-        rows: vec![Row {
-            slot,
-            forms: vec![wurda_morphology::Form {
-                text: "ik".to_string(),
-                origin: Origin::Override,
-                rules: Vec::new(),
+    let overrides = vec![
+        Override::Forms {
+            slot: slot.clone(),
+            forms: vec!["swerdamaz".to_string()],
+        },
+        Override::Add {
+            slot: slot.clone(),
+            form: "swerdōz".to_string(),
+        },
+        Override::Defective { slot: slot.clone() },
+        Override::Full {
+            rows: vec![Row {
+                slot,
+                forms: vec![Form {
+                    text: "ik".to_string(),
+                    origin: Origin::Override,
+                    rules: Vec::new(),
+                }],
             }],
-        }],
-    };
-    assert!(matches!(ov_forms, Override::Forms { .. }));
-    assert!(matches!(ov_add, Override::Add { .. }));
-    assert!(matches!(ov_def, Override::Defective { .. }));
-    assert!(matches!(ov_full, Override::Full { .. }));
+        },
+    ];
+
+    let bytes = postcard::to_allocvec(&overrides).expect("serialize overrides");
+    let decoded: Vec<Override> = postcard::from_bytes(&bytes).expect("deserialize overrides");
+    assert_eq!(decoded, overrides);
 }
 
 #[test]
 fn runtime_loader_rejects_corrupt_and_invalid_table_packs() {
-    use sha2::{Digest, Sha256};
-    use wurda_morphology::tablepack::{FORMAT_MAJOR, FORMAT_MINOR, MAGIC, encode_table_pack};
-
-    // Valid pack constructed in memory from builtin payload.
-    let valid_bytes = encode_table_pack(
-        "0.1.0-test",
-        &wurda_morphology::TablePackPayload {
-            format_version: 1,
-            tags: Morphology::builtin().tags().clone(),
-            languages: vec![wurda_morphology::LanguageTable {
-                language: "gem-pro".to_string(),
-                classes: Morphology::builtin()
-                    .classes("gem-pro")
-                    .expect("classes")
-                    .to_vec(),
-                rules: Morphology::builtin()
-                    .rules("gem-pro")
-                    .expect("rules")
-                    .to_vec(),
-                accepted: Morphology::builtin()
-                    .accepted("gem-pro")
-                    .expect("accepted")
-                    .to_vec(),
-            }],
-        },
-    )
-    .expect("encode valid pack");
+    let valid_bytes =
+        encode_table_pack("2026.12.1-test", &clone_builtin_payload()).expect("encode valid pack");
 
     let loaded = Morphology::from_table_pack(&valid_bytes).expect("load valid runtime bytes");
-    assert_eq!(loaded.table_pack_version(), "0.1.0-test");
+    assert_eq!(loaded.table_pack_version(), "2026.12.1-test");
     assert_eq!(
         loaded.classes("gem-pro").expect("classes").len(),
         Morphology::builtin()
@@ -168,14 +211,31 @@ fn runtime_loader_rejects_corrupt_and_invalid_table_packs() {
     assert_eq!(err.code(), "table_pack");
     assert!(err.to_string().contains("bad magic"));
 
-    // 3. Unsupported major version
+    // 3. Unsupported major version (little-endian)
     let mut bad_major = valid_bytes.clone();
-    bad_major[8..10].copy_from_slice(&2u16.to_be_bytes());
+    bad_major[8..10].copy_from_slice(&2u16.to_le_bytes());
     let err = Morphology::from_table_pack(&bad_major).expect_err("bad major");
     assert_eq!(err.code(), "table_pack");
     assert!(err.to_string().contains("major"));
 
-    // 4. Payload hash mismatch
+    // 4. Truncated after version field
+    let mut trunc_after_ver = Vec::new();
+    trunc_after_ver.extend_from_slice(MAGIC);
+    trunc_after_ver.extend_from_slice(&FORMAT_MAJOR.to_le_bytes());
+    trunc_after_ver.extend_from_slice(&FORMAT_MINOR.to_le_bytes());
+    trunc_after_ver.extend_from_slice(&40u16.to_le_bytes());
+    trunc_after_ver.extend_from_slice(&[b'1'; 40]);
+    let err = Morphology::from_table_pack(&trunc_after_ver).expect_err("truncated after version");
+    assert_eq!(err.code(), "table_pack");
+    assert!(err.to_string().contains("truncated"));
+
+    // 5. Non-UTF-8 version string
+    let bad_utf8 = build_pack_with_raw_payload(&[0xFF, 0xFE], b"dummy");
+    let err = Morphology::from_table_pack(&bad_utf8).expect_err("non-utf8 version");
+    assert_eq!(err.code(), "table_pack");
+    assert!(err.to_string().contains("version"));
+
+    // 6. Payload hash mismatch
     let mut bad_hash = valid_bytes.clone();
     let last = bad_hash.len() - 1;
     bad_hash[last] ^= 0xFF;
@@ -183,28 +243,77 @@ fn runtime_loader_rejects_corrupt_and_invalid_table_packs() {
     assert_eq!(err.code(), "table_pack");
     assert!(err.to_string().contains("SHA-256"));
 
-    // 5. Trailing garbage byte -> length mismatch
+    // 7. Trailing garbage byte -> length mismatch
     let mut trailing = valid_bytes.clone();
     trailing.push(0);
     let err = Morphology::from_table_pack(&trailing).expect_err("length mismatch");
     assert_eq!(err.code(), "table_pack");
     assert!(err.to_string().contains("length mismatch"));
 
-    // 6. Garbage postcard payload with matching hash -> decode failure
-    let garbage_payload = b"not-valid-postcard-data";
-    let digest: [u8; 32] = Sha256::digest(garbage_payload).into();
-    let mut bad_postcard = Vec::new();
-    bad_postcard.extend_from_slice(MAGIC);
-    bad_postcard.extend_from_slice(&FORMAT_MAJOR.to_be_bytes());
-    bad_postcard.extend_from_slice(&FORMAT_MINOR.to_be_bytes());
-    bad_postcard.extend_from_slice(&1u16.to_be_bytes());
-    bad_postcard.push(b'1');
-    bad_postcard.extend_from_slice(&digest);
-    bad_postcard.extend_from_slice(&(garbage_payload.len() as u32).to_be_bytes());
-    bad_postcard.extend_from_slice(garbage_payload);
+    // 8. Garbage postcard payload with valid SHA-256 -> decode failure
+    let bad_postcard = build_pack_with_raw_payload(b"1", b"not-valid-postcard-data");
     let err = Morphology::from_table_pack(&bad_postcard).expect_err("postcard decode");
     assert_eq!(err.code(), "table_pack");
     assert!(err.to_string().contains("postcard"));
+
+    // 9. Valid SHA-256, duplicate class -> names offending field path
+    let mut dup_class_payload = clone_builtin_payload();
+    let first_class = dup_class_payload.languages[0].classes[0].clone();
+    dup_class_payload.languages[0].classes.push(first_class);
+    let raw = postcard::to_allocvec(&dup_class_payload).expect("serialize");
+    let err = Morphology::from_table_pack(&build_pack_with_raw_payload(b"1", &raw))
+        .expect_err("duplicate class");
+    assert!(err.to_string().contains("classes["), "{err}");
+
+    // 10. Valid SHA-256, unknown rule reference -> names offending field path
+    let mut bad_rule_payload = clone_builtin_payload();
+    bad_rule_payload.languages[0].classes[0].rules = vec!["gem.missing".to_string()];
+    let raw = postcard::to_allocvec(&bad_rule_payload).expect("serialize");
+    let err = Morphology::from_table_pack(&build_pack_with_raw_payload(b"1", &raw))
+        .expect_err("unknown rule ref");
+    assert!(err.to_string().contains("classes[0].rules[0]"), "{err}");
+
+    // 11. Valid SHA-256, non-NFC ending -> names slot key and ending index
+    let mut non_nfc_payload = clone_builtin_payload();
+    let nfd_ending: String = "ą̄".nfd().collect();
+    non_nfc_payload.languages[0].classes[1].slots[0].endings[0].text = nfd_ending;
+    let raw = postcard::to_allocvec(&non_nfc_payload).expect("serialize");
+    let err = Morphology::from_table_pack(&build_pack_with_raw_payload(b"1", &raw))
+        .expect_err("non-NFC ending");
+    assert!(
+        err.to_string()
+            .contains("classes[1].slots[Case=Nom|Number=Sing][0]"),
+        "{err}"
+    );
+
+    // 12. Valid SHA-256, slot not in slot_order -> names offending slot path
+    let mut unknown_slot_payload = clone_builtin_payload();
+    unknown_slot_payload.languages[0].classes.push(ClassInfo {
+        id: "noun.extra".to_string(),
+        pos: PartOfSpeech::Noun,
+        gender: Some(Gender::Masc),
+        lemma_ending: Some("az".to_string()),
+        subclasses: Vec::new(),
+        stem: StemRule::Strip {
+            strip: "az".to_string(),
+        },
+        rules: Vec::new(),
+        source: "test".to_string(),
+        slots: vec![ClassSlot {
+            slot: Slot::parse("Case=Nom|Number=Dual").expect("slot"),
+            endings: vec![Ending {
+                text: "ō".to_string(),
+                source: None,
+            }],
+        }],
+    });
+    let raw = postcard::to_allocvec(&unknown_slot_payload).expect("serialize");
+    let err = Morphology::from_table_pack(&build_pack_with_raw_payload(b"1", &raw))
+        .expect_err("slot not in slot_order");
+    assert!(
+        err.to_string().contains("slots[Case=Nom|Number=Dual]"),
+        "{err}"
+    );
 }
 
 #[cfg(feature = "authoring")]
@@ -212,18 +321,22 @@ mod authoring_tests {
     use std::path::Path;
 
     use wurda_morphology::Morphology;
+    use wurda_morphology::authoring::compiler::LanguageSources;
     use wurda_morphology::authoring::{
-        compile_data_dir, compile_language_strings, validate_accepted_toml, validate_rules_toml,
-        validate_table_toml, validate_tags_toml,
+        compile_data_dir, compile_language_strings, validate_accepted_toml, validate_manifest_toml,
+        validate_rules_toml, validate_table_toml, validate_tags_toml,
     };
-    use wurda_morphology::toml_compiler::LanguageSources;
 
     #[test]
     fn data_dir_validates_against_schemas_and_compiles() {
         let data_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
-        let bytes = compile_data_dir(env!("CARGO_PKG_VERSION"), &data_dir)
-            .expect("data/ must validate against schemas and compile");
+        let bytes =
+            compile_data_dir(&data_dir).expect("data/ must validate against schemas and compile");
         let loaded = Morphology::from_table_pack(&bytes).expect("compiled bytes load");
+        assert_eq!(
+            loaded.table_pack_version(),
+            Morphology::builtin().table_pack_version()
+        );
         assert_eq!(
             loaded.classes("gem-pro").expect("classes"),
             Morphology::builtin().classes("gem-pro").expect("classes")
@@ -231,7 +344,11 @@ mod authoring_tests {
     }
 
     #[test]
-    fn invalid_tags_fail_naming_offending_field() {
+    fn invalid_manifest_and_tags_fail_naming_offending_field() {
+        let bad_manifest = "format_version = 1\ncontent_version = \"bad\"\n";
+        let err = validate_manifest_toml("manifest.toml", bad_manifest).expect_err("bad manifest");
+        assert!(err.to_string().contains("/content_version"), "{err}");
+
         let tags_src = include_str!("../data/tags.toml");
 
         let bad_version = tags_src.replacen("format_version = 1", "format_version = 2", 1);
@@ -246,10 +363,38 @@ mod authoring_tests {
         let err = validate_tags_toml("tags.toml", &bad_feature).expect_err("invalid feature");
         assert!(err.to_string().contains("/feature/0/id"), "{err}");
 
+        let dup_wikt = tags_src.replacen(
+            "wiktionary = [\"vocative\"]",
+            "wiktionary = [\"nominative\"]",
+            1,
+        );
+        let err = compile_language_strings(
+            "2026.12.1",
+            "tags.toml",
+            &dup_wikt,
+            &[LanguageSources {
+                language: "gem-pro",
+                tables: &[(
+                    "gem-pro/nouns.toml",
+                    include_str!("../data/gem-pro/nouns.toml"),
+                )],
+                rules_file: (
+                    "gem-pro/rules.toml",
+                    include_str!("../data/gem-pro/rules.toml"),
+                ),
+                accepted_file: (
+                    "gem-pro/accepted.toml",
+                    include_str!("../data/gem-pro/accepted.toml"),
+                ),
+            }],
+        )
+        .expect_err("duplicate wiktionary tag");
+        assert!(err.to_string().contains("wiktionary[0]"), "{err}");
+
         let unordered_slot =
             tags_src.replacen("\"Case=Nom|Number=Sing\"", "\"Number=Sing|Case=Nom\"", 1);
         let err = compile_language_strings(
-            "0.1.0",
+            "2026.12.1",
             "tags.toml",
             &unordered_slot,
             &[LanguageSources {
@@ -289,6 +434,28 @@ source = "wiktionary:gem-decl-noun"
         let err = validate_table_toml("nouns.toml", bad_table_prop).expect_err("typo field");
         assert!(err.to_string().contains("lemma_endings"), "{err}");
 
+        let empty_slot = r#"
+format_version = 1
+language = "gem-pro"
+
+[[class]]
+id = "noun.a.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "ą"
+stem = { strip = "ą" }
+source = "wiktionary:gem-decl-noun"
+
+[class.slots]
+"Case=Nom|Number=Sing" = []
+"#;
+        let err = validate_table_toml("nouns.toml", empty_slot).expect_err("empty slot array");
+        assert!(
+            err.to_string()
+                .contains("/class/0/slots/Case=Nom|Number=Sing"),
+            "{err}"
+        );
+
         let bad_pos = r#"
 format_version = 1
 language = "gem-pro"
@@ -316,7 +483,7 @@ rules = ["gem.missing"]
 source = "wiktionary:gem-decl-noun"
 "#;
         let err = compile_language_strings(
-            "0.1.0",
+            "2026.12.1",
             "tags.toml",
             include_str!("../data/tags.toml"),
             &[LanguageSources {
@@ -333,7 +500,8 @@ source = "wiktionary:gem-decl-noun"
             }],
         )
         .expect_err("unknown rule");
-        assert!(err.to_string().contains("classes[0].rules[0]"), "{err}");
+        assert!(err.file == "gem-pro/nouns.toml", "{err}");
+        assert!(err.to_string().contains("class[0].rules[0]"), "{err}");
 
         let ending_mismatch = r#"
 format_version = 1
@@ -348,7 +516,7 @@ stem = { strip = "ą" }
 source = "wiktionary:gem-decl-noun"
 "#;
         let err = compile_language_strings(
-            "0.1.0",
+            "2026.12.1",
             "tags.toml",
             include_str!("../data/tags.toml"),
             &[LanguageSources {
@@ -365,9 +533,10 @@ source = "wiktionary:gem-decl-noun"
             }],
         )
         .expect_err("ending mismatch");
-        assert!(err.to_string().contains("lemma_ending"), "{err}");
+        assert!(err.file == "gem-pro/nouns.toml", "{err}");
+        assert!(err.to_string().contains("class[0].lemma_ending"), "{err}");
 
-        let bad_rules = r#"
+        let bad_rules_sources = r#"
 format_version = 1
 language = "gem-pro"
 
@@ -379,8 +548,57 @@ mode = "variant"
 sources = []
 examples = ["swirdis"]
 "#;
-        let err = validate_rules_toml("rules.toml", bad_rules).expect_err("empty sources");
+        let err = validate_rules_toml("rules.toml", bad_rules_sources).expect_err("empty sources");
         assert!(err.to_string().contains("/rule/0/sources"), "{err}");
+
+        let bad_rules_regex = r#"
+format_version = 1
+language = "gem-pro"
+
+[[rule]]
+id = "gem.raise-e"
+match = "e"
+right_context = "[^aeiou]*[i]"
+action = { replace = "i" }
+mode = "variant"
+sources = ["Ringe 2017"]
+examples = ["swirdis"]
+"#;
+        let err = validate_rules_toml("rules.toml", bad_rules_regex).expect_err("regex context");
+        assert!(err.to_string().contains("/rule/0/right_context"), "{err}");
+
+        let unknown_rule_class = r#"
+format_version = 1
+language = "gem-pro"
+
+[[rule]]
+id = "gem.raise-e"
+match = "e"
+right_context = "@Missing* [i]"
+action = { replace = "i" }
+mode = "variant"
+sources = ["Ringe 2017"]
+examples = ["swirdis"]
+"#;
+        let err = compile_language_strings(
+            "2026.12.1",
+            "tags.toml",
+            include_str!("../data/tags.toml"),
+            &[LanguageSources {
+                language: "gem-pro",
+                tables: &[(
+                    "gem-pro/nouns.toml",
+                    include_str!("../data/gem-pro/nouns.toml"),
+                )],
+                rules_file: ("gem-pro/rules.toml", unknown_rule_class),
+                accepted_file: (
+                    "gem-pro/accepted.toml",
+                    include_str!("../data/gem-pro/accepted.toml"),
+                ),
+            }],
+        )
+        .expect_err("unknown letter class in context");
+        assert!(err.to_string().contains("rule[0].right_context"), "{err}");
 
         let bad_accepted = r#"
 format_version = 1

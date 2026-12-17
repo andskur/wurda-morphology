@@ -1,3 +1,5 @@
+//! Universal Dependencies feature tag set, Wurda `Strength` extension, and slot display orders.
+
 use core::fmt;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -6,15 +8,25 @@ use serde::{Deserialize, Serialize};
 /// Morphological feature name in canonical Universal Dependencies alphabetical order.
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Feature {
+    /// Grammatical case.
     Case,
+    /// Comparison degree.
     Degree,
+    /// Grammatical gender.
     Gender,
+    /// Verbal mood.
     Mood,
+    /// Grammatical number.
     Number,
+    /// Grammatical person.
     Person,
+    /// Germanic adjective declension strength (Wurda extension).
     Strength,
+    /// Verbal tense.
     Tense,
+    /// Verb form (finite, infinitive, participle).
     VerbForm,
+    /// Verbal voice.
     Voice,
 }
 
@@ -67,8 +79,11 @@ impl fmt::Display for Feature {
 /// Grammatical gender for nominals and adjectives.
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Gender {
+    /// Masculine gender.
     Masc,
+    /// Feminine gender.
     Fem,
+    /// Neuter gender.
     Neut,
 }
 
@@ -102,35 +117,65 @@ impl fmt::Display for Gender {
 /// Morphological feature value.
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Value {
+    /// Nominative case.
     Nom,
+    /// Vocative case.
     Voc,
+    /// Accusative case.
     Acc,
+    /// Genitive case.
     Gen,
+    /// Dative case.
     Dat,
+    /// Instrumental case.
     Ins,
+    /// Positive degree.
     Pos,
+    /// Comparative degree.
     Cmp,
+    /// Superlative degree.
     Sup,
+    /// Masculine gender.
     Masc,
+    /// Feminine gender.
     Fem,
+    /// Neuter gender.
     Neut,
+    /// Indicative mood.
     Ind,
+    /// Subjunctive mood.
     Sub,
+    /// Imperative mood.
     Imp,
+    /// Singular number.
     Sing,
+    /// Dual number.
     Dual,
+    /// Plural number.
     Plur,
+    /// First person (`1`).
     First,
+    /// Second person (`2`).
     Second,
+    /// Third person (`3`).
     Third,
+    /// Strong adjective declension.
     Strong,
+    /// Weak adjective declension.
     Weak,
+    /// Present tense.
     Pres,
+    /// Past tense.
     Past,
+    /// Finite verb form.
     Fin,
+    /// Infinitive verb form.
     Inf,
+    /// Participial verb form.
     Part,
+    /// Active voice.
     Act,
+    /// Passive voice.
     Pass,
 }
 
@@ -247,9 +292,13 @@ impl From<Gender> for Value {
 /// Part of speech supported by paradigm tables.
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum PartOfSpeech {
+    /// Noun.
     Noun,
+    /// Adjective.
     Adj,
+    /// Verb.
     Verb,
+    /// Pronoun or determiner.
     Pron,
 }
 
@@ -285,6 +334,7 @@ impl fmt::Display for PartOfSpeech {
 /// Inflectional slot represented as an ordered list of `(Feature, Value)` pairs.
 #[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub struct Slot {
+    /// Ordered feature-value pairs displayed as `Feature=Value|...`.
     pub features: Vec<(Feature, Value)>,
 }
 
@@ -377,24 +427,35 @@ impl fmt::Display for Slot {
 /// Definition of a feature value and its Wiktionary tag aliases.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct ValueDef {
+    /// Canonical feature value.
     pub id: Value,
+    /// True when the value is implied structurally rather than emitted as a Wiktionary tag.
+    pub implied: bool,
+    /// One-to-one Wiktionary form tag strings mapped to this value.
     pub wiktionary: Vec<String>,
 }
 
 /// Definition of a morphological feature in `tags.toml`.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct FeatureDef {
+    /// Canonical feature name.
     pub id: Feature,
+    /// True for Wurda-local features outside standard Universal Dependencies.
     pub local: bool,
+    /// Allowed values for this feature.
     pub values: Vec<ValueDef>,
 }
 
 /// Compiled tag set loaded from `tags.toml`.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct TagSet {
+    /// Schema format version (`1`).
     pub format_version: u16,
+    /// Wiktionary metadata or annotation tags ignored during slot comparison.
     pub ignored_wiktionary_tags: Vec<String>,
+    /// Declared morphological features and values.
     pub features: Vec<FeatureDef>,
+    /// Fixed slot display order per part of speech.
     pub slot_order: BTreeMap<PartOfSpeech, Vec<Slot>>,
 }
 
@@ -413,7 +474,11 @@ impl TagSet {
                 "at least one feature must be defined".to_string(),
             ));
         }
+
         let mut seen_features = BTreeSet::new();
+        let mut seen_wikt_tags = BTreeSet::new();
+        let mut declared: BTreeMap<Feature, BTreeSet<Value>> = BTreeMap::new();
+
         for (fi, feat) in self.features.iter().enumerate() {
             if !seen_features.insert(feat.id) {
                 return Err((
@@ -439,14 +504,31 @@ impl TagSet {
                         format!("duplicate value '{}'", val.id.as_str()),
                     ));
                 }
-                if val.wiktionary.is_empty() {
+                if !val.implied && val.wiktionary.is_empty() {
                     return Err((
                         format!("{prefix}.feature[{fi}].value[{vi}].wiktionary"),
-                        "wiktionary mapping list must not be empty".to_string(),
+                        "wiktionary mapping list must not be empty unless implied = true"
+                            .to_string(),
                     ));
                 }
+                for (wi, wikt) in val.wiktionary.iter().enumerate() {
+                    if wikt.is_empty() {
+                        return Err((
+                            format!("{prefix}.feature[{fi}].value[{vi}].wiktionary[{wi}]"),
+                            "wiktionary tag must not be empty".to_string(),
+                        ));
+                    }
+                    if !seen_wikt_tags.insert(wikt.as_str()) {
+                        return Err((
+                            format!("{prefix}.feature[{fi}].value[{vi}].wiktionary[{wi}]"),
+                            format!("duplicate wiktionary tag mapping '{wikt}'"),
+                        ));
+                    }
+                }
             }
+            declared.insert(feat.id, seen_vals);
         }
+
         for (pos, slots) in &self.slot_order {
             if slots.is_empty() {
                 return Err((
@@ -456,14 +538,35 @@ impl TagSet {
             }
             let mut seen_slots = BTreeSet::new();
             for (si, slot) in slots.iter().enumerate() {
+                let path = format!("{prefix}.slot_order.{}[{si}]", pos.as_str());
                 if let Err(msg) = slot.validate() {
-                    return Err((format!("{prefix}.slot_order.{}[{si}]", pos.as_str()), msg));
+                    return Err((path, msg));
+                }
+                for &(feat, val) in &slot.features {
+                    let Some(vals) = declared.get(&feat) else {
+                        return Err((
+                            path,
+                            format!(
+                                "slot '{}' references undeclared feature '{}'",
+                                slot,
+                                feat.as_str()
+                            ),
+                        ));
+                    };
+                    if !vals.contains(&val) {
+                        return Err((
+                            path,
+                            format!(
+                                "slot '{}' references undeclared value '{}' for feature '{}'",
+                                slot,
+                                val.as_str(),
+                                feat.as_str()
+                            ),
+                        ));
+                    }
                 }
                 if !seen_slots.insert(slot) {
-                    return Err((
-                        format!("{prefix}.slot_order.{}[{si}]", pos.as_str()),
-                        format!("duplicate slot '{slot}'"),
-                    ));
+                    return Err((path, format!("duplicate slot '{slot}'")));
                 }
             }
         }

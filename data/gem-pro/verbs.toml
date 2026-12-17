@@ -5,35 +5,30 @@ language = "gem-pro"
 id = "verb.st.1"
 pos = "VERB"
 stem = { principal_parts = 4 }
-rules = ["gem.raise-e"]
 source = "wiktionary:gem-conj-st"
 
 [[class]]
 id = "verb.st.2"
 pos = "VERB"
 stem = { principal_parts = 4 }
-rules = ["gem.raise-e"]
 source = "wiktionary:gem-conj-st"
 
 [[class]]
 id = "verb.st.3"
 pos = "VERB"
 stem = { principal_parts = 4 }
-rules = ["gem.raise-e"]
 source = "wiktionary:gem-conj-st"
 
 [[class]]
 id = "verb.st.4"
 pos = "VERB"
 stem = { principal_parts = 4 }
-rules = ["gem.raise-e"]
 source = "wiktionary:gem-conj-st"
 
 [[class]]
 id = "verb.st.5"
 pos = "VERB"
 stem = { principal_parts = 4 }
-rules = ["gem.raise-e"]
 source = "wiktionary:gem-conj-st"
 
 [[class]]
@@ -45,36 +40,7 @@ source = "wiktionary:gem-conj-st"
 [[class]]
 id = "verb.st.7"
 pos = "VERB"
-stem = { principal_parts = 4 }
-source = "wiktionary:gem-conj-st"
-
-[[class]]
-id = "verb.st.7a"
-pos = "VERB"
-stem = { principal_parts = 4 }
-source = "wiktionary:gem-conj-st"
-
-[[class]]
-id = "verb.st.7b"
-pos = "VERB"
-stem = { principal_parts = 4 }
-source = "wiktionary:gem-conj-st"
-
-[[class]]
-id = "verb.st.7c"
-pos = "VERB"
-stem = { principal_parts = 4 }
-source = "wiktionary:gem-conj-st"
-
-[[class]]
-id = "verb.st.7d"
-pos = "VERB"
-stem = { principal_parts = 4 }
-source = "wiktionary:gem-conj-st"
-
-[[class]]
-id = "verb.st.7e"
-pos = "VERB"
+subclasses = ["7a", "7b", "7c", "7d", "7e"]
 stem = { principal_parts = 4 }
 source = "wiktionary:gem-conj-st"
 
@@ -104,13 +70,6 @@ stem = { strip = "janą" }
 source = "wiktionary:gem-conj-wk1"
 
 [[class]]
-id = "verb.wk.1-j"
-pos = "VERB"
-lemma_ending = "janą"
-stem = { strip = "janą" }
-source = "wiktionary:gem-conj-wk1-j"
-
-[[class]]
 id = "verb.wk.2"
 pos = "VERB"
 lemma_ending = "ōną"
@@ -125,25 +84,11 @@ stem = { strip = "ēną" }
 source = "wiktionary:gem-conj-wk3"
 
 [[class]]
-id = "verb.wk.3-j"
-pos = "VERB"
-lemma_ending = "janą"
-stem = { strip = "janą" }
-source = "wiktionary:gem-conj-wk3-j"
-
-[[class]]
 id = "verb.wk.4"
 pos = "VERB"
 lemma_ending = "ną"
 stem = { strip = "ną" }
 source = "wiktionary:gem-conj-wk4"
-
-[[class]]
-id = "verb.wk.nosuff"
-pos = "VERB"
-lemma_ending = "aną"
-stem = { strip = "aną" }
-source = "wiktionary:gem-conj-wk-nosuff"
 
 [[class]]
 id = "verb.pp"

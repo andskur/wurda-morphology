@@ -5,6 +5,12 @@ use std::fs;
 use std::path::PathBuf;
 
 #[allow(dead_code)]
+#[path = "src/authoring/compiler.rs"]
+mod authoring_compiler;
+#[allow(dead_code)]
+#[path = "src/authoring/data_dir.rs"]
+mod data_dir;
+#[allow(dead_code)]
 #[path = "src/error.rs"]
 mod error;
 #[allow(dead_code)]
@@ -19,99 +25,54 @@ mod tables;
 #[allow(dead_code)]
 #[path = "src/tags.rs"]
 mod tags;
-#[path = "src/toml_compiler.rs"]
-mod toml_compiler;
 
-use toml_compiler::{LanguageSources, compile_sources};
-
-const TABLE_FILES: &[&str] = &[
-    "nouns.toml",
-    "adjectives.toml",
-    "verbs.toml",
-    "pronouns.toml",
-];
+use authoring_compiler::{compile_sources, parse_manifest};
+use data_dir::read_data_dir;
+use tablepack::decode_table_pack;
 
 fn main() {
-    println!("cargo:rerun-if-changed=data");
+    for path in [
+        "build.rs",
+        "data",
+        "schemas",
+        "src/error.rs",
+        "src/rules.rs",
+        "src/tablepack.rs",
+        "src/tables.rs",
+        "src/tags.rs",
+        "src/authoring/compiler.rs",
+        "src/authoring/data_dir.rs",
+    ] {
+        println!("cargo:rerun-if-changed={path}");
+    }
 
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
-    let data_dir = manifest_dir.join("data");
-    let tags_src = fs::read_to_string(data_dir.join("tags.toml")).expect("read data/tags.toml");
-
-    let mut lang_dirs = Vec::new();
-    for entry in fs::read_dir(&data_dir).expect("read data/") {
-        let entry = entry.expect("dir entry");
-        let path = entry.path();
-        if path.is_dir()
-            && let Some(name) = path.file_name().and_then(|n| n.to_str())
-        {
-            lang_dirs.push((name.to_string(), path));
-        }
-    }
-    lang_dirs.sort_by(|a, b| a.0.cmp(&b.0));
-
-    struct OwnedLang {
-        name: String,
-        tables: Vec<(String, String)>,
-        rules: (String, String),
-        accepted: (String, String),
-    }
-
-    let mut owned = Vec::with_capacity(lang_dirs.len());
-    for (lang, dir) in lang_dirs {
-        let mut tables = Vec::new();
-        for &table_name in TABLE_FILES {
-            let p = dir.join(table_name);
-            if p.exists() {
-                tables.push((
-                    format!("{lang}/{table_name}"),
-                    fs::read_to_string(&p).expect("read table TOML"),
-                ));
-            }
-        }
-        let rules = (
-            format!("{lang}/rules.toml"),
-            fs::read_to_string(dir.join("rules.toml")).expect("read rules.toml"),
-        );
-        let accepted = (
-            format!("{lang}/accepted.toml"),
-            fs::read_to_string(dir.join("accepted.toml")).expect("read accepted.toml"),
-        );
-        owned.push(OwnedLang {
-            name: lang,
-            tables,
-            rules,
-            accepted,
-        });
-    }
-
-    let table_refs: Vec<Vec<(&str, &str)>> = owned
-        .iter()
-        .map(|o| {
-            o.tables
-                .iter()
-                .map(|(f, s)| (f.as_str(), s.as_str()))
-                .collect()
-        })
-        .collect();
-
-    let sources: Vec<LanguageSources<'_>> = owned
-        .iter()
-        .zip(table_refs.iter())
-        .map(|(o, t)| LanguageSources {
-            language: o.name.as_str(),
-            tables: t.as_slice(),
-            rules_file: (o.rules.0.as_str(), o.rules.1.as_str()),
-            accepted_file: (o.accepted.0.as_str(), o.accepted.1.as_str()),
-        })
-        .collect();
-
-    let version = env::var("CARGO_PKG_VERSION").expect("CARGO_PKG_VERSION");
-    let bytes = compile_sources(&version, "tags.toml", &tags_src, &sources).unwrap_or_else(|err| {
+    let contents = read_data_dir(&manifest_dir.join("data")).unwrap_or_else(|err| {
         panic!(
-            "failed to compile builtin table pack at {} (`{}`): {}",
+            "failed to read data/ at {} (`{}`): {}",
             err.file, err.field, err.message
         )
+    });
+    let version = parse_manifest("manifest.toml", &contents.manifest).unwrap_or_else(|err| {
+        panic!(
+            "failed to parse {} (`{}`): {}",
+            err.file, err.field, err.message
+        )
+    });
+    let table_refs = contents.table_refs();
+    let sources = contents.as_sources(&table_refs);
+
+    let bytes =
+        compile_sources(&version, "tags.toml", &contents.tags, &sources).unwrap_or_else(|err| {
+            panic!(
+                "failed to compile builtin table pack at {} (`{}`): {}",
+                err.file, err.field, err.message
+            )
+        });
+
+    // Verify round-trip decoding at build time so Morphology::builtin() cannot fail at runtime.
+    decode_table_pack(&bytes).unwrap_or_else(|err| {
+        panic!("compiled builtin table pack failed self-check: {err}");
     });
 
     let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));

@@ -1,5 +1,8 @@
 format_version = 1
 
+# table-tags (5381), class (5215), and inflection-template (4853) are metadata rows per docs/spec.md.
+# alternative (657), canonical (20), and error-unrecognized-form (5) are non-slot tags observed in the
+# 2026-10-01 Kaikki Proto-Germanic extract (see docs/class-census.md).
 ignored_wiktionary_tags = [
   "table-tags",
   "class",
@@ -145,9 +148,11 @@ wiktionary = ["past"]
 id = "VerbForm"
 local = false
 
+# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki; confirmed in SF-372.
 [[feature.value]]
 id = "Fin"
-wiktionary = ["finite forms"]
+implied = true
+wiktionary = []
 
 [[feature.value]]
 id = "Inf"
@@ -185,69 +190,14 @@ NOUN = [
   "Case=Ins|Number=Plur",
 ]
 
+# Provisional ADJ slot order for SF-369; Degree=Pos/Cmp/Sup and full case/gender slots will be finalized in SF-371 against Wiktionary.
 ADJ = [
   "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong",
   "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong",
   "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong",
-  "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong",
-  "Case=Acc|Gender=Fem|Number=Sing|Strength=Strong",
-  "Case=Acc|Gender=Neut|Number=Sing|Strength=Strong",
-  "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
-  "Case=Gen|Gender=Fem|Number=Sing|Strength=Strong",
-  "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
-  "Case=Dat|Gender=Masc|Number=Sing|Strength=Strong",
-  "Case=Dat|Gender=Fem|Number=Sing|Strength=Strong",
-  "Case=Dat|Gender=Neut|Number=Sing|Strength=Strong",
-  "Case=Ins|Gender=Masc|Number=Sing|Strength=Strong",
-  "Case=Ins|Gender=Fem|Number=Sing|Strength=Strong",
-  "Case=Ins|Gender=Neut|Number=Sing|Strength=Strong",
-  "Case=Nom|Gender=Masc|Number=Plur|Strength=Strong",
-  "Case=Nom|Gender=Fem|Number=Plur|Strength=Strong",
-  "Case=Nom|Gender=Neut|Number=Plur|Strength=Strong",
-  "Case=Acc|Gender=Masc|Number=Plur|Strength=Strong",
-  "Case=Acc|Gender=Fem|Number=Plur|Strength=Strong",
-  "Case=Acc|Gender=Neut|Number=Plur|Strength=Strong",
-  "Case=Gen|Gender=Masc|Number=Plur|Strength=Strong",
-  "Case=Gen|Gender=Fem|Number=Plur|Strength=Strong",
-  "Case=Gen|Gender=Neut|Number=Plur|Strength=Strong",
-  "Case=Dat|Gender=Masc|Number=Plur|Strength=Strong",
-  "Case=Dat|Gender=Fem|Number=Plur|Strength=Strong",
-  "Case=Dat|Gender=Neut|Number=Plur|Strength=Strong",
-  "Case=Ins|Gender=Masc|Number=Plur|Strength=Strong",
-  "Case=Ins|Gender=Fem|Number=Plur|Strength=Strong",
-  "Case=Ins|Gender=Neut|Number=Plur|Strength=Strong",
   "Case=Nom|Gender=Masc|Number=Sing|Strength=Weak",
   "Case=Nom|Gender=Fem|Number=Sing|Strength=Weak",
   "Case=Nom|Gender=Neut|Number=Sing|Strength=Weak",
-  "Case=Acc|Gender=Masc|Number=Sing|Strength=Weak",
-  "Case=Acc|Gender=Fem|Number=Sing|Strength=Weak",
-  "Case=Acc|Gender=Neut|Number=Sing|Strength=Weak",
-  "Case=Gen|Gender=Masc|Number=Sing|Strength=Weak",
-  "Case=Gen|Gender=Fem|Number=Sing|Strength=Weak",
-  "Case=Gen|Gender=Neut|Number=Sing|Strength=Weak",
-  "Case=Dat|Gender=Masc|Number=Sing|Strength=Weak",
-  "Case=Dat|Gender=Fem|Number=Sing|Strength=Weak",
-  "Case=Dat|Gender=Neut|Number=Sing|Strength=Weak",
-  "Case=Ins|Gender=Masc|Number=Sing|Strength=Weak",
-  "Case=Ins|Gender=Fem|Number=Sing|Strength=Weak",
-  "Case=Ins|Gender=Neut|Number=Sing|Strength=Weak",
-  "Case=Nom|Gender=Masc|Number=Plur|Strength=Weak",
-  "Case=Nom|Gender=Fem|Number=Plur|Strength=Weak",
-  "Case=Nom|Gender=Neut|Number=Plur|Strength=Weak",
-  "Case=Acc|Gender=Masc|Number=Plur|Strength=Weak",
-  "Case=Acc|Gender=Fem|Number=Plur|Strength=Weak",
-  "Case=Acc|Gender=Neut|Number=Plur|Strength=Weak",
-  "Case=Gen|Gender=Masc|Number=Plur|Strength=Weak",
-  "Case=Gen|Gender=Fem|Number=Plur|Strength=Weak",
-  "Case=Gen|Gender=Neut|Number=Plur|Strength=Weak",
-  "Case=Dat|Gender=Masc|Number=Plur|Strength=Weak",
-  "Case=Dat|Gender=Fem|Number=Plur|Strength=Weak",
-  "Case=Dat|Gender=Neut|Number=Plur|Strength=Weak",
-  "Case=Ins|Gender=Masc|Number=Plur|Strength=Weak",
-  "Case=Ins|Gender=Fem|Number=Plur|Strength=Weak",
-  "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak",
-  "Case=Nom|Degree=Cmp|Gender=Masc|Number=Sing|Strength=Weak",
-  "Case=Nom|Degree=Sup|Gender=Masc|Number=Sing|Strength=Strong",
 ]
 
 VERB = [
@@ -306,19 +256,15 @@ VERB = [
   "Tense=Past|VerbForm=Part",
 ]
 
+# Provisional PRON slot order for SF-369; Gender and Voc for demonstratives will be finalized in SF-373 against Wiktionary.
 PRON = [
   "Case=Nom|Number=Sing",
   "Case=Acc|Number=Sing",
   "Case=Gen|Number=Sing",
   "Case=Dat|Number=Sing",
   "Case=Ins|Number=Sing",
-  "Case=Nom|Number=Dual",
-  "Case=Acc|Number=Dual",
-  "Case=Gen|Number=Dual",
-  "Case=Dat|Number=Dual",
   "Case=Nom|Number=Plur",
   "Case=Acc|Number=Plur",
   "Case=Gen|Number=Plur",
   "Case=Dat|Number=Plur",
-  "Case=Ins|Number=Plur",
 ]

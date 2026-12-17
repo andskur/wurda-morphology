@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
-//! Wurda Morphology engine crate: tag set, paradigm table format, and table pack loader.
+//! Wurda Morphology engine crate: tag set, paradigm table format, and `WURDATP\0` loader.
 
 use std::sync::OnceLock;
 
@@ -12,14 +13,15 @@ pub mod tags;
 
 #[cfg(feature = "authoring")]
 pub mod authoring;
+
 #[cfg(feature = "authoring")]
-pub mod toml_compiler;
+use authoring::compiler as authoring_compiler;
 
 pub use error::MorphError;
-pub use rules::{JunctionRule, RuleAction, RuleMode};
+pub use rules::{ContextAtom, JunctionRule, Quantifier, RuleAction, RuleMode, parse_context};
 pub use tables::{
-    AcceptedDifference, ClassInfo, ClassSlot, Form, LanguageInfo, LanguageTable, Origin, Override,
-    Paradigm, PrincipalParts, Row, StemRule, TablePackPayload,
+    AcceptedDifference, ClassInfo, ClassSlot, Ending, Form, LanguageInfo, LanguageTable, Origin,
+    Override, Paradigm, PrincipalParts, Row, StemRule, TablePackPayload,
 };
 pub use tags::{Feature, FeatureDef, Gender, PartOfSpeech, Slot, TagSet, Value, ValueDef};
 
@@ -35,6 +37,11 @@ pub const MAX_OVERRIDES_PER_ENTRY: usize = 256;
 static BUILTIN_PACK: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/builtin.wurdatp"));
 static BUILTIN_MORPHOLOGY: OnceLock<Morphology> = OnceLock::new();
 
+/// Returns the crate version string.
+pub const fn version() -> &'static str {
+    env!("CARGO_PKG_VERSION")
+}
+
 /// Immutable, deterministic morphology engine backed by a loaded table pack.
 #[derive(Clone, Debug)]
 pub struct Morphology {
@@ -45,6 +52,12 @@ pub struct Morphology {
 
 impl Morphology {
     /// Returns the compiled-in default morphology engine instance.
+    ///
+    /// # Panics
+    ///
+    /// Never panics in valid builds because `build.rs` decodes and validates the embedded
+    /// `WURDATP\0` pack before emitting it; panics only if the compiled-in asset were
+    /// externally corrupted after build.
     pub fn builtin() -> &'static Morphology {
         BUILTIN_MORPHOLOGY.get_or_init(|| match Self::from_table_pack(BUILTIN_PACK) {
             Ok(engine) => engine,

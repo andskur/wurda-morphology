@@ -1,26 +1,53 @@
+//! Error types and machine-readable error codes for the Morphology engine.
+
 use core::fmt;
 
 /// Error returned by the Morphology runtime engine and table pack loader.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum MorphError {
     /// No tables exist for the requested language ID.
-    UnknownLanguage { id: String },
+    UnknownLanguage {
+        /// Requested language identifier.
+        id: String,
+    },
     /// The requested inflection class is missing for the language.
-    UnknownClass { id: String },
+    UnknownClass {
+        /// Requested inflection class identifier.
+        id: String,
+    },
     /// The lemma does not end as the class expects.
     LemmaClassMismatch {
+        /// Input lemma that failed the ending check.
         lemma: String,
+        /// Target inflection class identifier.
         class: String,
+        /// Ending expected by the class.
         expected_ending: String,
     },
     /// A strong or preterite-present verb request lacks principal parts.
-    MissingStems { lemma: String, class: String },
+    MissingStems {
+        /// Input lemma missing principal parts.
+        lemma: String,
+        /// Target verb inflection class identifier.
+        class: String,
+    },
     /// An override references a slot that the class does not define.
-    BadOverride { slot: String },
+    BadOverride {
+        /// Offending slot string.
+        slot: String,
+    },
     /// An input exceeded a configured engine limit.
-    InputTooLong { field: String, limit: usize },
+    InputTooLong {
+        /// Offending input field name.
+        field: String,
+        /// Configured upper limit in scalar values or items.
+        limit: usize,
+    },
     /// Table pack decoding, integrity verification, or validation failed.
-    TablePack { detail: String },
+    TablePack {
+        /// Detailed reason naming the offending header or payload field.
+        detail: String,
+    },
 }
 
 impl MorphError {

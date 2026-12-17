@@ -31,7 +31,7 @@ source = "wiktionary:gem-decl-noun"
 "Case=Dat|Number=Sing" = ["ai"]
 "Case=Dat|Number=Plur" = ["amaz"]
 "Case=Ins|Number=Sing" = ["ō"]
-"Case=Ins|Number=Plur" = ["amiz"]
+"Case=Ins|Number=Plur" = [{ text = "amiz", source = "ProtoGermanicDictionary:NounInflectionService.swift:91" }]
 
 [[class]]
 id = "noun.ja.m"
