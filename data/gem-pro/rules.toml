@@ -50,3 +50,250 @@ sources = [
   "Ringe 2017",
 ]
 examples = ["hari", "haris", "kunis"]
+
+[[rule]]
+id = "gem.raise-e-verb"
+description = "Raise stem vowel e to i in strong verbs when the next syllable contains i, i-long, or j."
+match = "e"
+left_context = ""
+right_context = "@C* [iīj]"
+action = { replace = "i" }
+mode = "replace"
+sources = [
+  "wiktionary:Appendix:Proto-Germanic",
+  "wiktionary:Reconstruction:Proto-Germanic/beraną",
+  "Ringe 2017",
+]
+examples = ["birizi", "biridi", "birid"]
+
+[[rule]]
+id = "gem.raise-eu"
+description = "Raise stem diphthong eu to iu when the next syllable contains i, i-long, or j."
+match = "eu"
+left_context = ""
+right_context = "@C* [iīj]"
+action = { replace = "iu" }
+mode = "replace"
+sources = [
+  "wiktionary:Appendix:Proto-Germanic",
+  "wiktionary:Reconstruction:Proto-Germanic/beudaną",
+  "Ringe 2017",
+]
+examples = ["biudizi", "biudidi", "biudid"]
+
+[[rule]]
+id = "gem.wk1-long-i-cons"
+description = "Contract heavy weak class 1 i+i to long i before s or th."
+match = "i+i"
+left_context = ""
+right_context = "[sþ]"
+action = { replace = "ī" }
+mode = "replace"
+sources = [
+  "wiktionary:gem-conj-wk1",
+  "wiktionary:Reconstruction:Proto-Germanic/abnijaną",
+  "Ringe 2017",
+]
+examples = ["abnīsi", "abnīþi", "abnīþ"]
+
+[[rule]]
+id = "gem.wk1-long-i-end"
+description = "Contract heavy weak class 1 i+i to word-final long i in 2s imperative."
+match = "i+i"
+left_context = ""
+right_context = "#"
+action = { replace = "ī" }
+mode = "replace"
+sources = [
+  "wiktionary:gem-conj-wk1",
+  "wiktionary:Reconstruction:Proto-Germanic/abnijaną",
+  "Ringe 2017",
+]
+examples = ["abnī"]
+
+[[rule]]
+id = "gem.wk1-short-i-past"
+description = "Shorten heavy weak class 1 i+i to short i before dental preterite d."
+match = "i+i"
+left_context = ""
+right_context = "d"
+action = { replace = "i" }
+mode = "replace"
+sources = [
+  "wiktionary:gem-conj-wk1",
+  "wiktionary:Reconstruction:Proto-Germanic/abnijaną",
+  "Ringe 2017",
+]
+examples = ["abnidǭ", "abnidaz"]
+
+[[rule]]
+id = "gem.past2s-labiovelar-gw"
+description = "Reduce stem-final gw+t to ht in strong past 2s and preterite-present 2s."
+match = "gw+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ht" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/singwaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["sanht"]
+
+[[rule]]
+id = "gem.past2s-labiovelar-kw"
+description = "Reduce stem-final kw+t to ht in strong past 2s and preterite-present 2s."
+match = "kw+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ht" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/wīkwaną",
+  "wiktionary:Reconstruction:Proto-Germanic/wreskwaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["waiht", "wrasht"]
+
+[[rule]]
+id = "gem.past2s-labiovelar-hw"
+description = "Reduce stem-final hw+t to ht in strong past 2s and preterite-present 2s."
+match = "hw+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ht" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/sehwaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["saht"]
+
+[[rule]]
+id = "gem.past2s-cluster-sk"
+description = "Simplify stem-final sk+t to st in strong past 2s and preterite-present 2s."
+match = "sk+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/leskaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["last"]
+
+[[rule]]
+id = "gem.past2s-cluster-st"
+description = "Simplify stem-final st+t to st in strong past 2s and preterite-present 2s."
+match = "st+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/brestaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["brast"]
+
+[[rule]]
+id = "gem.past2s-dental-d"
+description = "Spirantize stem-final d+t to st in strong past 2s and preterite-present 2s."
+match = "d+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/beudaną",
+  "wiktionary:Reconstruction:Proto-Germanic/bītaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["baust", "baist"]
+
+[[rule]]
+id = "gem.past2s-dental-t"
+description = "Spirantize stem-final t+t to st in strong past 2s and preterite-present 2s."
+match = "t+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/witaną",
+  "wiktionary:Reconstruction:Proto-Germanic/mōtaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["waist", "mōst"]
+
+[[rule]]
+id = "gem.past2s-dental-th"
+description = "Spirantize stem-final th+t to st in strong past 2s and preterite-present 2s."
+match = "þ+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/werþaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["warst"]
+
+[[rule]]
+id = "gem.past2s-velar-g"
+description = "Spirantize stem-final g+t to ht in strong past 2s and preterite-present 2s."
+match = "g+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ht" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/belganą",
+  "wiktionary:Reconstruction:Proto-Germanic/maganą",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["balht", "maht"]
+
+[[rule]]
+id = "gem.past2s-velar-k"
+description = "Spirantize stem-final k+t to ht in strong past 2s and preterite-present 2s."
+match = "k+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ht" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/aukaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["eauht"]
+
+[[rule]]
+id = "gem.past2s-labial-b"
+description = "Spirantize stem-final b+t to ft in strong past 2s and preterite-present 2s."
+match = "b+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ft" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/gebaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["gaft"]
+
+[[rule]]
+id = "gem.past2s-labial-p"
+description = "Spirantize stem-final p+t to ft in strong past 2s and preterite-present 2s."
+match = "p+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ft" }
+mode = "replace"
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/gaskapjaną",
+  "Ringe 2017, §3.2.3 (obstruent+t clusters) and §4.3.3 (2sg preterite *-t)",
+]
+examples = ["gaskōft"]
