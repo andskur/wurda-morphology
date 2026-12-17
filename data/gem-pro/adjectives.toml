@@ -291,7 +291,7 @@ id = "adj.u"
 pos = "ADJ"
 lemma_ending = "uz"
 stem = { strip = "uz" }
-rules = ["gem.raise-e", "gem.raise-eu"]
+rules = ["gem.raise-eu"]
 source = "wiktionary:gem-decl-adj"
 
 [class.slots]

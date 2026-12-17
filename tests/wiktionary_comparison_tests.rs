@@ -75,11 +75,68 @@ fn compare_classifies_all_five_difference_kinds_and_accepted_filters() {
         ]
     );
 
-    // filter_accepted_differences works cleanly (accepted.toml is currently empty until SF-426 sign-off).
+    // filter_accepted_differences matches `<lang>/<slug>-<n>` entry IDs cleanly.
     let remaining = morph
-        .filter_accepted_differences("gem-pro", "swerdą", diffs)
+        .filter_accepted_differences("gem-pro", "gem-pro/swerda-1", diffs)
         .expect("filter accepted");
     assert_eq!(remaining.len(), 5);
+}
+
+#[cfg(feature = "authoring")]
+#[test]
+fn report_parser_handles_lexicon_conventions_verbatim_placeholders_and_multi_table_tense() {
+    let morph = Morphology::builtin();
+    // Single synthetic test fixture exercising:
+    // 1. Sibling suffix expansion (`sēlijas` + `-īs` -> `sēlīs`, `hardų` + `-jatō` -> `hardjatō`)
+    // 2. Placeholder tokens (`-`, U+2014, U+2013, `?`) dropped cleanly
+    // 3. Verb tense block state machine resetting on `table-tags` across multi-table entries
+    let synthetic = concat!(
+        r#"{"word":"sturnāną","pos":"verb","inflection_templates":[{"name":"gem-conj-wk3","args":{"1":"sturn"}}],"forms":["#,
+        r#"{"form":"no-table-tags","tags":["table-tags"]},"#,
+        r#"{"form":"sturnō","tags":["active","first-person","indicative","singular"]},"#,
+        r#"{"form":"sturnai","tags":["active","imperative","second-person","singular"]},"#,
+        r#"{"form":"-","tags":["first-person","indicative","passive","singular"]},"#,
+        r#"{"form":"\u2014","tags":["first-person","indicative","passive","plural"]},"#,
+        r#"{"form":"\u2013","tags":["second-person","indicative","passive","plural"]},"#,
+        r#"{"form":"?","tags":["active","first-person","subjunctive","singular"]},"#,
+        r#"{"form":"sturnaidē","tags":["active","first-person","indicative","singular"]},"#,
+        r#"{"form":"no-table-tags","tags":["table-tags"]},"#,
+        r#"{"form":"sturrō","tags":["active","first-person","indicative","singular"]}"#,
+        r#"]}"#,
+        "\n",
+        r#"{"word":"sēliz","pos":"adj","inflection_templates":[{"name":"gem-decl-adj","args":{}}],"forms":["#,
+        r#"{"form":"i-stem","tags":["class"]},"#,
+        r#"{"form":"sēlijas","tags":["genitive","masculine","singular","strong"]},"#,
+        r#"{"form":"-īs","tags":["genitive","masculine","singular","strong"]}"#,
+        r#"]}"#
+    );
+    let rep =
+        wurda_morphology::authoring::report::compare_extract_jsonl(morph, "gem-pro", synthetic)
+            .expect("synthetic report");
+    assert!(rep.suffix_only_wiktionary_cells.is_empty());
+    let sum = &rep.by_class["verb.wk.3"];
+    assert_eq!(sum.total_entries, 1);
+    assert!(rep.uncompared_verb_slots.is_empty());
+    // Both `sturnō` and second-table `sturrō` must land in Tense=Pres (not Tense=Past!).
+    let pres_1s = sum
+        .examples
+        .iter()
+        .find(|e| {
+            e.slot.to_string() == "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act"
+        })
+        .expect("1s Pres Ind Act diff for sturnō vs sturnō/sturrō");
+    assert_eq!(pres_1s.entry_id, "gem-pro/sturnana-1");
+    assert_eq!(
+        pres_1s.wiktionary_forms,
+        vec!["sturnō".to_string(), "sturrō".to_string()]
+    );
+    // Sibling suffix expansion: `sēlijas` + `-īs` -> `sēlīs` matches Wurda's generated Gen Masc Sing.
+    assert!(
+        !rep.by_class["adj.i"]
+            .examples
+            .iter()
+            .any(|e| { e.slot.to_string() == "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" })
+    );
 }
 
 #[cfg(feature = "authoring")]
@@ -98,12 +155,15 @@ fn wiktionary_committed_samples_verify_oracle_and_report() {
     // winiz (light i-stem Gen Plur -jǫ̂ vs -ijǫ̂) and ehwaz (ehwis vs ihwis) each produce
     // exactly 1 documented DifferentForm slot difference.
     assert_eq!(report.total_unexplained, 2);
+    assert!(report.suffix_only_wiktionary_cells.is_empty());
+    assert!(report.uncompared_verb_slots.is_empty());
 
     let i_masc = &report.by_class["noun.i.m"];
     assert_eq!(i_masc.matched_entries, 1); // gastiz clean
     assert_eq!(i_masc.diff_entries, 1); // winiz
     assert_eq!(i_masc.examples.len(), 1);
-    assert_eq!(i_masc.examples[0].entry_id, "winiz");
+    assert_eq!(i_masc.examples[0].entry_id, "gem-pro/winiz-1");
+    assert_eq!(i_masc.examples[0].lemma, "winiz");
     assert_eq!(i_masc.examples[0].slot.to_string(), "Case=Gen|Number=Plur");
     assert_eq!(i_masc.examples[0].kind, DifferenceKind::DifferentForm);
 
@@ -111,7 +171,8 @@ fn wiktionary_committed_samples_verify_oracle_and_report() {
     assert_eq!(a_masc.matched_entries, 1); // beudaz clean
     assert_eq!(a_masc.diff_entries, 1); // ehwaz
     assert_eq!(a_masc.examples.len(), 1);
-    assert_eq!(a_masc.examples[0].entry_id, "ehwaz");
+    assert_eq!(a_masc.examples[0].entry_id, "gem-pro/ehwaz-1");
+    assert_eq!(a_masc.examples[0].lemma, "ehwaz");
     assert_eq!(a_masc.examples[0].slot.to_string(), "Case=Gen|Number=Sing");
     assert_eq!(a_masc.examples[0].kind, DifferenceKind::DifferentForm);
 
@@ -181,10 +242,12 @@ fn wiktionary_committed_samples_verify_oracle_and_report() {
     .sum();
     assert_eq!(st_pp_clean, 12);
 
-    // Ensure full-report helper builds deterministic non-empty Markdown with no em/en dashes.
+    // Ensure full-report helper builds deterministic non-empty Markdown with kind details & no em/en dashes.
     let md = report.to_markdown();
     assert!(md.contains("# Wiktionary Comparison Report"));
-    assert!(md.contains("## Remaining Differences by Category"));
+    assert!(md.contains("## Unexplained Differences by Category"));
+    assert!(md.contains("## Class Details and Examples"));
+    assert!(md.contains("### `noun.i.m`"));
     assert!(!md.contains('\u{2014}') && !md.contains('\u{2013}'));
 }
 
@@ -201,7 +264,22 @@ fn wiktionary_full_extract_comparison_audit() {
         wurda_morphology::authoring::report::compare_extract_jsonl(morph, "gem-pro", &jsonl)
             .expect("run full extract comparison");
 
-    eprintln!("{}", report.to_markdown());
+    assert_eq!(report.total_lines, 5_764);
+    let total_entries: usize = report.by_class.values().map(|s| s.total_entries).sum();
+    let clean_entries: usize = report.by_class.values().map(|s| s.matched_entries).sum();
+    let diff_entries: usize = report.by_class.values().map(|s| s.diff_entries).sum();
+    let gen_errors: usize = report.generation_errors.values().map(Vec::len).sum();
+    let skipped: usize = report.skipped_by_reason.values().sum();
+    assert_eq!(total_entries, 4_992);
+    assert_eq!(clean_entries, 4_117);
+    assert_eq!(diff_entries, 875);
+    assert_eq!(gen_errors, 6);
+    assert_eq!(skipped, 766);
+    assert_eq!(total_entries + gen_errors + skipped, report.total_lines);
+    assert_eq!(report.total_accepted, 0);
+    assert_eq!(report.total_unexplained, 4_503);
+    assert!(report.suffix_only_wiktionary_cells.is_empty());
+    assert!(report.uncompared_verb_slots.is_empty());
 
     // Classes verified 100% clean across all entries in the pinned 2026-10-01 extract:
     for zero_diff_cls in [
@@ -223,11 +301,8 @@ fn wiktionary_full_extract_comparison_audit() {
         );
     }
 
-    // Explicit regression ceiling across all 4,300+ compared entries (4,410 remaining
-    // SF-426 / SF-436 differences; 0 unexplained categories).
-    assert!(
-        report.total_unexplained <= 4_450,
-        "unexplained differences exceeded ceiling: {}",
-        report.total_unexplained
+    assert_eq!(
+        report.to_markdown(),
+        include_str!("../docs/comparison-report.md")
     );
 }

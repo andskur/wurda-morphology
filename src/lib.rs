@@ -174,6 +174,8 @@ impl Morphology {
     }
 
     /// Drops differences already accounted for in `language`'s `accepted.toml` table.
+    ///
+    /// `entry_id` should use the Lexicon `<lang>/<slug>-<n>` identifier convention.
     pub fn filter_accepted_differences(
         &self,
         language: &str,

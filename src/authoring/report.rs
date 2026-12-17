@@ -8,7 +8,7 @@ use unicode_normalization::UnicodeNormalization;
 use crate::compare::{Difference, DifferenceKind, ReferenceForm};
 use crate::error::MorphError;
 use crate::generate::GenerateRequest;
-use crate::tables::{ClassInfo, PrincipalParts, StemRule};
+use crate::tables::{ClassInfo, PrincipalParts};
 use crate::tags::{Feature, Gender, PartOfSpeech, Slot, TagSet, Value};
 use crate::{MAX_LEMMA_OR_FORM_CHARS, Morphology};
 
@@ -27,15 +27,17 @@ pub struct ClassReportSummary {
     pub accepted_differences: usize,
     /// Counts of unexplained differences grouped by kind.
     pub unexplained_by_kind: BTreeMap<DifferenceKind, usize>,
-    /// Up to a bounded sample of representative unexplained differences for reporting.
+    /// Bounded sample of representative unexplained differences for reporting.
     pub examples: Vec<ReportedDifference>,
 }
 
 /// Unexplained difference captured for reporting.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ReportedDifference {
-    /// Lemma without leading asterisk.
+    /// Permanent Lexicon-style entry ID (`<lang>/<slug>-<n>`).
     pub entry_id: String,
+    /// Surface lemma without leading asterisk.
+    pub lemma: String,
     /// Morphology class identifier.
     pub class_id: String,
     /// Inflectional slot where the difference occurred.
@@ -64,8 +66,14 @@ pub struct ComparisonReport {
     pub generation_errors: BTreeMap<(String, String), Vec<String>>,
     /// Per-class comparison breakdown ordered by class ID.
     pub by_class: BTreeMap<String, ClassReportSummary>,
-    /// Remaining differences grouped by remediation/tracking category (`SF-426` / `SF-436`).
+    /// Unexplained differences grouped by known `SF-426` policy categories vs honest `Unexplained`.
     pub unexplained_by_bucket: BTreeMap<String, usize>,
+    /// Wiktionary form tags not mapped by `data/tags.toml`, counted by raw tag string.
+    pub unmapped_wiktionary_tags: BTreeMap<String, usize>,
+    /// Any hyphen-prefixed cells that could not be expanded against a sibling full form.
+    pub suffix_only_wiktionary_cells: Vec<(String, String, String)>,
+    /// Finite verb rows that still lacked `Tense` after applying the block state machine.
+    pub uncompared_verb_slots: Vec<(String, String)>,
     /// Total unexplained differences across all compared entries.
     pub total_unexplained: usize,
     /// Total accepted differences across all compared entries.
@@ -75,43 +83,154 @@ pub struct ComparisonReport {
 impl ComparisonReport {
     /// Formats a deterministic Markdown report suitable for documentation or CI logs.
     pub fn to_markdown(&self) -> String {
+        let total_entries_compared: usize = self.by_class.values().map(|s| s.total_entries).sum();
+        let total_clean: usize = self.by_class.values().map(|s| s.matched_entries).sum();
+        let total_accepted_only: usize = self
+            .by_class
+            .values()
+            .map(|s| s.accepted_only_entries)
+            .sum();
+        let total_with_diffs: usize = self.by_class.values().map(|s| s.diff_entries).sum();
+        let total_gen_errors: usize = self.generation_errors.values().map(Vec::len).sum();
+        let total_skipped: usize = self.skipped_by_reason.values().sum();
+
+        let mut kind_totals: BTreeMap<DifferenceKind, usize> = BTreeMap::new();
+        for sum in self.by_class.values() {
+            for (kind, count) in &sum.unexplained_by_kind {
+                *kind_totals.entry(*kind).or_default() += *count;
+            }
+        }
+
         let mut out = String::new();
         out.push_str("# Wiktionary Comparison Report\n\n");
         out.push_str(&format!("- Language: `{}`\n", self.language));
         out.push_str(&format!("- Table pack version: `{}`\n", self.table_version));
         out.push_str(&format!("- Total extract lines: `{}`\n", self.total_lines));
+        out.push_str(&format!("- Entries compared: `{total_entries_compared}` (clean: `{total_clean}`, accepted only: `{total_accepted_only}`, with differences: `{total_with_diffs}`)\n"));
+        out.push_str(&format!("- Generation errors: `{total_gen_errors}`\n"));
+        out.push_str(&format!("- Skipped entries: `{total_skipped}`\n"));
         out.push_str(&format!(
-            "- Accepted differences: `{}`\n",
+            "- Reconciliation: `{total_entries_compared} + {total_gen_errors} + {total_skipped} = {}` (of `{}` lines)\n",
+            total_entries_compared + total_gen_errors + total_skipped,
+            self.total_lines
+        ));
+        out.push_str(&format!(
+            "- Accepted slot differences: `{}`\n",
             self.total_accepted
         ));
         out.push_str(&format!(
-            "- Unexplained differences: `{}`\n\n",
+            "- Unexplained slot differences: `{}`\n",
             self.total_unexplained
+        ));
+        out.push_str(&format!(
+            "  - `missing in Wurda`: `{}`\n",
+            kind_totals
+                .get(&DifferenceKind::MissingInWurda)
+                .copied()
+                .unwrap_or(0)
+        ));
+        out.push_str(&format!(
+            "  - `extra in Wurda`: `{}`\n",
+            kind_totals
+                .get(&DifferenceKind::ExtraInWurda)
+                .copied()
+                .unwrap_or(0)
+        ));
+        out.push_str(&format!(
+            "  - `different form`: `{}`\n",
+            kind_totals
+                .get(&DifferenceKind::DifferentForm)
+                .copied()
+                .unwrap_or(0)
+        ));
+        out.push_str(&format!(
+            "  - `Wurda defective`: `{}`\n",
+            kind_totals
+                .get(&DifferenceKind::WurdaDefective)
+                .copied()
+                .unwrap_or(0)
+        ));
+        out.push_str(&format!(
+            "  - `Wiktionary defective`: `{}`\n\n",
+            kind_totals
+                .get(&DifferenceKind::WiktionaryDefective)
+                .copied()
+                .unwrap_or(0)
         ));
 
         out.push_str("## Class Summary\n\n");
         out.push_str(
-            "| Class | Entries | Clean | Accepted only | With diffs | Accepted diffs | Unexplained |\n",
+            "| Class | Entries | Clean | Accepted only | With diffs | Accepted diffs | Unexplained | Missing in Wurda | Extra in Wurda | Different form | Wurda defective | Wiktionary defective |\n",
         );
-        out.push_str("| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
+        out.push_str(
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n",
+        );
         for (cls, summary) in &self.by_class {
             let unexp: usize = summary.unexplained_by_kind.values().sum();
+            let k = |kind| summary.unexplained_by_kind.get(&kind).copied().unwrap_or(0);
             out.push_str(&format!(
-                "| `{cls}` | {} | {} | {} | {} | {} | {} |\n",
+                "| `{cls}` | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |\n",
                 summary.total_entries,
                 summary.matched_entries,
                 summary.accepted_only_entries,
                 summary.diff_entries,
                 summary.accepted_differences,
-                unexp
+                unexp,
+                k(DifferenceKind::MissingInWurda),
+                k(DifferenceKind::ExtraInWurda),
+                k(DifferenceKind::DifferentForm),
+                k(DifferenceKind::WurdaDefective),
+                k(DifferenceKind::WiktionaryDefective),
             ));
         }
 
         if !self.unexplained_by_bucket.is_empty() {
-            out.push_str("\n## Remaining Differences by Category\n\n");
+            out.push_str("\n## Unexplained Differences by Category\n\n");
             out.push_str("| Category | Count |\n| --- | ---: |\n");
             for (bucket, count) in &self.unexplained_by_bucket {
                 out.push_str(&format!("| {bucket} | {count} |\n"));
+            }
+        }
+
+        let classes_with_examples: Vec<(&String, &ClassReportSummary)> = self
+            .by_class
+            .iter()
+            .filter(|(_, s)| !s.examples.is_empty())
+            .collect();
+        if !classes_with_examples.is_empty() {
+            out.push_str("\n## Class Details and Examples\n");
+            for (cls, summary) in classes_with_examples {
+                let unexp: usize = summary.unexplained_by_kind.values().sum();
+                out.push_str(&format!(
+                    "\n### `{cls}` ({} entries with diffs, {unexp} unexplained)\n\n",
+                    summary.diff_entries
+                ));
+                out.push_str("| Entry ID | Lemma | Slot | Kind | Wurda | Wiktionary |\n");
+                out.push_str("| --- | --- | --- | --- | --- | --- |\n");
+                for ex in &summary.examples {
+                    let w_str = if ex.wurda_forms.is_empty() {
+                        "(empty)".to_string()
+                    } else {
+                        ex.wurda_forms.join(", ")
+                    };
+                    let k_str = if ex.wiktionary_forms.is_empty() {
+                        "(empty)".to_string()
+                    } else {
+                        ex.wiktionary_forms.join(", ")
+                    };
+                    out.push_str(&format!(
+                        "| `{}` | `{}` | `{}` | {} | {} | {} |\n",
+                        ex.entry_id, ex.lemma, ex.slot, ex.kind, w_str, k_str
+                    ));
+                }
+            }
+        }
+
+        if !self.unmapped_wiktionary_tags.is_empty() {
+            out.push_str("\n## Unmapped Wiktionary Tags\n\n");
+            out.push_str("| Tag | Count |\n| --- | ---: |\n");
+            for (tag, count) in &self.unmapped_wiktionary_tags {
+                out.push_str(&format!("| `{tag}` | {count} |\n"));
             }
         }
 
@@ -142,6 +261,7 @@ impl ComparisonReport {
 
 enum ParsedExtractEntry {
     Compare {
+        entry_id: String,
         lemma: String,
         class_id: String,
         gender: Option<Gender>,
@@ -170,9 +290,14 @@ pub fn compare_extract_jsonl(
         generation_errors: BTreeMap::new(),
         by_class: BTreeMap::new(),
         unexplained_by_bucket: BTreeMap::new(),
+        unmapped_wiktionary_tags: BTreeMap::new(),
+        suffix_only_wiktionary_cells: Vec::new(),
+        uncompared_verb_slots: Vec::new(),
         total_unexplained: 0,
         total_accepted: 0,
     };
+
+    let mut slug_counts: BTreeMap<String, usize> = BTreeMap::new();
 
     for (line_idx, raw_line) in jsonl.lines().enumerate() {
         if raw_line.trim().is_empty() {
@@ -184,11 +309,19 @@ pub fn compare_extract_jsonl(
                 detail: format!("invalid extract JSON at line {}: {err}", line_idx + 1),
             })?;
 
-        match parse_extract_entry(&value, tags, &class_map) {
+        match parse_extract_entry(
+            &value,
+            language,
+            tags,
+            &class_map,
+            &mut slug_counts,
+            &mut report,
+        ) {
             ParsedExtractEntry::Skip(reason) => {
                 *report.skipped_by_reason.entry(reason).or_insert(0) += 1;
             }
             ParsedExtractEntry::Compare {
+                entry_id,
                 lemma,
                 class_id,
                 gender,
@@ -217,7 +350,7 @@ pub fn compare_extract_jsonl(
 
                 let all_diffs = morph.compare(&paradigm, &reference);
                 let remaining =
-                    morph.filter_accepted_differences(language, &lemma, all_diffs.clone())?;
+                    morph.filter_accepted_differences(language, &entry_id, all_diffs.clone())?;
                 let accepted_here = all_diffs.len().saturating_sub(remaining.len());
 
                 let summary = report.by_class.entry(class_id.clone()).or_default();
@@ -241,9 +374,10 @@ pub fn compare_extract_jsonl(
                             .or_insert(0) += 1;
                         *summary.unexplained_by_kind.entry(diff.kind).or_insert(0) += 1;
                         report.total_unexplained += 1;
-                        if summary.examples.len() < 15 {
+                        if summary.examples.len() < 10 {
                             summary.examples.push(ReportedDifference {
-                                entry_id: lemma.clone(),
+                                entry_id: entry_id.clone(),
+                                lemma: lemma.clone(),
                                 class_id: class_id.clone(),
                                 slot: diff.slot,
                                 kind: diff.kind,
@@ -262,8 +396,11 @@ pub fn compare_extract_jsonl(
 
 fn parse_extract_entry(
     entry: &JsonValue,
+    language: &str,
     tags: &TagSet,
     class_map: &BTreeMap<&str, &ClassInfo>,
+    slug_counts: &mut BTreeMap<String, usize>,
+    report: &mut ComparisonReport,
 ) -> ParsedExtractEntry {
     let pos = entry["pos"].as_str().unwrap_or("");
     let raw_word = entry["word"].as_str().unwrap_or("");
@@ -271,6 +408,13 @@ fn parse_extract_entry(
     if lemma.is_empty() || lemma.starts_with('-') {
         return ParsedExtractEntry::Skip(format!("affix or empty word ({pos})"));
     }
+
+    let slug = lemma_slug(&lemma);
+    let prefix = format!("{language}/{slug}");
+    let next_n = slug_counts.get(&prefix).copied().unwrap_or(0) + 1;
+    slug_counts.insert(prefix.clone(), next_n);
+    let entry_id = format!("{prefix}-{next_n}");
+
     if lemma.chars().count() > MAX_LEMMA_OR_FORM_CHARS {
         return ParsedExtractEntry::Skip("over 48 chars".to_string());
     }
@@ -317,35 +461,51 @@ fn parse_extract_entry(
     match pos {
         "noun" => parse_noun_entry(
             entry,
+            &entry_id,
             &lemma,
             forms,
             &tpl_names,
             &class_tags,
             tags,
             class_map,
+            report,
         ),
-        "adj" => parse_adj_entry(&lemma, forms, &tpl_names, &class_tags, tags, class_map),
+        "adj" => parse_adj_entry(
+            &entry_id,
+            &lemma,
+            forms,
+            &tpl_names,
+            &class_tags,
+            tags,
+            class_map,
+            report,
+        ),
         "verb" => parse_verb_entry(
             entry,
+            &entry_id,
             &lemma,
             forms,
             &tpl_names,
             &class_tags,
             tags,
             class_map,
+            report,
         ),
         _ => ParsedExtractEntry::Skip(format!("other POS ({pos})")),
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn parse_noun_entry(
     entry: &JsonValue,
+    entry_id: &str,
     lemma: &str,
     forms: &[JsonValue],
     tpl_names: &[&str],
     class_tags: &[&str],
     tags: &TagSet,
     class_map: &BTreeMap<&str, &ClassInfo>,
+    report: &mut ComparisonReport,
 ) -> ParsedExtractEntry {
     if tpl_names != ["gem-decl-noun"] {
         return ParsedExtractEntry::Skip(format!("noun templates {}", join_slice(tpl_names)));
@@ -422,11 +582,20 @@ fn parse_noun_entry(
         }
     };
 
-    let Some(&cls) = class_map.get(class_id) else {
+    if !class_map.contains_key(class_id) {
         return ParsedExtractEntry::Skip(format!("missing class {class_id}"));
-    };
-    let reference = extract_nominal_forms(lemma, PartOfSpeech::Noun, cls, forms, tags);
+    }
+    let reference = extract_forms_to_reference(
+        entry_id,
+        lemma,
+        PartOfSpeech::Noun,
+        class_id,
+        forms,
+        tags,
+        report,
+    );
     ParsedExtractEntry::Compare {
+        entry_id: entry_id.to_string(),
         lemma: lemma.to_string(),
         class_id: class_id.to_string(),
         gender: Some(gender),
@@ -435,13 +604,16 @@ fn parse_noun_entry(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn parse_adj_entry(
+    entry_id: &str,
     lemma: &str,
     forms: &[JsonValue],
     tpl_names: &[&str],
     class_tags: &[&str],
     tags: &TagSet,
     class_map: &BTreeMap<&str, &ClassInfo>,
+    report: &mut ComparisonReport,
 ) -> ParsedExtractEntry {
     if !tpl_names.is_empty() && tpl_names != ["gem-decl-adj"] {
         return ParsedExtractEntry::Skip(format!("adj templates {}", join_slice(tpl_names)));
@@ -455,11 +627,20 @@ fn parse_adj_entry(
         ["an/īn-stem"] => "adj.in",
         _ => return ParsedExtractEntry::Skip(format!("adj class tags {}", join_slice(class_tags))),
     };
-    let Some(&cls) = class_map.get(class_id) else {
+    if !class_map.contains_key(class_id) {
         return ParsedExtractEntry::Skip(format!("missing class {class_id}"));
-    };
-    let reference = extract_nominal_forms(lemma, PartOfSpeech::Adj, cls, forms, tags);
+    }
+    let reference = extract_forms_to_reference(
+        entry_id,
+        lemma,
+        PartOfSpeech::Adj,
+        class_id,
+        forms,
+        tags,
+        report,
+    );
     ParsedExtractEntry::Compare {
+        entry_id: entry_id.to_string(),
         lemma: lemma.to_string(),
         class_id: class_id.to_string(),
         gender: None,
@@ -468,14 +649,17 @@ fn parse_adj_entry(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn parse_verb_entry(
     entry: &JsonValue,
+    entry_id: &str,
     lemma: &str,
     forms: &[JsonValue],
     tpl_names: &[&str],
     class_tags: &[&str],
     tags: &TagSet,
     class_map: &BTreeMap<&str, &ClassInfo>,
+    report: &mut ComparisonReport,
 ) -> ParsedExtractEntry {
     if tpl_names.len() != 1 {
         return ParsedExtractEntry::Skip(format!("verb templates {}", join_slice(tpl_names)));
@@ -593,8 +777,17 @@ fn parse_verb_entry(
         return ParsedExtractEntry::Skip(format!("missing class {class_id}"));
     }
 
-    let reference = extract_verb_forms(lemma, forms, tags);
+    let reference = extract_forms_to_reference(
+        entry_id,
+        lemma,
+        PartOfSpeech::Verb,
+        class_id,
+        forms,
+        tags,
+        report,
+    );
     ParsedExtractEntry::Compare {
+        entry_id: entry_id.to_string(),
         lemma: lemma.to_string(),
         class_id: class_id.to_string(),
         gender: None,
@@ -643,80 +836,37 @@ fn extract_noun_genders(entry: &JsonValue) -> Vec<Gender> {
     set.into_iter().collect()
 }
 
-fn extract_nominal_forms(
-    lemma: &str,
-    pos: PartOfSpeech,
-    cls: &ClassInfo,
-    forms: &[JsonValue],
-    tags: &TagSet,
-) -> Vec<ReferenceForm> {
-    let mut by_slot: BTreeMap<Slot, (Vec<String>, bool)> = BTreeMap::new();
-    let inject_weak = pos == PartOfSpeech::Adj && matches!(cls.id.as_str(), "adj.n" | "adj.in");
-
-    for fm in forms {
-        let Some(raw_form) = fm["form"].as_str() else {
-            continue;
-        };
-        let Some(tag_arr) = fm["tags"].as_array() else {
-            continue;
-        };
-        let raw_tags: Vec<&str> = tag_arr.iter().filter_map(JsonValue::as_str).collect();
-        if raw_tags.is_empty()
-            || raw_tags
-                .iter()
-                .any(|t| tags.ignored_wiktionary_tags.iter().any(|ig| ig == t))
-        {
-            continue;
-        }
-        if pos == PartOfSpeech::Adj && raw_tags.contains(&"adverb") {
-            continue;
-        }
-
-        let mut pairs: Vec<(Feature, Value)> = Vec::new();
-        let mut unmapped = false;
-        for t in &raw_tags {
-            let Some((f, v)) = tags.map_wiktionary_tag(t) else {
-                unmapped = true;
-                break;
-            };
-            pairs.push((f, v));
-        }
-        if unmapped {
-            continue;
-        }
-        if inject_weak && !pairs.iter().any(|(f, _)| *f == Feature::Strength) {
-            pairs.push((Feature::Strength, Value::Weak));
-        }
-        let Ok(slot) = Slot::new(pairs) else {
-            continue;
-        };
-
-        let form_nfc: String = raw_form.trim().nfc().collect();
-        let entry = by_slot.entry(slot).or_default();
-        if form_nfc == "-" {
-            entry.1 = true;
-            continue;
-        }
-        let expanded = expand_hyphen_form(lemma, cls, &form_nfc);
-        if !entry.0.contains(&expanded) {
-            entry.0.push(expanded);
-        }
-    }
-
-    by_slot
-        .into_iter()
-        .map(|(slot, (list, _saw_defective))| ReferenceForm { slot, forms: list })
-        .collect()
+#[derive(Default)]
+struct RawCellForms {
+    full_forms: Vec<String>,
+    suffixes: Vec<String>,
 }
 
-fn extract_verb_forms(lemma: &str, forms: &[JsonValue], tags: &TagSet) -> Vec<ReferenceForm> {
-    let mut by_slot: BTreeMap<Slot, Vec<String>> = BTreeMap::new();
-    let mut seen_finite_keys: BTreeSet<Vec<(Feature, Value)>> = BTreeSet::new();
+fn extract_forms_to_reference(
+    entry_id: &str,
+    lemma: &str,
+    pos: PartOfSpeech,
+    class_id: &str,
+    forms: &[JsonValue],
+    tags: &TagSet,
+    report: &mut ComparisonReport,
+) -> Vec<ReferenceForm> {
+    let mut raw_by_slot: BTreeMap<Slot, RawCellForms> = BTreeMap::new();
+    let inject_weak = pos == PartOfSpeech::Adj && matches!(class_id, "adj.n" | "adj.in");
 
-    // Wiktextract emits verb tables without an explicit infinitive row; add lemma as VerbForm=Inf.
-    if let Ok(inf_slot) = Slot::new(vec![(Feature::VerbForm, Value::Inf)]) {
-        by_slot.insert(inf_slot, vec![lemma.nfc().collect()]);
+    // Wiktextract emits Proto-Germanic verb tables without an explicit infinitive row.
+    if pos == PartOfSpeech::Verb
+        && let Ok(inf_slot) = Slot::new(vec![(Feature::VerbForm, Value::Inf)])
+    {
+        raw_by_slot
+            .entry(inf_slot)
+            .or_default()
+            .full_forms
+            .push(lemma.nfc().collect());
     }
+
+    let mut in_past_block = false;
+    let mut saw_pres_marker = false;
 
     for fm in forms {
         let Some(raw_form) = fm["form"].as_str() else {
@@ -726,87 +876,242 @@ fn extract_verb_forms(lemma: &str, forms: &[JsonValue], tags: &TagSet) -> Vec<Re
             continue;
         };
         let raw_tags: Vec<&str> = tag_arr.iter().filter_map(JsonValue::as_str).collect();
+
+        if raw_tags.contains(&"table-tags") {
+            in_past_block = false;
+            saw_pres_marker = false;
+            continue;
+        }
         if raw_tags.is_empty()
             || raw_tags
                 .iter()
                 .any(|t| tags.ignored_wiktionary_tags.iter().any(|ig| ig == t))
         {
+            continue;
+        }
+
+        // Update verb tense block state BEFORE filtering placeholder tokens (`-`, U+2014, U+2013, `?`)
+        // so defective cells cannot shift the transition between Present and Past rows.
+        let inferred_tense = if pos == PartOfSpeech::Verb {
+            let has_explicit_tense = raw_tags.iter().any(|t| *t == "present" || *t == "past");
+            let is_imp = raw_tags.contains(&"imperative");
+            let is_pass = raw_tags.contains(&"passive");
+            let is_part_or_inf = raw_tags
+                .iter()
+                .any(|t| *t == "participle" || *t == "infinitive");
+            let is_ind_or_sub = raw_tags
+                .iter()
+                .any(|t| *t == "indicative" || *t == "subjunctive");
+            let is_active = raw_tags.contains(&"active");
+
+            if is_imp || is_pass {
+                saw_pres_marker = true;
+                if !has_explicit_tense {
+                    Some(Value::Pres)
+                } else {
+                    None
+                }
+            } else if !is_part_or_inf && !has_explicit_tense && is_ind_or_sub && is_active {
+                let is_first_sg_ind = raw_tags.contains(&"first-person")
+                    && raw_tags.contains(&"indicative")
+                    && raw_tags.contains(&"singular");
+                if !in_past_block && saw_pres_marker && is_first_sg_ind {
+                    in_past_block = true;
+                }
+                Some(if in_past_block {
+                    Value::Past
+                } else {
+                    Value::Pres
+                })
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+
+        // Drop unattested/empty placeholders matching `wurda-lexicon`'s importer and builder.
+        let trimmed = raw_form.trim();
+        if matches!(trimmed, "" | "-" | "\u{2014}" | "\u{2013}" | "?") {
             continue;
         }
 
         let is_participle = raw_tags.contains(&"participle");
+        let is_infinitive = raw_tags.contains(&"infinitive");
         let mut pairs: Vec<(Feature, Value)> = Vec::new();
         let mut unmapped = false;
+        let mut has_person_or_mood = false;
+        let mut has_tense = false;
+        let mut has_verb_form = false;
+
         for t in &raw_tags {
             if is_participle && matches!(*t, "active" | "subjunctive") {
                 continue;
             }
+            if is_infinitive && *t == "active" {
+                continue;
+            }
             let Some((f, v)) = tags.map_wiktionary_tag(t) else {
+                *report
+                    .unmapped_wiktionary_tags
+                    .entry((*t).to_string())
+                    .or_default() += 1;
                 unmapped = true;
                 break;
             };
+            match f {
+                Feature::Person | Feature::Mood => has_person_or_mood = true,
+                Feature::Tense => has_tense = true,
+                Feature::VerbForm => has_verb_form = true,
+                _ => {}
+            }
             pairs.push((f, v));
         }
         if unmapped {
             continue;
         }
 
-        if !is_participle
-            && !pairs.iter().any(|(f, _)| *f == Feature::VerbForm)
-            && pairs
-                .iter()
-                .any(|(f, _)| matches!(*f, Feature::Mood | Feature::Person))
-        {
-            pairs.push((Feature::VerbForm, Value::Fin));
-            if !pairs.iter().any(|(f, _)| *f == Feature::Tense) {
-                let mut key_pairs = pairs.clone();
-                key_pairs.sort_by_key(|(f, _)| *f);
-                let tense = if seen_finite_keys.insert(key_pairs) {
-                    Value::Pres
+        if inject_weak && !pairs.iter().any(|(f, _)| *f == Feature::Strength) {
+            pairs.push((Feature::Strength, Value::Weak));
+        }
+        if pos == PartOfSpeech::Verb && has_person_or_mood && !has_verb_form {
+            if !has_tense {
+                if let Some(tense) = inferred_tense {
+                    pairs.push((Feature::Tense, tense));
                 } else {
-                    Value::Past
-                };
-                pairs.push((Feature::Tense, tense));
+                    report
+                        .uncompared_verb_slots
+                        .push((entry_id.to_string(), raw_tags.join(".")));
+                    continue;
+                }
             }
+            pairs.push((Feature::VerbForm, Value::Fin));
         }
 
         let Ok(slot) = Slot::new(pairs) else {
             continue;
         };
-        let form_nfc: String = raw_form.trim().nfc().collect();
-        let list = by_slot.entry(slot).or_default();
-        if form_nfc != "-" && !list.contains(&form_nfc) {
-            list.push(form_nfc);
+
+        let cell = raw_by_slot.entry(slot).or_default();
+        if trimmed.starts_with('-') && trimmed.len() > 1 {
+            cell.suffixes.push(trimmed.to_string());
+        } else {
+            let norm: String = trimmed.trim_start_matches('*').nfc().collect();
+            if !norm.is_empty() && !cell.full_forms.contains(&norm) {
+                cell.full_forms.push(norm);
+            }
         }
     }
 
-    by_slot
-        .into_iter()
-        .map(|(slot, forms)| ReferenceForm { slot, forms })
-        .collect()
+    let mut out = Vec::with_capacity(raw_by_slot.len());
+    for (slot, raw_cell) in raw_by_slot {
+        let mut forms_out = raw_cell.full_forms.clone();
+        if !raw_cell.suffixes.is_empty() {
+            if let Some(sibling) = raw_cell.full_forms.first() {
+                for suf in raw_cell.suffixes {
+                    if let Some(expanded) = expand_suffix_against_sibling(sibling, &suf) {
+                        let norm: String = expanded.trim_start_matches('*').nfc().collect();
+                        if !norm.is_empty() && !forms_out.contains(&norm) {
+                            forms_out.push(norm);
+                        }
+                    } else {
+                        report.suffix_only_wiktionary_cells.push((
+                            entry_id.to_string(),
+                            slot.to_string(),
+                            suf,
+                        ));
+                    }
+                }
+            } else {
+                for suf in raw_cell.suffixes {
+                    report.suffix_only_wiktionary_cells.push((
+                        entry_id.to_string(),
+                        slot.to_string(),
+                        suf,
+                    ));
+                }
+            }
+        }
+        if !forms_out.is_empty() {
+            out.push(ReferenceForm {
+                slot,
+                forms: forms_out,
+            });
+        }
+    }
+
+    out
 }
 
-fn expand_hyphen_form(lemma: &str, cls: &ClassInfo, raw_form: &str) -> String {
-    if !raw_form.starts_with('-') || raw_form == "-" {
-        return raw_form.to_string();
+/// Expands an abbreviated Wiktionary hyphen suffix (such as `"-īs"` or `"-atō"`) against a
+/// sibling full form in the same table cell, matching `wurda-lexicon`'s builder rules.
+fn expand_suffix_against_sibling(sibling: &str, raw_suffix: &str) -> Option<String> {
+    let suffix = raw_suffix.strip_prefix('-')?;
+    if suffix.is_empty() {
+        return None;
     }
-    let suffix = &raw_form[1..];
-    // -īs in ja-stems contracts over the preceding j-stem (abahandijaz -> abahandīs).
+    let clean_sib = sibling.trim().trim_start_matches('*');
     if suffix == "īs"
-        && cls.id == "adj.ja"
-        && let Some(root) = lemma.strip_suffix("ijaz")
+        && let Some(stem) = clean_sib.strip_suffix("ijas")
     {
-        return format!("{root}{suffix}");
+        return Some(format!("{stem}{suffix}"));
     }
-    let stem = match &cls.stem {
-        StemRule::Strip { strip } => lemma.strip_suffix(strip.as_str()).unwrap_or(lemma),
-        StemRule::StripAny { strip_any } => strip_any
-            .iter()
-            .find_map(|s| lemma.strip_suffix(s.as_str()))
-            .unwrap_or(lemma),
-        _ => lemma,
-    };
-    format!("{stem}{suffix}")
+    for ending in ["asuh", "as", "ą", "į", "ų"] {
+        if let Some(stem) = clean_sib.strip_suffix(ending) {
+            return Some(format!("{stem}{suffix}"));
+        }
+    }
+    None
+}
+
+/// Normalizes a lemma to its ASCII-safe URL slug matching `wurda-lexicon-builder`'s `lemma_slug`.
+fn lemma_slug(lemma: &str) -> String {
+    let mut slug = String::with_capacity(lemma.len());
+    let mut pending_hyphen = false;
+
+    for ch in lemma.nfd() {
+        if is_combining_mark(ch) {
+            continue;
+        }
+        match ch {
+            'þ' | 'Þ' => push_slug_segment(&mut slug, &mut pending_hyphen, "th"),
+            'ƕ' | 'Ƕ' => push_slug_segment(&mut slug, &mut pending_hyphen, "hw"),
+            'æ' | 'Æ' => push_slug_segment(&mut slug, &mut pending_hyphen, "ae"),
+            other => {
+                for lower in other.to_lowercase() {
+                    if lower.is_ascii_lowercase() || lower.is_ascii_digit() {
+                        if pending_hyphen && !slug.is_empty() {
+                            slug.push('-');
+                        }
+                        pending_hyphen = false;
+                        slug.push(lower);
+                    } else if !slug.is_empty() {
+                        pending_hyphen = true;
+                    }
+                }
+            }
+        }
+    }
+
+    if slug.is_empty() {
+        slug.push_str("entry");
+    }
+    slug
+}
+
+fn push_slug_segment(slug: &mut String, pending_hyphen: &mut bool, seg: &str) {
+    if *pending_hyphen && !slug.is_empty() {
+        slug.push('-');
+    }
+    *pending_hyphen = false;
+    slug.push_str(seg);
+}
+
+fn is_combining_mark(ch: char) -> bool {
+    matches!(
+        ch as u32,
+        0x0300..=0x036F | 0x1AB0..=0x1AFF | 0x1DC0..=0x1DFF | 0x20D0..=0x20FF | 0xFE20..=0xFE2F
+    )
 }
 
 fn classify_difference_bucket(class_id: &str, diff: &Difference) -> &'static str {
@@ -836,7 +1141,7 @@ fn classify_difference_bucket(class_id: &str, diff: &Difference) -> &'static str
     {
         return "SF-426: Sievers -j- vs -ij- on light i/i-jo/u stems";
     }
-    "SF-436: per-entry curated override (stem alternation, optional parens, or defective/variant slot)"
+    "Unexplained (not yet accepted or resolved)"
 }
 
 fn join_slice(items: &[&str]) -> String {

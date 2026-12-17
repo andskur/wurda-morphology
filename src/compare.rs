@@ -152,18 +152,19 @@ pub(crate) fn compare_paradigm(
 }
 
 /// Returns `true` if `diff` matches an entry in `accepted` for `entry_id` after NFC normalization.
+///
+/// `entry_id` follows the Lexicon `<lang>/<slug>-<n>` convention (such as `"gem-pro/winiz-1"`).
 pub(crate) fn is_accepted_diff(
     accepted: &[AcceptedDifference],
     entry_id: &str,
     diff: &Difference,
 ) -> bool {
-    let target_id = normalize_nfc(entry_id.trim_start_matches('*'));
+    let target_id = normalize_nfc(entry_id);
     let w_set: BTreeSet<&str> = diff.wurda_forms.iter().map(String::as_str).collect();
     let r_set: BTreeSet<&str> = diff.wiktionary_forms.iter().map(String::as_str).collect();
 
     accepted.iter().any(|acc| {
-        if normalize_nfc(acc.entry_id.trim_start_matches('*')) != target_id || acc.slot != diff.slot
-        {
+        if normalize_nfc(&acc.entry_id) != target_id || acc.slot != diff.slot {
             return false;
         }
         let acc_w: BTreeSet<String> = acc.wurda_forms.iter().map(|s| normalize_nfc(s)).collect();
