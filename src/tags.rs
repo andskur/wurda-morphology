@@ -504,6 +504,13 @@ impl TagSet {
                         format!("duplicate value '{}'", val.id.as_str()),
                     ));
                 }
+                if val.implied && !val.wiktionary.is_empty() {
+                    return Err((
+                        format!("{prefix}.feature[{fi}].value[{vi}].wiktionary"),
+                        "implied = true cannot be combined with non-empty wiktionary tags"
+                            .to_string(),
+                    ));
+                }
                 if !val.implied && val.wiktionary.is_empty() {
                     return Err((
                         format!("{prefix}.feature[{fi}].value[{vi}].wiktionary"),

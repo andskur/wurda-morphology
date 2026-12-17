@@ -93,7 +93,10 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
         a_neut.slots[11].endings,
         vec![Ending {
             text: "amiz".to_string(),
-            source: Some("ProtoGermanicDictionary:NounInflectionService.swift:91".to_string()),
+            source: Some(
+                "ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/NounInflectionService.swift:91"
+                    .to_string()
+            ),
         }]
     );
 
@@ -256,14 +259,17 @@ fn runtime_loader_rejects_corrupt_and_invalid_table_packs() {
     assert_eq!(err.code(), "table_pack");
     assert!(err.to_string().contains("postcard"));
 
-    // 9. Valid SHA-256, duplicate class -> names offending field path
+    // 9. Valid SHA-256, duplicate class -> names offending field path and reason
     let mut dup_class_payload = clone_builtin_payload();
+    let dup_idx = dup_class_payload.languages[0].classes.len();
     let first_class = dup_class_payload.languages[0].classes[0].clone();
     dup_class_payload.languages[0].classes.push(first_class);
     let raw = postcard::to_allocvec(&dup_class_payload).expect("serialize");
     let err = Morphology::from_table_pack(&build_pack_with_raw_payload(b"1", &raw))
         .expect_err("duplicate class");
-    assert!(err.to_string().contains("classes["), "{err}");
+    let err_msg = err.to_string();
+    assert!(err_msg.contains(&format!("classes[{dup_idx}].id")), "{err}");
+    assert!(err_msg.contains("duplicate class"), "{err}");
 
     // 10. Valid SHA-256, unknown rule reference -> names offending field path
     let mut bad_rule_payload = clone_builtin_payload();
@@ -314,6 +320,15 @@ fn runtime_loader_rejects_corrupt_and_invalid_table_packs() {
         err.to_string().contains("slots[Case=Nom|Number=Dual]"),
         "{err}"
     );
+}
+
+#[test]
+fn inline_rule_context_rejects_combining_marks() {
+    use wurda_morphology::parse_context;
+
+    let classes = BTreeMap::new();
+    let err = parse_context("[į\u{0304}]", &classes).expect_err("combining mark in inline set");
+    assert!(err.contains("combining marks"), "{err}");
 }
 
 #[cfg(feature = "authoring")]
@@ -390,6 +405,34 @@ mod authoring_tests {
         )
         .expect_err("duplicate wiktionary tag");
         assert!(err.to_string().contains("wiktionary[0]"), "{err}");
+
+        let implied_with_wikt = tags_src.replacen(
+            "implied = true\nwiktionary = []",
+            "implied = true\nwiktionary = [\"finite\"]",
+            1,
+        );
+        let err = compile_language_strings(
+            "2026.12.1",
+            "tags.toml",
+            &implied_with_wikt,
+            &[LanguageSources {
+                language: "gem-pro",
+                tables: &[(
+                    "gem-pro/nouns.toml",
+                    include_str!("../data/gem-pro/nouns.toml"),
+                )],
+                rules_file: (
+                    "gem-pro/rules.toml",
+                    include_str!("../data/gem-pro/rules.toml"),
+                ),
+                accepted_file: (
+                    "gem-pro/accepted.toml",
+                    include_str!("../data/gem-pro/accepted.toml"),
+                ),
+            }],
+        )
+        .expect_err("implied with non-empty wiktionary list");
+        assert!(err.to_string().contains("wiktionary"), "{err}");
 
         let unordered_slot =
             tags_src.replacen("\"Case=Nom|Number=Sing\"", "\"Number=Sing|Case=Nom\"", 1);
@@ -599,6 +642,118 @@ examples = ["swirdis"]
         )
         .expect_err("unknown letter class in context");
         assert!(err.to_string().contains("rule[0].right_context"), "{err}");
+
+        let combining_in_inline_set = r#"
+format_version = 1
+language = "gem-pro"
+
+[[rule]]
+id = "gem.raise-e"
+match = "e"
+right_context = "[į̄]"
+action = { replace = "i" }
+mode = "variant"
+sources = ["Ringe 2017"]
+examples = ["swirdis"]
+"#;
+        let err = compile_language_strings(
+            "2026.12.1",
+            "tags.toml",
+            include_str!("../data/tags.toml"),
+            &[LanguageSources {
+                language: "gem-pro",
+                tables: &[(
+                    "gem-pro/nouns.toml",
+                    include_str!("../data/gem-pro/nouns.toml"),
+                )],
+                rules_file: ("gem-pro/rules.toml", combining_in_inline_set),
+                accepted_file: (
+                    "gem-pro/accepted.toml",
+                    include_str!("../data/gem-pro/accepted.toml"),
+                ),
+            }],
+        )
+        .expect_err("combining mark in inline context set");
+        assert_eq!(err.file, "gem-pro/rules.toml");
+        assert!(err.to_string().contains("rule[0].right_context"), "{err}");
+
+        let dup_class_toml = r#"
+format_version = 1
+language = "gem-pro"
+
+[[class]]
+id = "noun.a.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "ą"
+stem = { strip = "ą" }
+source = "wiktionary:gem-decl-noun"
+
+[[class]]
+id = "noun.a.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "ą"
+stem = { strip = "ą" }
+source = "wiktionary:gem-decl-noun"
+"#;
+        let err = compile_language_strings(
+            "2026.12.1",
+            "tags.toml",
+            include_str!("../data/tags.toml"),
+            &[LanguageSources {
+                language: "gem-pro",
+                tables: &[("gem-pro/nouns.toml", dup_class_toml)],
+                rules_file: (
+                    "gem-pro/rules.toml",
+                    include_str!("../data/gem-pro/rules.toml"),
+                ),
+                accepted_file: (
+                    "gem-pro/accepted.toml",
+                    include_str!("../data/gem-pro/accepted.toml"),
+                ),
+            }],
+        )
+        .expect_err("duplicate class in TOML");
+        assert_eq!(err.file, "gem-pro/nouns.toml");
+        assert!(err.to_string().contains("class[1].id"), "{err}");
+        assert!(err.to_string().contains("duplicate class"), "{err}");
+
+        let bad_rule_class_empty = r#"
+format_version = 1
+language = "gem-pro"
+
+[classes]
+Bad = [""]
+
+[[rule]]
+id = "gem.raise-e"
+match = "e"
+action = { replace = "i" }
+mode = "variant"
+sources = ["Ringe 2017"]
+examples = ["swirdis"]
+"#;
+        let err = wurda_morphology::authoring::compiler::compile_sources(
+            "2026.12.1",
+            "tags.toml",
+            include_str!("../data/tags.toml"),
+            &[LanguageSources {
+                language: "gem-pro",
+                tables: &[(
+                    "gem-pro/nouns.toml",
+                    include_str!("../data/gem-pro/nouns.toml"),
+                )],
+                rules_file: ("gem-pro/rules.toml", bad_rule_class_empty),
+                accepted_file: (
+                    "gem-pro/accepted.toml",
+                    include_str!("../data/gem-pro/accepted.toml"),
+                ),
+            }],
+        )
+        .expect_err("empty rule class entry");
+        assert_eq!(err.file, "gem-pro/rules.toml");
+        assert_eq!(err.field, "classes.Bad[0]");
 
         let bad_accepted = r#"
 format_version = 1

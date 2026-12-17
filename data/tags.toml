@@ -148,7 +148,7 @@ wiktionary = ["past"]
 id = "VerbForm"
 local = false
 
-# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki; confirmed in SF-372.
+# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki; to be confirmed in SF-372.
 [[feature.value]]
 id = "Fin"
 implied = true

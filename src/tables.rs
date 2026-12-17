@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use serde::{Deserialize, Serialize};
 use unicode_normalization::is_nfc;
 
-use crate::rules::JunctionRule;
+use crate::rules::{JunctionRule, validate_rule_classes};
 use crate::tags::{Gender, PartOfSpeech, Slot, TagSet};
 
 /// Summary metadata for a language present in a table pack.
@@ -167,28 +167,7 @@ fn validate_language_table(
     lang: &LanguageTable,
     tags: &TagSet,
 ) -> Result<(), (String, String)> {
-    for (name, letters) in &lang.rule_classes {
-        if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
-            return Err((
-                format!("{prefix}.rule_classes.{name}"),
-                "rule class name must be non-empty ASCII identifier".to_string(),
-            ));
-        }
-        if letters.is_empty() {
-            return Err((
-                format!("{prefix}.rule_classes.{name}"),
-                "rule class must contain at least one letter".to_string(),
-            ));
-        }
-        for (li, letter) in letters.iter().enumerate() {
-            if letter.is_empty() || !is_nfc(letter) {
-                return Err((
-                    format!("{prefix}.rule_classes.{name}[{li}]"),
-                    "rule class entry must be non-empty and Unicode NFC".to_string(),
-                ));
-            }
-        }
-    }
+    validate_rule_classes(&format!("{prefix}.rule_classes"), &lang.rule_classes)?;
 
     let mut rule_ids = BTreeSet::new();
     for (ri, rule) in lang.rules.iter().enumerate() {

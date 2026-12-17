@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use serde::Deserialize;
 use unicode_normalization::UnicodeNormalization;
 
-use crate::rules::{JunctionRule, RuleAction, RuleMode};
+use crate::rules::{JunctionRule, RuleAction, RuleMode, validate_rule_classes};
 use crate::tablepack::encode_table_pack;
 use crate::tables::{
     AcceptedDifference, ClassInfo, ClassSlot, Ending, LanguageTable, StemRule, TablePackPayload,
@@ -308,7 +308,10 @@ fn parse_rules(file: &str, expected_lang: &str, src: &str) -> Result<ParsedRules
         .into_iter()
         .map(|(k, v)| (k, v.into_iter().map(|s| nfc(&s)).collect()))
         .collect();
+    validate_rule_classes("classes", &classes)
+        .map_err(|(field, msg)| CompileError::new(file, field, msg))?;
     let mut rules = Vec::with_capacity(raw.rule.len());
+    let mut seen_rule_ids = BTreeSet::new();
     for (ri, r) in raw.rule.into_iter().enumerate() {
         let rule = JunctionRule {
             id: nfc(&r.id),
@@ -325,6 +328,13 @@ fn parse_rules(file: &str, expected_lang: &str, src: &str) -> Result<ParsedRules
         };
         rule.validate(&format!("rule[{ri}]"), &classes)
             .map_err(|(field, msg)| CompileError::new(file, field, msg))?;
+        if !seen_rule_ids.insert(rule.id.clone()) {
+            return Err(CompileError::new(
+                file,
+                format!("rule[{ri}].id"),
+                format!("duplicate rule '{}'", rule.id),
+            ));
+        }
         rules.push(rule);
     }
     Ok(ParsedRules { classes, rules })
@@ -336,6 +346,7 @@ fn parse_table_file(
     src: &str,
     tags: &TagSet,
     rule_ids: &BTreeSet<&str>,
+    seen_class_ids: &mut BTreeSet<String>,
 ) -> Result<Vec<ClassInfo>, CompileError> {
     let raw: RawTableFile =
         toml::from_str(src).map_err(|e| CompileError::new(file, "toml", e.to_string()))?;
@@ -399,19 +410,19 @@ fn parse_table_file(
         let mut indexed_slots = Vec::with_capacity(c.slots.len());
         for (slot_str, raw_endings) in c.slots {
             let slot = Slot::parse(&slot_str).map_err(|msg| {
-                CompileError::new(file, format!("class[{ci}].slots.{slot_str}"), msg)
+                CompileError::new(file, format!("class[{ci}].slots[{slot_str}]"), msg)
             })?;
             if slot.to_string() != slot_str {
                 return Err(CompileError::new(
                     file,
-                    format!("class[{ci}].slots.{slot_str}"),
+                    format!("class[{ci}].slots[{slot_str}]"),
                     format!("slot '{slot_str}' must be in canonical UD order '{slot}'"),
                 ));
             }
             let idx = tags.slot_index(pos, &slot).ok_or_else(|| {
                 CompileError::new(
                     file,
-                    format!("class[{ci}].slots.{slot_str}"),
+                    format!("class[{ci}].slots[{slot_str}]"),
                     format!(
                         "slot '{slot}' is not defined in tags.slot_order.{}",
                         pos.as_str()
@@ -449,6 +460,13 @@ fn parse_table_file(
         };
         validate_class(&format!("class[{ci}]"), &class, rule_ids, tags)
             .map_err(|(field, msg)| CompileError::new(file, field, msg))?;
+        if !seen_class_ids.insert(class.id.clone()) {
+            return Err(CompileError::new(
+                file,
+                format!("class[{ci}].id"),
+                format!("duplicate class '{}'", class.id),
+            ));
+        }
         classes.push(class);
     }
     Ok(classes)
@@ -509,6 +527,7 @@ pub fn compile_sources(
         let rule_ids: BTreeSet<&str> = parsed_rules.rules.iter().map(|r| r.id.as_str()).collect();
         let accepted = parse_accepted(lang.accepted_file.0, lang.language, lang.accepted_file.1)?;
         let mut classes = Vec::new();
+        let mut seen_class_ids = BTreeSet::new();
         for &(table_file, table_src) in lang.tables {
             classes.extend(parse_table_file(
                 table_file,
@@ -516,6 +535,7 @@ pub fn compile_sources(
                 table_src,
                 &tags,
                 &rule_ids,
+                &mut seen_class_ids,
             )?);
         }
         lang_tables.push(LanguageTable {

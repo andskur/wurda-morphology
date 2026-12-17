@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
+use unicode_normalization::char::is_combining_mark;
 use unicode_normalization::is_nfc;
 
 /// Whether a junction rule replaces a form or adds a variant alongside it.
@@ -107,6 +108,11 @@ pub fn parse_context(
             if body.is_empty() {
                 return Err(format!("empty inline letter set '{token}'"));
             }
+            if body.chars().any(is_combining_mark) {
+                return Err(format!(
+                    "inline letter set '{token}' must not contain combining marks; use a named [classes] entry for multi-code-point letters"
+                ));
+            }
             let chars: Vec<char> = body.chars().collect();
             atoms.push(ContextAtom::Set { chars, quantifier });
         } else {
@@ -132,6 +138,36 @@ fn split_quantifier(s: &str) -> (&str, Quantifier) {
     } else {
         (s, Quantifier::One)
     }
+}
+
+/// Validates declared letter classes used by junction rule contexts.
+pub fn validate_rule_classes(
+    prefix: &str,
+    classes: &BTreeMap<String, Vec<String>>,
+) -> Result<(), (String, String)> {
+    for (name, letters) in classes {
+        if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+            return Err((
+                format!("{prefix}.{name}"),
+                "rule class name must be non-empty ASCII identifier".to_string(),
+            ));
+        }
+        if letters.is_empty() {
+            return Err((
+                format!("{prefix}.{name}"),
+                "rule class must contain at least one letter".to_string(),
+            ));
+        }
+        for (li, letter) in letters.iter().enumerate() {
+            if letter.is_empty() || !is_nfc(letter) {
+                return Err((
+                    format!("{prefix}.{name}[{li}]"),
+                    "rule class entry must be non-empty and Unicode NFC".to_string(),
+                ));
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Ordered rewrite rule applied where stem meets ending.
