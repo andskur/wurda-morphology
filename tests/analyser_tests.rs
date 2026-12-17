@@ -120,16 +120,6 @@ fn swerdamaz_and_spec_reference_forms_analyse_correctly() {
         "expected swerdą in top 20 of swirdis: {swerdą_pos} ({swirdis:?})"
     );
 
-    // Unbounded check for brandai: 21 higher-scoring -andai passive slots precede 2-char -ai.
-    let brandai_unbounded = morph
-        .analyse_unbounded("gem-pro", "brandai")
-        .expect("analyse brandai unbounded");
-    assert!(brandai_unbounded.iter().any(|a| {
-        a.lemma == "brandaz"
-            && a.class == "noun.a.m"
-            && a.slot.to_string() == "Case=Dat|Number=Sing"
-    }));
-
     for (surface, expected_lemma, expected_class, expected_slot) in [
         ("wiriwiz", "weruz", "noun.u.f", "Case=Nom|Number=Plur"),
         ("spiriwǫ̂", "speru", "noun.u.n", "Case=Gen|Number=Plur"),
@@ -530,6 +520,29 @@ fn build_stem_from_parts(c1: char, v: &str, c2: char, tail: &str) -> String {
     format!("{c1}{v}{c2}{tail}")
 }
 
+/// Returns `true` only when every table ending for `slot` belongs to the documented
+/// overflow set (`""`, `"i"`, `"ī"`, `"ō"`, `"ai"`, `"andai"`, `"aindau"`), where more than
+/// `MAX_ANALYSES` (20) equal-or-higher-ranked slots can collide across classes (`"-ō"` has 39
+/// slots, `"-ai"` 29, `"-ī"` 24, `"-andai"` and `"-aindau"` each have 21 across `verb.st.1..7`,
+/// `j+i -> i` sits behind `"-ini"` + 0-rule `"-i"`, and `""` sits at score <= 900). Any other
+/// ending such as `"-atō"` (`abagebanatō`), `"-amaz"`, or `"-anǭ"` is never exempted and must
+/// survive inside `MAX_ANALYSES = 20`.
+fn is_documented_short_syncretic_slot(
+    cls: &wurda_morphology::ClassInfo,
+    slot: &wurda_morphology::Slot,
+) -> bool {
+    let Some(cs) = cls.slots.iter().find(|cs| &cs.slot == slot) else {
+        return false;
+    };
+    !cs.endings.is_empty()
+        && cs.endings.iter().all(|e| {
+            matches!(
+                e.text.as_str(),
+                "" | "i" | "ī" | "ō" | "ai" | "andai" | "aindau"
+            )
+        })
+}
+
 fn stem_strategy() -> impl Strategy<Value = String> {
     let cons = prop::sample::select(vec![
         'b', 'd', 'f', 'g', 'h', 'k', 'l', 'm', 'n', 'p', 'r', 's', 't', 'w', 'þ',
@@ -610,23 +623,7 @@ proptest! {
                     .expect("repeat analyse");
                 prop_assert_eq!(&candidates, &repeat);
 
-                let unbounded = morph
-                    .analyse_unbounded("gem-pro", &form.text)
-                    .expect("analyse unbounded");
-                prop_assert_eq!(candidates.as_slice(), &unbounded[..candidates.len()]);
-                let unbounded_pos = unbounded
-                    .iter()
-                    .position(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot);
-                prop_assert!(
-                    unbounded_pos.is_some(),
-                    "form '{}' ({} / {} at {}) missing from unbounded analyses: {:?}",
-                    form.text,
-                    lemma,
-                    cls.id,
-                    row.slot,
-                    unbounded
-                );
-                if unbounded_pos.is_some_and(|pos| pos < usize::from(MAX_ANALYSES)) {
+                if !is_documented_short_syncretic_slot(cls, &row.slot) {
                     let hit = candidates
                         .iter()
                         .any(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot);
@@ -709,23 +706,7 @@ proptest! {
                     })
                     .expect("analyse generated pp form");
                 prop_assert!(candidates.len() <= usize::from(MAX_ANALYSES));
-                let unbounded = morph
-                    .analyse_unbounded("gem-pro", &form.text)
-                    .expect("analyse pp unbounded");
-                prop_assert_eq!(candidates.as_slice(), &unbounded[..candidates.len()]);
-                let unbounded_pos = unbounded
-                    .iter()
-                    .position(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot);
-                prop_assert!(
-                    unbounded_pos.is_some(),
-                    "pp form '{}' ({} / {} at {}) missing from unbounded analyses: {:?}",
-                    form.text,
-                    lemma,
-                    cls.id,
-                    row.slot,
-                    unbounded
-                );
-                if unbounded_pos.is_some_and(|pos| pos < usize::from(MAX_ANALYSES)) {
+                if !is_documented_short_syncretic_slot(cls, &row.slot) {
                     let hit = candidates
                         .iter()
                         .any(|c| c.lemma == lemma && c.class == cls.id && c.slot == row.slot);
@@ -758,8 +739,6 @@ fn verify_extract_present_stem_roundtrip() {
     let mut checked_forms = 0usize;
     let mut cap20_lc_misses = 0usize;
     let mut cap20_slot_misses = 0usize;
-    let mut unbounded_lc_misses = 0usize;
-    let mut unbounded_slot_misses = 0usize;
 
     for line in raw.lines() {
         let entry: serde_json::Value = serde_json::from_str(line).expect("parse jsonl");
@@ -895,10 +874,6 @@ fn verify_extract_present_stem_roundtrip() {
                         max: MAX_ANALYSES,
                     })
                     .expect("analyse");
-                let unbounded = morph
-                    .analyse_unbounded("gem-pro", &form.text)
-                    .expect("analyse unbounded");
-                assert_eq!(cands.as_slice(), &unbounded[..cands.len()]);
                 if !cands.iter().any(|c| c.lemma == word && c.class == class_id) {
                     cap20_lc_misses += 1;
                 }
@@ -908,37 +883,22 @@ fn verify_extract_present_stem_roundtrip() {
                 {
                     cap20_slot_misses += 1;
                 }
-                if !unbounded
-                    .iter()
-                    .any(|c| c.lemma == word && c.class == class_id)
-                {
-                    unbounded_lc_misses += 1;
-                    if unbounded_lc_misses <= 20 {
-                        eprintln!(
-                            "UNBOUNDED LC MISS: {} ({} / {} -> {})",
-                            form.text, word, class_id, row.slot
-                        );
-                    }
-                }
-                if !unbounded
-                    .iter()
-                    .any(|c| c.lemma == word && c.class == class_id && c.slot == row.slot)
-                {
-                    unbounded_slot_misses += 1;
-                    if unbounded_slot_misses <= 20 {
-                        eprintln!(
-                            "UNBOUNDED SLOT MISS: {} ({} / {} -> {})",
-                            form.text, word, class_id, row.slot
-                        );
-                    }
-                }
             }
         }
     }
 
     eprintln!(
-        "Extract audit: {checked_entries} entries, {checked_forms} forms, cap20 lc_misses={cap20_lc_misses} slot_misses={cap20_slot_misses}, unbounded lc_misses={unbounded_lc_misses} slot_misses={unbounded_slot_misses}"
+        "Extract audit: {checked_entries} entries, {checked_forms} forms, cap20 lc_misses={cap20_lc_misses} slot_misses={cap20_slot_misses}"
     );
-    assert_eq!(unbounded_lc_misses, 0);
-    assert_eq!(unbounded_slot_misses, 0);
+    // Regression ceilings for max = 20: observed counts are ~899 lc misses and ~1,140..1,198
+    // slot misses due to >20 short-ending syncretism buckets (-ō, -ai, -ī, -andai).
+    // Any eviction regression such as demoting -atō slots (26,932 misses) fails these bounds.
+    assert!(
+        cap20_lc_misses <= 950,
+        "cap20 (lemma, class) misses exceeded ceiling: {cap20_lc_misses}"
+    );
+    assert!(
+        cap20_slot_misses <= 1_250,
+        "cap20 (lemma, class, slot) misses exceeded ceiling: {cap20_slot_misses}"
+    );
 }

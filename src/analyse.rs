@@ -177,7 +177,8 @@ pub(crate) fn analyse_form(
     analyse_form_with_cap(engine, req, Some(cap))
 }
 
-pub(crate) fn analyse_form_unbounded(
+#[cfg(test)]
+fn analyse_form_unbounded(
     engine: &Morphology,
     req: &AnalyseRequest<'_>,
 ) -> Result<Vec<Analysis>, MorphError> {
@@ -222,9 +223,9 @@ fn analyse_form_with_cap(
             .then_with(|| a.analysis.undone_rules.cmp(&b.analysis.undone_rules))
     });
 
-    // Deduplicate by (class_idx, slot_idx, lemma) while preserving descending score
-    // (longer ending first, then fewer undone rules) and tie-breaks, grouping a class+lemma's
-    // syncretic slots together right after its primary slot.
+    // Deduplicate by (class_idx, slot_idx, lemma) in exact sort order:
+    // (score DESC, has_lemma_ending DESC, glide_score DESC, class_idx ASC, slot_idx ASC,
+    // lemma ASC, undone_rules ASC).
     let mut seen_slot_keys: BTreeSet<(usize, usize, String)> = BTreeSet::new();
     let mut out = Vec::with_capacity(cap.unwrap_or(ranked.len()));
     for cand in ranked {
@@ -413,4 +414,117 @@ fn compute_score(ending_chars: usize, undone_rules_count: usize) -> u32 {
     let ending_pts = (ending_chars as u32).saturating_mul(1_000);
     let rule_penalty = (undone_rules_count as u32).min(9).saturating_mul(100);
     ending_pts.saturating_add(900 - rule_penalty)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{GenerateRequest, PrincipalParts};
+
+    #[test]
+    fn unbounded_analysis_recovers_all_forms_and_matches_capped_prefix() {
+        let morph = Morphology::builtin();
+
+        let brandai_unbounded = analyse_form_unbounded(
+            morph,
+            &AnalyseRequest {
+                language: "gem-pro",
+                form: "brandai",
+                max: MAX_ANALYSES,
+            },
+        )
+        .expect("analyse brandai unbounded");
+        assert!(brandai_unbounded.iter().any(|a| {
+            a.lemma == "brandaz"
+                && a.class == "noun.a.m"
+                && a.slot.to_string() == "Case=Dat|Number=Sing"
+        }));
+
+        let capped = morph
+            .analyse(&AnalyseRequest {
+                language: "gem-pro",
+                form: "brandai",
+                max: MAX_ANALYSES,
+            })
+            .expect("analyse brandai capped");
+        assert_eq!(capped.as_slice(), &brandai_unbounded[..capped.len()]);
+
+        // Verify 0 misses across all classes on representative stems when cap=20 is lifted.
+        for cls in morph.classes("gem-pro").expect("classes") {
+            let suffix = match &cls.stem {
+                StemRule::Strip { strip } => strip.as_str(),
+                StemRule::StripAny { strip_any } => strip_any[0].as_str(),
+                StemRule::PrincipalParts { .. } => "aną",
+                StemRule::FullOverride => continue,
+            };
+            let stem = if cls.id.contains(".ja.")
+                || cls.id.ends_with(".ja")
+                || cls.id == "noun.jo.f"
+                || cls.id.starts_with("verb.st-j.")
+            {
+                "harj"
+            } else if cls.id == "adj.wa" {
+                "garw"
+            } else {
+                "swerd"
+            };
+            let lemma = format!("{stem}{suffix}");
+            let pp = matches!(cls.stem, StemRule::PrincipalParts { .. }).then(|| PrincipalParts {
+                present: stem.to_string(),
+                past_sing: format!("{stem}a"),
+                past_plur: format!("{stem}u"),
+                past_participle: format!("{stem}an"),
+            });
+            let paradigm = morph
+                .generate(&GenerateRequest {
+                    language: "gem-pro",
+                    lemma: &lemma,
+                    class: &cls.id,
+                    gender: cls.gender,
+                    stems: pp.as_ref(),
+                    overrides: &[],
+                })
+                .expect("generate");
+
+            let is_pp3 = matches!(cls.stem, StemRule::PrincipalParts { count: 3 });
+            for row in &paradigm.rows {
+                if pp.is_some() {
+                    let s = row.slot.to_string();
+                    let present_slot = if is_pp3 {
+                        s == "VerbForm=Inf"
+                            || s == "Tense=Pres|VerbForm=Part"
+                            || (s.contains("Tense=Pres") && s.contains("Mood=Sub"))
+                            || (s.contains("Tense=Pres")
+                                && s.contains("Mood=Ind")
+                                && !s.contains("Number=Sing"))
+                    } else {
+                        s == "VerbForm=Inf" || s.contains("Tense=Pres")
+                    };
+                    if !present_slot {
+                        continue;
+                    }
+                }
+                for form in &row.forms {
+                    let unbounded = analyse_form_unbounded(
+                        morph,
+                        &AnalyseRequest {
+                            language: "gem-pro",
+                            form: &form.text,
+                            max: MAX_ANALYSES,
+                        },
+                    )
+                    .expect("unbounded");
+                    assert!(
+                        unbounded.iter().any(|a| {
+                            a.lemma == lemma && a.class == cls.id && a.slot == row.slot
+                        }),
+                        "missing ({lemma}, {}, {}) for '{}'",
+                        cls.id,
+                        row.slot,
+                        form.text
+                    );
+                }
+            }
+        }
+    }
 }

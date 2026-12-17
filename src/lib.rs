@@ -166,23 +166,6 @@ impl Morphology {
         analyse::analyse_form(self, req)
     }
 
-    /// Analyses `form` without capping at `MAX_ANALYSES` (intended for tests and extract audits).
-    #[doc(hidden)]
-    pub fn analyse_unbounded(
-        &self,
-        language: &str,
-        form: &str,
-    ) -> Result<Vec<Analysis>, MorphError> {
-        analyse::analyse_form_unbounded(
-            self,
-            &AnalyseRequest {
-                language,
-                form,
-                max: MAX_ANALYSES,
-            },
-        )
-    }
-
     pub(crate) fn find_language_compiled(
         &self,
         language: &str,
