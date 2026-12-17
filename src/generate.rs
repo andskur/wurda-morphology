@@ -63,6 +63,15 @@ pub(crate) fn generate_paradigm(
     engine: &Morphology,
     req: &GenerateRequest<'_>,
 ) -> Result<Paradigm, MorphError> {
+    let (lang, compiled) = engine.find_language_compiled(req.language)?;
+    let Some(&class_idx) = compiled.class_index.get(req.class) else {
+        return Err(MorphError::UnknownClass {
+            id: req.class.to_string(),
+        });
+    };
+    let class = &lang.classes[class_idx];
+    let class_rule_indices = &compiled.class_rules[class_idx];
+
     if req.overrides.len() > MAX_OVERRIDES_PER_ENTRY {
         return Err(MorphError::InputTooLong {
             field: "overrides".to_string(),
@@ -73,36 +82,26 @@ pub(crate) fn generate_paradigm(
     let lemma: String = req.lemma.nfc().collect();
     check_max_chars("lemma", &lemma)?;
 
-    let stems = normalize_and_check_stems(req.stems)?;
-    let overrides = normalize_and_check_overrides(req.overrides)?;
-
-    let (lang, compiled) = engine.find_language_compiled(req.language)?;
-    let Some(&class_idx) = compiled.class_index.get(req.class) else {
-        return Err(MorphError::UnknownClass {
-            id: req.class.to_string(),
-        });
-    };
-    let class = &lang.classes[class_idx];
-    let class_rule_indices = &compiled.class_rules[class_idx];
-
     if let (Some(expected), Some(actual)) = (class.gender, req.gender)
         && expected != actual
     {
-        return Err(MorphError::LemmaClassMismatch {
-            lemma,
+        return Err(MorphError::GenderMismatch {
             class: class.id.clone(),
-            expected_ending: format!("gender={expected}"),
+            expected,
+            actual,
         });
     }
 
+    let stems = normalize_and_check_stems(req.stems)?;
     if !matches!(class.stem, StemRule::PrincipalParts { .. }) && stems.is_some() {
         return Err(MorphError::BadOverride {
             slot: "stems".to_string(),
         });
     }
 
+    let overrides = normalize_and_check_overrides(req.overrides)?;
     let derived = derive_stems(&lemma, class, stems.as_ref())?;
-    let mut rows = apply_all_overrides(
+    let rows = apply_all_overrides(
         engine.tags(),
         lang,
         compiled,
@@ -119,9 +118,6 @@ pub(crate) fn generate_paradigm(
             class: class.id.clone(),
         });
     }
-
-    // Ensure final paradigm row slice stays canonically sorted if constructed without Full.
-    let _ = &mut rows;
 
     Ok(Paradigm {
         lemma,
@@ -167,6 +163,11 @@ fn normalize_and_check_overrides(raw: &[Override]) -> Result<Vec<NormalizedOverr
     for ov in raw {
         match ov {
             Override::Forms { slot, forms } => {
+                if forms.is_empty() {
+                    return Err(MorphError::BadOverride {
+                        slot: slot.to_string(),
+                    });
+                }
                 let mut norm_forms = Vec::with_capacity(forms.len());
                 for f in forms {
                     let text: String = f.nfc().collect();
@@ -469,10 +470,9 @@ fn apply_all_overrides(
         match ov {
             NormalizedOverride::Full { rows } => {
                 if full_rows.is_some() {
-                    let slot = rows
-                        .first()
-                        .map_or_else(|| "Full".to_string(), |r| r.slot.to_string());
-                    return Err(MorphError::BadOverride { slot });
+                    return Err(MorphError::BadOverride {
+                        slot: "<full>".to_string(),
+                    });
                 }
                 full_rows = Some(build_full_override_rows(tags, class.pos, rows)?);
             }

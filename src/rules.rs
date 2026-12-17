@@ -294,6 +294,11 @@ impl CompiledRule {
             let end = pos + self.match_pattern.len();
             let left_raw = &joined[..pos];
             let right_raw = &joined[end..];
+            if right_raw.chars().next().is_some_and(is_combining_mark) {
+                let step = joined[pos..].chars().next().map_or(1, char::len_utf8);
+                search_from = pos + step;
+                continue;
+            }
             let left_slice = normalize_context_slice(left_raw, self.left_has_junction);
             let right_slice = normalize_context_slice(right_raw, self.right_has_junction);
             if matches_left(&self.left_atoms, left_slice.as_ref(), classes)

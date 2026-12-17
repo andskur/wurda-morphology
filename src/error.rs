@@ -2,6 +2,8 @@
 
 use core::fmt;
 
+use crate::tags::Gender;
+
 /// Error returned by the Morphology runtime engine and table pack loader.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum MorphError {
@@ -43,6 +45,15 @@ pub enum MorphError {
         /// Configured upper limit in scalar values or items.
         limit: usize,
     },
+    /// Requested grammatical gender conflicts with the class's inherent gender.
+    GenderMismatch {
+        /// Target inflection class identifier.
+        class: String,
+        /// Inherent gender required by the class.
+        expected: Gender,
+        /// Conflicting gender supplied in the request.
+        actual: Gender,
+    },
     /// Table pack decoding, integrity verification, or validation failed.
     TablePack {
         /// Detailed reason naming the offending header or payload field.
@@ -60,6 +71,7 @@ impl MorphError {
             Self::MissingStems { .. } => "missing_stems",
             Self::BadOverride { .. } => "bad_override",
             Self::InputTooLong { .. } => "input_too_long",
+            Self::GenderMismatch { .. } => "gender_mismatch",
             Self::TablePack { .. } => "table_pack",
         }
     }
@@ -88,6 +100,14 @@ impl fmt::Display for MorphError {
             Self::InputTooLong { field, limit } => {
                 write!(f, "input_too_long: field '{field}' exceeds limit {limit}")
             }
+            Self::GenderMismatch {
+                class,
+                expected,
+                actual,
+            } => write!(
+                f,
+                "gender_mismatch: class '{class}' expects gender '{expected}', got '{actual}'"
+            ),
             Self::TablePack { detail } => write!(f, "table_pack: {detail}"),
         }
     }

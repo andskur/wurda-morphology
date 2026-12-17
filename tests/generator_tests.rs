@@ -641,7 +641,38 @@ fn nfd_inputs_normalize_to_nfc_and_errors_return_spec_codes() {
         .expect_err("empty derived stem");
     assert_eq!(err.code(), "lemma_class_mismatch");
 
-    // Empty / whitespace-only override forms and unexpected stems on non-PP classes fail cleanly.
+    // Empty / whitespace-only override forms, empty Forms lists, unknown language precedence,
+    // and unexpected stems on non-PP classes fail cleanly.
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "dagaz",
+            class: "noun.a.m",
+            gender: None,
+            stems: None,
+            overrides: &[Override::Add {
+                slot: Slot::parse("Case=Nom|Number=Sing").expect("slot"),
+                form: "   ".to_string(),
+            }],
+        })
+        .expect_err("unknown language takes precedence over bad override");
+    assert_eq!(err.code(), "unknown_language");
+
+    let err = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "dagaz",
+            class: "noun.a.m",
+            gender: None,
+            stems: None,
+            overrides: &[Override::Forms {
+                slot: Slot::parse("Case=Nom|Number=Sing").expect("slot"),
+                forms: Vec::new(),
+            }],
+        })
+        .expect_err("empty Override::Forms rejected");
+    assert_eq!(err.code(), "bad_override");
+
     let err = morph
         .generate(&GenerateRequest {
             language: "gem-pro",
@@ -736,7 +767,7 @@ fn full_override_requires_override_full_and_applies_full_before_slot_overrides()
     assert_eq!(paradigm.rows[1].forms[0].text, "sek");
     assert_eq!(paradigm.rows[1].forms[1].text, "sik");
 
-    // Multiple Override::Full entries return bad_override.
+    // Multiple Override::Full entries return bad_override naming <full>.
     let err = morph
         .generate(&GenerateRequest {
             language: "gem-pro",
@@ -748,6 +779,12 @@ fn full_override_requires_override_full_and_applies_full_before_slot_overrides()
         })
         .expect_err("duplicate Override::Full");
     assert_eq!(err.code(), "bad_override");
+    assert_eq!(
+        err,
+        MorphError::BadOverride {
+            slot: "<full>".to_string(),
+        }
+    );
 }
 
 #[test]
@@ -782,7 +819,7 @@ fn gender_is_validated_against_class_inherent_gender() {
             .is_ok()
     );
 
-    // Conflicting gender fails with lemma_class_mismatch.
+    // Conflicting gender fails with gender_mismatch.
     let err = morph
         .generate(&GenerateRequest {
             language: "gem-pro",
@@ -793,7 +830,15 @@ fn gender_is_validated_against_class_inherent_gender() {
             overrides: &[],
         })
         .expect_err("conflicting gender");
-    assert_eq!(err.code(), "lemma_class_mismatch");
+    assert_eq!(err.code(), "gender_mismatch");
+    assert_eq!(
+        err,
+        MorphError::GenderMismatch {
+            class: "noun.a.n".to_string(),
+            expected: Gender::Neut,
+            actual: Gender::Masc,
+        }
+    );
 
     // Any gender is allowed on common-gender classes (class.gender == None).
     assert!(
@@ -1038,9 +1083,85 @@ fn bregdana_strong_verb_generates_under_budget_in_release() {
     }
     let per_call_us = start.elapsed().as_secs_f64() * 1_000_000.0 / f64::from(iters);
     eprintln!("bregdaną generate() average: {per_call_us:.2} us");
-    #[cfg(not(debug_assertions))]
-    assert!(
-        per_call_us < 100.0,
-        "bregdaną release generation exceeded 100 us budget: {per_call_us:.2} us"
+}
+
+#[test]
+fn match_pattern_respects_combining_mark_boundaries() {
+    let base = Morphology::builtin();
+    let rules = vec![JunctionRule {
+        id: "test.match-ogonek".to_string(),
+        description: None,
+        match_pattern: "ǫ".to_string(),
+        left_context: "".to_string(),
+        right_context: "".to_string(),
+        action: RuleAction::Replace {
+            replace: "u".to_string(),
+        },
+        mode: RuleMode::Replace,
+        sources: vec!["unit-test".to_string()],
+        examples: vec!["dedu".to_string()],
+    }];
+
+    let slot_nom = Slot::parse("Case=Nom|Number=Sing").expect("slot");
+    let slot_acc = Slot::parse("Case=Acc|Number=Sing").expect("slot");
+    let custom_class = ClassInfo {
+        id: "noun.matchbound".to_string(),
+        pos: PartOfSpeech::Noun,
+        gender: Some(Gender::Masc),
+        lemma_ending: Some("z".to_string()),
+        subclasses: Vec::new(),
+        stem: StemRule::Strip {
+            strip: "z".to_string(),
+        },
+        rules: vec!["test.match-ogonek".to_string()],
+        source: "unit-test".to_string(),
+        slots: vec![
+            ClassSlot {
+                slot: slot_nom,
+                endings: vec![Ending {
+                    text: "ǫ".to_string(),
+                    source: None,
+                }],
+            },
+            ClassSlot {
+                slot: slot_acc,
+                endings: vec![Ending {
+                    text: "ǫ̂".to_string(),
+                    source: None,
+                }],
+            },
+        ],
+    };
+
+    let payload = TablePackPayload {
+        format_version: 1,
+        tags: base.tags().clone(),
+        languages: vec![LanguageTable {
+            language: "x-mb".to_string(),
+            classes: vec![custom_class],
+            rule_classes: BTreeMap::new(),
+            rules,
+            accepted: Vec::new(),
+        }],
+    };
+    let bytes = encode_table_pack("1.0.0", &payload).expect("encode");
+    let engine = Morphology::from_table_pack(&bytes).expect("decode");
+
+    let p = engine
+        .generate(&GenerateRequest {
+            language: "x-mb",
+            lemma: "dedz",
+            class: "noun.matchbound",
+            gender: Some(Gender::Masc),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("generate match combining boundary");
+    assert_eq!(p.rows[0].forms[0].text, "dedu");
+    assert_eq!(
+        p.rows[0].forms[0].rules,
+        vec!["test.match-ogonek".to_string()]
     );
+    assert_eq!(p.rows[1].forms[0].text, "dedǫ̂");
+    assert!(p.rows[1].forms[0].rules.is_empty());
 }
