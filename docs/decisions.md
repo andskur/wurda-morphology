@@ -81,3 +81,43 @@ Earlier cross-engine and SF-369 decisions live in [wurda/docs/decisions.md](http
 - **Reason**: `noun.ja.m` and `noun.ja.n` strip `-az` / `-ą` keeping `j` per `docs/spec.md`; anchoring on `+` ensures `gem.sievers-ij` and `gem.vocalize-ji` fire only at the stem-ending junction when `SF-374` executes rules.
 - **Spec section**: Junction rules (`docs/spec.md` lines 171-180)
 - **PR**: `wurda-morphology#6` (`SF-370`)
+
+## `ADJ` slot order finalized for positive strong/weak and comparison
+
+- **Date**: 2026-12-17
+- **Question**: What canonical slot set and display order should `slot_order.ADJ` use in `data/tags.toml`?
+- **Options**: (1) Add `Degree=Pos` to all 60 positive slots and expand full 30-slot paradigms for `Cmp`/`Sup`, or (2) Use the 60 `Case|Gender|Number|Strength` slots (30 `Strong`, 30 `Weak`, matching Wiktionary `gem-decl-adj` 1:1) followed by `Degree=Cmp` and `Degree=Sup`.
+- **Choice**: Option (2), 60 positive `Case|Gender|Number|Strength` slots plus `Degree=Cmp` and `Degree=Sup`.
+- **Reason**: Wiktionary `gem-decl-adj` tags positive forms without a `positive` tag and emits `comparative` and `superlative` citation slots directly, while full comparative/superlative paradigms have standalone weak (`adj.in`/`adj.n`) or `a`-stem entries. Weak-only classes (`adj.n`, `adj.in`) populate the 30 `Strength=Weak` slots cleanly.
+- **Spec section**: Tag set (`docs/spec.md` lines 67-84) and Timeline `SF-371` (line 428)
+- **PR**: `wurda-morphology#7` (`SF-371`)
+
+## `adj.ja` strips `-az` keeping `j` and reuses `ja`-stem junction rules
+
+- **Date**: 2026-12-17
+- **Question**: Should `adj.ja` strip `-jaz` (dropping `j`) or strip `-az` (keeping `j`)?
+- **Options**: (1) Strip `-jaz`, or (2) Strip `-az` (keeping `j`) with `rules = ["gem.sievers-ij", "gem.vocalize-ji"]`.
+- **Choice**: Option (2), `stem = { strip = "az" }`.
+- **Reason**: Heavy `ja`-stem adjectives (`*wilþijaz`) and light `ja`-stem adjectives (`*midjaz`, `*niwjaz`) both end in `-az` and share the exact `ij+i -> ī` and `@C + j+i -> i` alternations (`midis`/`midiniz`, `wilþīs`/`wilþīniz`, `niwizô`/`niwistaz`) with `noun.ja.m`.
+- **Spec section**: Classes (`docs/spec.md` line 106)
+- **PR**: `wurda-morphology#7` (`SF-371`)
+
+## `adj.wa` retained as a spec row sharing `adj.a` endings
+
+- **Date**: 2026-12-17
+- **Question**: How should `adj.wa` be represented given that Wiktionary tags `*garwaz` as `a-stem`?
+- **Options**: (1) Drop `adj.wa`, or (2) Retain `adj.wa` in `data/gem-pro/adjectives.toml` with `adj.a` endings and note 0 separate `wa-stem` tags in `docs/class-census.md`.
+- **Choice**: Option (2), retain `adj.wa` with `adj.a` endings.
+- **Reason**: `docs/spec.md` lists `adj.wa` explicitly, and `*garwaz` preserves `w` in its stem (`garw-`) with identical endings to `adj.a`.
+- **Spec section**: Classes (`docs/spec.md` line 106)
+- **PR**: `wurda-morphology#7` (`SF-371`)
+
+## Adjective variant endings, `adj.in` NFC, and `SF-380` overrides
+
+- **Date**: 2026-12-17
+- **Question**: How should Wiktionary `gem-decl-adj` variants, `adj.in` feminine `į̄`, and irregular comparative/u-stem forms be modeled?
+- **Options**: (1) Omit Wiktionary variants or put unreviewed `accepted.toml` entries, or (2) Include attested Wiktionary variants (`-at`/`-atō`/`-jatō`, `-is`/`-īs`) with explicit provenance, normalize `į̄` to NFC `į̄`, use `-izô`/`-istaz` as default `Degree=Cmp`/`Sup`, and park lexical/stem exceptions on `SF-426` / `SF-380`.
+- **Choice**: Option (2).
+- **Reason**: `ComparisonService.swift` generates `-izô`/`-istaz` regularly, while lexical `-ōzô`/`-ōstaz` adjectives (12 extract entries), suppletives (`gōdaz`, `mikilaz`, etc.), labiovelar `u`-stems (`anguz`, `ganhuz`, `hnaskuz`, `þekuz`), and light `ja`-stem `-at` cannot be mixed into single class tables without over-generating forms.
+- **Spec section**: Paradigm tables and Overrides (`docs/spec.md` lines 118-192)
+- **PR**: `wurda-morphology#7` (`SF-371`)
