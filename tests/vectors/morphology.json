@@ -1,0 +1,434 @@
+{
+  "format_version": 1,
+  "language": "gem-pro",
+  "generate": [
+    {
+      "id": "noun-a-n-swerda",
+      "lemma": "swerdą",
+      "class": "noun.a.n",
+      "gender": "Neut",
+      "expected_slot_count": 12,
+      "slots": {
+        "Case=Nom|Number=Sing": [{ "text": "swerdą", "origin": "Generated", "rules": [] }],
+        "Case=Nom|Number=Plur": [{ "text": "swerdō", "origin": "Generated", "rules": [] }],
+        "Case=Gen|Number=Sing": [
+          { "text": "swerdas", "origin": "Generated", "rules": [] },
+          { "text": "swirdis", "origin": "Generated", "rules": ["gem.raise-e"] }
+        ],
+        "Case=Dat|Number=Plur": [{ "text": "swerdamaz", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "noun-ja-m-harjaz",
+      "lemma": "harjaz",
+      "class": "noun.ja.m",
+      "gender": "Masc",
+      "expected_slot_count": 12,
+      "slots": {
+        "Case=Voc|Number=Sing": [{ "text": "hari", "origin": "Generated", "rules": ["gem.vocalize-ji"] }],
+        "Case=Gen|Number=Sing": [
+          { "text": "harjas", "origin": "Generated", "rules": [] },
+          { "text": "haris", "origin": "Generated", "rules": ["gem.vocalize-ji"] }
+        ]
+      }
+    },
+    {
+      "id": "noun-ja-m-hirdijaz",
+      "lemma": "hirdijaz",
+      "class": "noun.ja.m",
+      "gender": "Masc",
+      "expected_slot_count": 12,
+      "slots": {
+        "Case=Gen|Number=Sing": [
+          { "text": "hirdijas", "origin": "Generated", "rules": [] },
+          { "text": "hirdīs", "origin": "Generated", "rules": ["gem.sievers-ij"] }
+        ]
+      }
+    },
+    {
+      "id": "noun-r-theuhter",
+      "lemma": "þeuhtēr",
+      "class": "noun.r",
+      "gender": "Masc",
+      "expected_slot_count": 12,
+      "slots": {
+        "Case=Nom|Number=Plur": [{ "text": "þiuhtriz", "origin": "Generated", "rules": ["gem.raise-eu"] }],
+        "Case=Dat|Number=Sing": [{ "text": "þiuhtri", "origin": "Generated", "rules": ["gem.raise-eu"] }],
+        "Case=Dat|Number=Plur": [{ "text": "þeuhtrumaz", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "noun-root-burgz",
+      "lemma": "burgz",
+      "class": "noun.root",
+      "gender": "Fem",
+      "expected_slot_count": 12,
+      "slots": {
+        "Case=Nom|Number=Sing": [{ "text": "burgz", "origin": "Generated", "rules": [] }],
+        "Case=Nom|Number=Plur": [{ "text": "burgiz", "origin": "Generated", "rules": [] }],
+        "Case=Voc|Number=Sing": [{ "text": "burg", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "noun-root-s-riks",
+      "lemma": "rīks",
+      "class": "noun.root.s",
+      "gender": "Masc",
+      "expected_slot_count": 12,
+      "slots": {
+        "Case=Nom|Number=Sing": [{ "text": "rīks", "origin": "Generated", "rules": [] }],
+        "Case=Nom|Number=Plur": [{ "text": "rīkiz", "origin": "Generated", "rules": [] }],
+        "Case=Voc|Number=Sing": [{ "text": "rīk", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "adj-a-langaz",
+      "lemma": "langaz",
+      "class": "adj.a",
+      "expected_slot_count": 62,
+      "slots": {
+        "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong": [{ "text": "langaz", "origin": "Generated", "rules": [] }],
+        "Degree=Cmp": [{ "text": "langizô", "origin": "Generated", "rules": [] }],
+        "Degree=Sup": [{ "text": "langistaz", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "adj-i-seliz",
+      "lemma": "sēliz",
+      "class": "adj.i",
+      "expected_slot_count": 62,
+      "slots": {
+        "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong": [
+          { "text": "sēlijas", "origin": "Generated", "rules": [] },
+          { "text": "sēlīs", "origin": "Generated", "rules": [] }
+        ],
+        "Degree=Cmp": [{ "text": "sēlizô", "origin": "Generated", "rules": [] }],
+        "Degree=Sup": [{ "text": "sēlistaz", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "verb-st3-belgana",
+      "lemma": "belganą",
+      "class": "verb.st.3",
+      "stems": {
+        "present": "belg",
+        "past_sing": "balg",
+        "past_plur": "bulg",
+        "past_participle": "bulg"
+      },
+      "expected_slot_count": 51,
+      "slots": {
+        "VerbForm=Inf": [{ "text": "belganą", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "bilgizi", "origin": "Generated", "rules": ["gem.raise-e-verb"] }],
+        "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act": [{ "text": "balht", "origin": "Generated", "rules": ["gem.past2s-velar-g"] }],
+        "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act": [{ "text": "bulgum", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass": [{ "text": "belgandai", "origin": "Generated", "rules": [] }],
+        "Tense=Past|VerbForm=Part": [{ "text": "bulganaz", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "verb-stj5-bidjana",
+      "lemma": "bidjaną",
+      "class": "verb.st-j.5",
+      "stems": {
+        "present": "bidj",
+        "past_sing": "bad",
+        "past_plur": "bēd",
+        "past_participle": "bed"
+      },
+      "expected_slot_count": 51,
+      "slots": {
+        "VerbForm=Inf": [{ "text": "bidjaną", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "bidjō", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act": [{ "text": "bad", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act": [{ "text": "bēdum", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "verb-wk1-abnijana",
+      "lemma": "abnijaną",
+      "class": "verb.wk.1",
+      "expected_slot_count": 51,
+      "slots": {
+        "VerbForm=Inf": [{ "text": "abnijaną", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "abnijō", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "abnīsi", "origin": "Generated", "rules": ["gem.wk1-long-i-cons"] }]
+      }
+    },
+    {
+      "id": "verb-wk3j-hugjana",
+      "lemma": "hugjaną",
+      "class": "verb.wk.3-j",
+      "expected_slot_count": 40,
+      "slots": {
+        "VerbForm=Inf": [{ "text": "hugjaną", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "hugjō", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "hugaisi", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "verb-wk4-fullnana",
+      "lemma": "fullnaną",
+      "class": "verb.wk.4",
+      "expected_slot_count": 39,
+      "slots": {
+        "VerbForm=Inf": [{ "text": "fullnaną", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "fullnō", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act": [{ "text": "fullnōdǭ", "origin": "Generated", "rules": [] }],
+        "Tense=Pres|VerbForm=Part": [{ "text": "fullnandz", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "verb-pp-witana",
+      "lemma": "witaną",
+      "class": "verb.pp",
+      "stems": {
+        "present": "wit",
+        "past_sing": "wait",
+        "past_plur": "wiss",
+        "past_participle": "wiss"
+      },
+      "expected_slot_count": 35,
+      "slots": {
+        "VerbForm=Inf": [{ "text": "witaną", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "wait", "origin": "Generated", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act": [{ "text": "waist", "origin": "Generated", "rules": ["gem.past2s-dental-t"] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act": [{ "text": "wissǭ", "origin": "Generated", "rules": [] }]
+      }
+    },
+    {
+      "id": "verb-irreg-dona-with-full-override-and-add",
+      "lemma": "dōną",
+      "class": "verb.irreg",
+      "overrides": [
+        { "kind": "Add", "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", "form": "dōmi-alt" },
+        {
+          "kind": "Full",
+          "rows": [
+            { "slot": "VerbForm=Inf", "forms": ["dōną"] },
+            { "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", "forms": ["dōmi"] }
+          ]
+        }
+      ],
+      "expected_slot_count": 2,
+      "slots": {
+        "VerbForm=Inf": [{ "text": "dōną", "origin": "Override", "rules": [] }],
+        "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act": [
+          { "text": "dōmi", "origin": "Override", "rules": [] },
+          { "text": "dōmi-alt", "origin": "Override", "rules": [] }
+        ]
+      }
+    },
+    {
+      "id": "pron-full-ek-with-defective",
+      "lemma": "ek",
+      "class": "pron.full",
+      "overrides": [
+        {
+          "kind": "Full",
+          "rows": [
+            { "slot": "Case=Nom|Number=Sing", "forms": ["ek", "ik"] },
+            { "slot": "Case=Gen|Number=Sing", "forms": [] },
+            { "slot": "Case=Dat|Number=Sing", "forms": ["miz"] }
+          ]
+        }
+      ],
+      "expected_slot_count": 3,
+      "slots": {
+        "Case=Nom|Number=Sing": [
+          { "text": "ek", "origin": "Override", "rules": [] },
+          { "text": "ik", "origin": "Override", "rules": [] }
+        ],
+        "Case=Gen|Number=Sing": [],
+        "Case=Dat|Number=Sing": [{ "text": "miz", "origin": "Override", "rules": [] }]
+      }
+    }
+  ],
+  "generate_errors": [
+    {
+      "id": "gender-mismatch-swerda",
+      "lemma": "swerdą",
+      "class": "noun.a.n",
+      "gender": "Masc",
+      "expected_code": "gender_mismatch"
+    },
+    {
+      "id": "missing-stems-strong-verb",
+      "lemma": "belganą",
+      "class": "verb.st.3",
+      "expected_code": "missing_stems"
+    },
+    {
+      "id": "missing-stems-full-override",
+      "lemma": "dōną",
+      "class": "verb.irreg",
+      "expected_code": "missing_stems"
+    },
+    {
+      "id": "unknown-language",
+      "language": "non",
+      "lemma": "swerdą",
+      "class": "noun.a.n",
+      "expected_code": "unknown_language"
+    },
+    {
+      "id": "unknown-class",
+      "lemma": "swerdą",
+      "class": "noun.missing",
+      "expected_code": "unknown_class"
+    }
+  ],
+  "analyse": [
+    {
+      "id": "swerdamaz-spec-example",
+      "form": "swerdamaz",
+      "max": 0,
+      "max_results": 10,
+      "expected_prefix": [
+        { "lemma": "swerdaz", "class": "noun.a.m", "slot": "Case=Dat|Number=Plur", "score": 4900, "undone_rules": [] },
+        { "lemma": "swerdą", "class": "noun.a.n", "slot": "Case=Dat|Number=Plur", "score": 4900, "undone_rules": [] }
+      ]
+    },
+    {
+      "id": "swirdis-raise-e-undo",
+      "form": "swirdis",
+      "max": 20,
+      "contains": [
+        { "lemma": "swerdą", "class": "noun.a.n", "slot": "Case=Gen|Number=Sing", "score": 2800, "undone_rules": ["gem.raise-e"] }
+      ]
+    },
+    {
+      "id": "hirdis-nfd-normalized",
+      "form": "hirdi\u0304s",
+      "max": 10,
+      "contains": [
+        { "lemma": "hirdijaz", "class": "noun.ja.m", "slot": "Case=Gen|Number=Sing", "undone_rules": ["gem.sievers-ij"] }
+      ]
+    },
+    {
+      "id": "abiso-weak-verb",
+      "form": "abisō",
+      "max": 20,
+      "contains": [
+        { "lemma": "abisōną", "class": "verb.wk.2", "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", "undone_rules": [] }
+      ]
+    },
+    {
+      "id": "abahandijo-ja-adj",
+      "form": "abahandijō",
+      "max": 20,
+      "contains": [
+        { "lemma": "abahandijaz", "class": "adj.ja", "slot": "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong", "undone_rules": [] }
+      ]
+    },
+    {
+      "id": "abagebanato-ato-slot",
+      "form": "abagebanatō",
+      "max": 20,
+      "contains": [
+        { "lemma": "abagebanaz", "class": "adj.a", "slot": "Case=Acc|Gender=Neut|Number=Sing|Strength=Strong", "undone_rules": [] }
+      ]
+    },
+    {
+      "id": "empty-form-returns-empty",
+      "form": "",
+      "max": 10,
+      "expected_len": 0
+    },
+    {
+      "id": "balht-past-stem-excluded-in-standalone-analyse",
+      "form": "balht",
+      "max": 20,
+      "absent_candidates": [{ "lemma": "belganą", "class": "verb.st.3" }]
+    }
+  ],
+  "analyse_errors": [
+    {
+      "id": "input-too-long",
+      "form": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max": 10,
+      "expected_code": "input_too_long"
+    },
+    {
+      "id": "unknown-language",
+      "language": "non",
+      "form": "swerdamaz",
+      "max": 10,
+      "expected_code": "unknown_language"
+    }
+  ],
+  "compare_and_accept": {
+    "lemma": "swerdą",
+    "class": "noun.a.n",
+    "gender": "Neut",
+    "accepted_entry_id": "gem-pro/swerda-1",
+    "non_matching_entry_id": "swerdą",
+    "accepted_slot": "Case=Gen|Number=Sing",
+    "accepted_wurda_forms": ["swerdas", "swirdis"],
+    "accepted_wiktionary_forms": ["swerdas"],
+    "expected_unfiltered_diffs": [
+      { "slot": "Case=Nom|Number=Sing", "kind": "missing in Wurda" },
+      { "slot": "Case=Nom|Number=Plur", "kind": "Wurda defective" },
+      { "slot": "Case=Gen|Number=Sing", "kind": "extra in Wurda" },
+      { "slot": "Case=Dat|Number=Sing", "kind": "different form" },
+      { "slot": "Case=Ins|Number=Plur", "kind": "Wiktionary defective" }
+    ]
+  },
+  "wiktionary_oracle": {
+    "fixture_file": "tests/wiktionary/gem-pro-samples.jsonl",
+    "expected_total_lines": 49,
+    "expected_total_unexplained": 2,
+    "expected_clean_classes": [
+      "noun.a.n",
+      "noun.ja.m",
+      "noun.ja.n",
+      "noun.o.f",
+      "noun.i-jo.f",
+      "noun.i.f",
+      "noun.u.m",
+      "noun.u.f",
+      "noun.an.m",
+      "noun.an.n",
+      "noun.on.f",
+      "noun.in.f",
+      "noun.r",
+      "noun.z.n",
+      "noun.root",
+      "noun.root.s",
+      "adj.i",
+      "adj.u",
+      "adj.n",
+      "adj.in",
+      "verb.st.1",
+      "verb.st.2",
+      "verb.st.3",
+      "verb.st.4",
+      "verb.st.5",
+      "verb.st.6",
+      "verb.st.7",
+      "verb.st-j.5",
+      "verb.st-j.6",
+      "verb.st-j.7",
+      "verb.pp",
+      "verb.wk.1",
+      "verb.wk.2",
+      "verb.wk.3",
+      "verb.wk.3-j",
+      "verb.wk.4"
+    ],
+    "expected_diffs": [
+      {
+        "entry_id": "gem-pro/winiz-1",
+        "class_id": "noun.i.m",
+        "slot": "Case=Gen|Number=Plur",
+        "kind": "different form"
+      },
+      {
+        "entry_id": "gem-pro/ehwaz-1",
+        "class_id": "noun.a.m",
+        "slot": "Case=Gen|Number=Sing",
+        "kind": "different form"
+      }
+    ]
+  }
+}
