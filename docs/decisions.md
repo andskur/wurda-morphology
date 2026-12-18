@@ -260,3 +260,12 @@ Earlier cross-engine and table-format decisions live in [wurda/docs/decisions.md
 - **Reason**: Full-response equality ensures CI fails on any drift in any slot, form variant, rule trace, error code, or candidate ranking without silent gaps. Vectors are regenerated deterministically via `cargo test --test conformance_vectors --all-features -- --ignored --exact suite::regenerate_morphology_vectors`; reviewers inspect the `git diff tests/vectors/morphology.json` against `docs/spec.md` and `data/gem-pro/*.toml` before accepting any vector update so unintended engine drift cannot be normalized. Pinning `wurda-ci` matches `wurda`, and the shared workflow's single `ubuntu-latest` runner for `conformance-command` (versus the Linux/macOS/Windows/wasm32 matrix in `docs/spec.md`) is tracked for spec alignment.
 - **Spec section**: Testing and acceptance (`docs/spec.md` lines 404-435), conformance vectors
 - **PR**: `wurda-morphology#13`
+
+## Ignore private `andskur/wurda-ci*` reusable workflows in Dependabot
+
+- **Date**: 2026-12-18
+- **Question**: How should `.github/dependabot.yml` handle `git_dependencies_not_reachable` errors when scanning reusable workflow references to the private `andskur/wurda-ci` repository?
+- **Options**: (1) Configure a Dependabot `git` registry credential with a PAT for `andskur/wurda-ci`, or (2) Ignore `andskur/wurda-ci*` in the `github-actions` update block and bump `wurda-ci` commit SHAs explicitly when shared workflows change.
+- **Choice**: Option (2).
+- **Reason**: Avoids storing a broad personal-account PAT in Dependabot secrets while keeping third-party GitHub Actions updates active and pinned by SHA. Under `cargo`, `jsonschema >= 0.19.0` is also ignored temporarily because `0.24.3` deprecates `JSONSchema` / `compile` (failing `-D warnings`) and introduces transitive `borrow-or-share` (`MIT-0`), which requires a coordinated cross-repo upgrade across all four Rust repositories.
+- **Spec section**: Repository CI / Dependabot configuration
