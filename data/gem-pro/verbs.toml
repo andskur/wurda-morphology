@@ -728,7 +728,7 @@ id = "verb.wk.3"
 pos = "VERB"
 lemma_ending = "āną"
 stem = { strip = "āną" }
-source = "wiktionary:gem-conj-wk3 (Pres Sub and 1s Pass Ind unknown '?' on Wiktionary; keep omitted vs old app Pres Sub parked on SF-426)"
+source = "wiktionary:gem-conj-wk3 (Pres Sub and 1s Pass Ind unknown '?' on Wiktionary; keep omitted vs old app Pres Sub pending spec review)"
 
 [class.slots]
 "VerbForm=Inf" = ["āną"]
@@ -774,7 +774,7 @@ id = "verb.wk.3-j"
 pos = "VERB"
 lemma_ending = "janą"
 stem = { strip = "janą" }
-source = "wiktionary:gem-conj-wk3-j (e.g. hugjaną, sagjaną; spec alignment parked on SF-426)"
+source = "wiktionary:gem-conj-wk3-j (e.g. hugjaną, sagjaną; spec alignment pending spec review)"
 
 [class.slots]
 "VerbForm=Inf" = ["janą"]
@@ -823,7 +823,7 @@ id = "verb.wk.4"
 pos = "VERB"
 lemma_ending = "naną"
 stem = { strip = "naną" }
-source = "wiktionary:gem-conj-wk4 (short -a- in plural/dual and defective Past Part; spec alignment parked on SF-426)"
+source = "wiktionary:gem-conj-wk4 (short -a- in plural/dual and defective Past Part; spec alignment pending spec review)"
 
 [class.slots]
 "VerbForm=Inf" = ["naną"]

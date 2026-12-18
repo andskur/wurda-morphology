@@ -66,7 +66,7 @@ pub struct ComparisonReport {
     pub generation_errors: BTreeMap<(String, String), Vec<String>>,
     /// Per-class comparison breakdown ordered by class ID.
     pub by_class: BTreeMap<String, ClassReportSummary>,
-    /// Unexplained differences grouped by known `SF-426` policy categories vs honest `Unexplained`.
+    /// Unexplained differences grouped by known open-policy categories vs honest `Unexplained`.
     pub unexplained_by_bucket: BTreeMap<String, usize>,
     /// Wiktionary form tags not mapped by `data/tags.toml`, counted by raw tag string.
     pub unmapped_wiktionary_tags: BTreeMap<String, usize>,
@@ -717,7 +717,9 @@ fn parse_noun_entry(
                         | "watōr"
                 )
             {
-                return ParsedExtractEntry::Skip("noun untagged irregular (SF-436)".to_string());
+                return ParsedExtractEntry::Skip(
+                    "noun untagged irregular (curated override)".to_string(),
+                );
             } else if lemma.ends_with('z') {
                 "noun.root"
             } else if lemma.ends_with('s') {
@@ -825,13 +827,17 @@ fn parse_verb_entry(
         ("gem-conj-wk3-j", _) => ("verb.wk.3-j", None),
         ("gem-conj-wk4", _) => ("verb.wk.4", None),
         ("gem-conj-wk1-j", _) => {
-            return ParsedExtractEntry::Skip("verb gem-conj-wk1-j (SF-436/SF-426)".to_string());
+            return ParsedExtractEntry::Skip(
+                "verb gem-conj-wk1-j (curated override / open policy)".to_string(),
+            );
         }
         ("gem-conj-wk-nosuff", _) => {
-            return ParsedExtractEntry::Skip("verb gem-conj-wk-nosuff (SF-436/SF-426)".to_string());
+            return ParsedExtractEntry::Skip(
+                "verb gem-conj-wk-nosuff (curated override / open policy)".to_string(),
+            );
         }
         ("gem-conj-irreg", _) => {
-            return ParsedExtractEntry::Skip("verb gem-conj-irreg (SF-436)".to_string());
+            return ParsedExtractEntry::Skip("verb gem-conj-irreg (curated override)".to_string());
         }
         ("gem-conj-st", _) => {
             let cls_tag = class_tags.first().copied().unwrap_or("");
@@ -850,7 +856,7 @@ fn parse_verb_entry(
             };
             if args_obj.contains_key("past_indc_stem") || args_obj.contains_key("mutstem") {
                 return ParsedExtractEntry::Skip(
-                    "verb.st with past_indc_stem/mutstem (SF-436)".to_string(),
+                    "verb.st with past_indc_stem/mutstem (curated override)".to_string(),
                 );
             }
             let get = |k: &str| {
@@ -1290,10 +1296,10 @@ fn classify_difference_bucket(class_id: &str, diff: &Difference) -> &'static str
     let slot_str = diff.slot.to_string();
     if class_id.starts_with("adj.") && slot_str.contains("Degree=") {
         if diff.wiktionary_forms.is_empty() {
-            return "SF-426: adj Degree=Cmp/Sup unattested in bare {{gem-adj}}";
+            return "Open policy: adj Degree=Cmp/Sup unattested in bare {{gem-adj}}";
         }
         if class_id == "adj.in" {
-            return "SF-426: adj.in superlative";
+            return "Open policy: adj.in superlative";
         }
         return "Unexplained (not yet accepted or resolved)";
     }
@@ -1303,7 +1309,7 @@ fn classify_difference_bucket(class_id: &str, diff: &Difference) -> &'static str
         && diff.kind == DifferenceKind::ExtraInWurda
         && diff.wurda_forms.iter().any(|f| f.ends_with("at"))
     {
-        return "SF-426: adj.a/adj.ja -at variant omitted on legacy {{gem-decl-adj-a}}";
+        return "Open policy: adj.a/adj.ja -at variant omitted on legacy {{gem-decl-adj-a}}";
     }
     if ((matches!(class_id, "noun.i.m" | "noun.i.f" | "noun.i.n")
         && slot_str == "Case=Gen|Number=Plur")
@@ -1314,7 +1320,7 @@ fn classify_difference_bucket(class_id: &str, diff: &Difference) -> &'static str
                 .any(|k| w.replace("ij", "j") == *k || k.replace("ij", "j") == *w)
         })
     {
-        return "SF-426: Sievers -j- vs -ij- on light i/i-jo/u stems";
+        return "Open policy: Sievers -j- vs -ij- on light i/i-jo/u stems";
     }
     "Unexplained (not yet accepted or resolved)"
 }

@@ -258,7 +258,7 @@ fn personal_and_reflexive_pronouns_match_wiktionary() {
     // Source: wiktionary:Reconstruction:Proto-Germanic/se- (transnumeral {{gem-pro-personal pronouns}}),
     // differing from PronounInflectionData.swift:20-38 (which repeats se/sek/siz across numbers).
     // Reflexive has no nominative (Wiktionary shows the stem (*se-) in parentheses), so Case=Nom
-    // stays defective (parked on SF-426).
+    // stays defective (pending expert review).
     let se_rows = assert_override_matches_fixture(morph, &fixture, "se-", "wiktionary", 5);
     assert!(se_rows[0].forms.is_empty());
     assert!(
@@ -269,7 +269,7 @@ fn personal_and_reflexive_pronouns_match_wiktionary() {
 
     // Wiktionary expands *mīnaz and the other 6 Swift .possessive determiners as "a-stem, strong
     // only" ({{gem-decl-adj}}), lacking weak forms. Plain adj.a supplies 30 strong + 30 weak
-    // slots, so moving possessives to adj.a requires marking weak slots defective in SF-436 (SF-426).
+    // slots, so moving possessives to adj.a requires marking weak slots defective in curated data.
     let adj_a = morph.class("gem-pro", "adj.a").expect("adj.a");
     let strong_slots: Vec<_> = adj_a
         .slots
@@ -359,7 +359,7 @@ fn gendered_pronouns_and_determiners_match_wiktionary() {
     assert_eq!(hiz_rows[1].slot, "Case=Nom|Gender=Fem|Number=Sing");
     assert_eq!(hiz_rows[1].forms, vec!["hijō"]);
     assert!(
-        hiz_rows[1].note.contains("hijō?") && hiz_rows[1].note.contains("SF-426"),
+        hiz_rows[1].note.contains("hijō?") && hiz_rows[1].note.contains("pending expert review"),
         "expected hijō? uncertainty note on hiz Fem Nom Sing, got {:?}",
         hiz_rows[1].note
     );
@@ -372,7 +372,7 @@ fn gendered_pronouns_and_determiners_match_wiktionary() {
     // hwazuh ({{gem-decl-pron-hwazuh}}; Swift PronounInflectionData.swift:46 has typo "hwōhw")
     let hwazuh_rows = assert_override_matches_fixture(morph, &fixture, "hwazuh", "wiktionary", 15);
     assert_eq!(hwazuh_rows[4].forms, vec!["hwǭhw"]);
-    assert!(hwazuh_rows[4].note.contains("SF-426"));
+    assert!(hwazuh_rows[4].note.contains("pending expert review"));
 
     // saī ({{gem-decl-sa|clitic=ī}}; Swift PronounInflectionData.swift:87 has "þanzuh"/"þôzī")
     let sai_rows = assert_override_matches_fixture(morph, &fixture, "saī", "wiktionary", 30);
@@ -381,7 +381,7 @@ fn gendered_pronouns_and_determiners_match_wiktionary() {
 
     // selbaz: Swift PronounInflectionData.swift:93-108 models 30 strong slots only, whereas
     // wiktionary:Reconstruction:Proto-Germanic/selbaz ({{gem-decl-adj-a|selb}}) has all 60
-    // strong+weak adj.a slots (*selbą, -atō in Neut Nom/Acc Sing; moving to adj.a on SF-426).
+    // strong+weak adj.a slots (*selbą, -atō in Neut Nom/Acc Sing; moving to adj.a pending expert review).
     let selbaz = morph
         .generate(&GenerateRequest {
             language: "gem-pro",
@@ -404,10 +404,10 @@ fn old_app_only_sahw_unverified() {
 
     // Old app only, unverified on Wiktionary (no Reconstruction:Proto-Germanic/sahw page exists).
     // Source: ProtoGermanicDictionary@6879580:ProtoGermanicDictionary/Services/Inflections/PronounInflectionData.swift:61-76
-    // Expert check of *sahw is parked on SF-426 before SF-436 writes it as Override::Full data.
+    // Expert check of *sahw is pending before writing it as Override::Full data.
     let sahw_rows =
         assert_override_matches_fixture(morph, &fixture, "sahw", "old-app-only-unverified", 30);
     assert_eq!(sahw_rows[0].forms, vec!["sahw"]);
     assert!(sahw_rows[0].note.contains("old app only, unverified"));
-    assert!(sahw_rows[0].note.contains("SF-426"));
+    assert!(sahw_rows[0].note.contains("pending expert review"));
 }

@@ -66,10 +66,10 @@
 
 | Category | Count |
 | --- | ---: |
-| SF-426: Sievers -j- vs -ij- on light i/i-jo/u stems | 614 |
-| SF-426: adj Degree=Cmp/Sup unattested in bare {{gem-adj}} | 1400 |
-| SF-426: adj.a/adj.ja -at variant omitted on legacy {{gem-decl-adj-a}} | 878 |
-| SF-426: adj.in superlative | 2 |
+| Open policy: Sievers -j- vs -ij- on light i/i-jo/u stems | 614 |
+| Open policy: adj Degree=Cmp/Sup unattested in bare {{gem-adj}} | 1400 |
+| Open policy: adj.a/adj.ja -at variant omitted on legacy {{gem-decl-adj-a}} | 878 |
+| Open policy: adj.in superlative | 2 |
 | Unexplained (not yet accepted or resolved) | 1684 |
 
 ## Class Details and Examples
@@ -547,7 +547,7 @@
 | noun multi-gender or unknown gender | 3 |
 | noun templates (none) | 10 |
 | noun templates gem-conj-wk1 | 1 |
-| noun untagged irregular (SF-436) | 24 |
+| noun untagged irregular (curated override) | 24 |
 | other POS (adv) | 27 |
 | other POS (conj) | 1 |
 | other POS (det) | 21 |
@@ -557,14 +557,14 @@
 | other POS (prefix) | 1 |
 | other POS (prep) | 5 |
 | other POS (pron) | 19 |
-| verb gem-conj-irreg (SF-436) | 7 |
-| verb gem-conj-wk-nosuff (SF-436/SF-426) | 3 |
-| verb gem-conj-wk1-j (SF-436/SF-426) | 26 |
+| verb gem-conj-irreg (curated override) | 7 |
+| verb gem-conj-wk-nosuff (curated override / open policy) | 3 |
+| verb gem-conj-wk1-j (curated override / open policy) | 26 |
 | verb templates (none) | 8 |
 | verb templates gem-conj-irreg,gem-conj-st | 1 |
 | verb templates gem-conj-st,gem-conj-wk4 | 1 |
 | verb templates gem-conj-st-j,gem-conj-wk1 | 1 |
-| verb.st with past_indc_stem/mutstem (SF-436) | 13 |
+| verb.st with past_indc_stem/mutstem (curated override) | 13 |
 
 ## Generation Errors
 
