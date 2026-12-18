@@ -7,7 +7,6 @@ pub mod report;
 use core::fmt;
 use std::path::Path;
 
-use jsonschema::{Draft, JSONSchema};
 use serde_json::Value as JsonValue;
 
 use compiler::{LanguageSources, compile_sources, parse_manifest};
@@ -84,15 +83,11 @@ fn validate_toml_with_schema(
         .map_err(|err| AuthoringError::new(file, "json", err.to_string()))?;
     let schema: JsonValue = serde_json::from_str(schema_json)
         .map_err(|err| AuthoringError::new(file, "schema", err.to_string()))?;
-    let compiled = JSONSchema::options()
-        .with_draft(Draft::Draft202012)
-        .compile(&schema)
+    let compiled = jsonschema::draft202012::new(&schema)
         .map_err(|err| AuthoringError::new(file, "schema", err.to_string()))?;
 
-    if let Err(mut errors) = compiled.validate(&instance)
-        && let Some(err) = errors.next()
-    {
-        let mut field = err.instance_path.to_string();
+    if let Err(err) = compiled.validate(&instance) {
+        let mut field = err.instance_path().to_string();
         if field.is_empty() {
             field = "$".to_string();
         }
