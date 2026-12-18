@@ -5,7 +5,7 @@
 
 ---
 
-Wurda Morphology engine. Specification, draft, 17 December 2026. Epic [SF-358](https://linear.app/felag/issue/SF-358), spec task [SF-344](https://linear.app/felag/issue/SF-344), name builder epic [SF-396](https://linear.app/felag/issue/SF-396). Parent: [Wurda: high-level architecture, 17 December 2026](https://github.com/andskur/wurda/blob/main/docs/architecture.md).
+Wurda Morphology engine. Specification, 17 December 2026. Parent: [Wurda: high-level architecture](https://github.com/andskur/wurda/blob/main/docs/architecture.md).
 
 # Summary
 
@@ -75,7 +75,7 @@ Universal Dependencies features, written in UD order and style, for example `Cas
 | Gender | Masc, Fem, Neut | masculine, feminine, neuter |
 | Person | 1, 2, 3 | first-person, second-person, third-person |
 | Mood | Ind, Sub, Imp | indicative, subjunctive, imperative |
-| Tense | Pres, Past | present, past (a finite verb form with no tense tag is present, to confirm in SF-372) |
+| Tense | Pres, Past | present, past (a finite verb form with no tense tag is present, pending confirmation) |
 | Voice | Act, Pass | active, passive |
 | VerbForm | Fin, Inf, Part | finite forms, infinitive, participle |
 | Degree | Pos, Cmp, Sup | positive, comparative, superlative |
@@ -113,7 +113,7 @@ A class has an ID, a part of speech, the lemma ending it expects, how to get the
 | `verb.irreg` | `gem-conj-irreg` | full override |
 | `pron.full` | pronouns and determiners | full override |
 
-The exact list of class labels and template names comes from counting them in the pinned extract (SF-369). The rows marked "if present" are kept only if the extract has them. The old app's endings are the starting point for each table; Wiktionary's tables are the check.
+The exact list of class labels and template names comes from counting them in the pinned extract. The rows marked "if present" are kept only if the extract has them. The old app's endings are the starting point for each table; Wiktionary's tables are the check.
 
 ## Paradigm tables
 
@@ -176,7 +176,7 @@ Ordered rewrite rules applied where stem meets ending, in the same rule model as
 | --- | --- | --- |
 | `gem.raise-e` | e in the stem becomes i when the next syllable has i, ī or j | swirdis beside swerdas; birizi, biridi from \*beraną |
 
-The full list is built while porting the tables (SF-370 to SF-372); each rule needs a source and at least one Wiktionary form it explains. A rule may produce a variant instead of replacing the form, which is how swerdas and swirdis both appear.
+The full list is built while porting the tables; each rule needs a source and at least one Wiktionary form it explains. A rule may produce a variant instead of replacing the form, which is how swerdas and swirdis both appear.
 
 ## Overrides
 
@@ -217,7 +217,7 @@ Example: swerdamaz. The pack's form index answers directly: \*swerdą, `Case=Dat
 
 ## Name compounding
 
-Arrives with the name builder in MS2 (SF-406); the interface is fixed now.
+Arrives with the name builder in MS2; the interface is fixed now.
 
 - Input: a first element (lemma and its compounding stem) and a second element (lemma, class and gender).
 - In v1 the compounding stem must come from the lexicon's name element data, with a source, usually the inscription where the element occurs. Deriving compounding stems by class is left for later, because it needs an expert.
@@ -394,7 +394,7 @@ wurda-morphology/
 
 ## Delivery
 
-- Crate `wurda-morphology` on [crates.io](http://crates.io); Andrew publishes.
+- Crate `wurda-morphology` on [crates.io](http://crates.io); the maintainer publishes.
 - Table pack as a signed release asset from MS3, for updates without an app release.
 - Dependencies: serde, postcard, unicode-normalization; toml and a JSON Schema validator only under `authoring`.
 
@@ -419,19 +419,19 @@ wurda-morphology/
 
 # Timeline
 
-Tasks under SF-358, in order, then the name builder in MS2.
+Implementation stages in order, then the name builder in MS2.
 
-| Task | Scope | Gate |
+| Stage | Scope | Gate |
 | --- | --- | --- |
-| [SF-369](https://linear.app/felag/issue/SF-369) | Tag set, table format, schemas, table pack, class census of the extract | Every class label in the extract mapped or listed |
-| [SF-370](https://linear.app/felag/issue/SF-370) | Noun tables, ported from the old app | Nouns pass the comparison or have accepted differences |
-| [SF-371](https://linear.app/felag/issue/SF-371) | Adjective tables, strong, weak and comparison | Same gate for adjectives |
-| [SF-372](https://linear.app/felag/issue/SF-372) | Verb tables with principal parts | Same gate for verbs |
-| [SF-373](https://linear.app/felag/issue/SF-373) | Pronouns and determiners as full tables in the curated layer | All pronouns from the old app present with sources |
-| [SF-374](https://linear.app/felag/issue/SF-374) | Generator with overrides and junction rules | Unit tests for every override kind and rule |
-| [SF-375](https://linear.app/felag/issue/SF-375) | Analyser | Property test passes |
-| [SF-376](https://linear.app/felag/issue/SF-376) | Comparison with Wiktionary and the report | Report runs in CI on the extract |
-| [SF-406](https://linear.app/felag/issue/SF-406) | Name compounding (MS2) | Hlewagastiz test passes |
+| Formats & census | Tag set, table format, schemas, table pack, class census of the extract | Every class label in the extract mapped or listed |
+| Noun tables | Noun tables, ported from the old app | Nouns pass the comparison or have accepted differences |
+| Adjective tables | Adjective tables, strong, weak and comparison | Same gate for adjectives |
+| Verb tables | Verb tables with principal parts | Same gate for verbs |
+| Pronouns | Pronouns and determiners as full tables in the curated layer | All pronouns from the old app present with sources |
+| Generator | Generator with overrides and junction rules | Unit tests for every override kind and rule |
+| Analyser | Analyser | Property test passes |
+| Comparison | Comparison with Wiktionary and the report | Report runs in CI on the extract |
+| Name compounding | Name compounding (MS2) | Hlewagastiz test passes |
 
 # Sources
 

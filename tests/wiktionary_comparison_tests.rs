@@ -253,11 +253,11 @@ fn wiktionary_committed_samples_verify_oracle_and_report() {
 
 /// Full pinned extract audit (`gem-pro-2026-10-01.jsonl`, 5,764 entries).
 ///
-/// Every CI build (`andskur/wurda-ci/.github/workflows/rust-ci.yml@main` running
+/// Every CI build (`andskur/wurda-ci/.github/workflows/rust-ci.yml` running
 /// `cargo test --workspace --all-features`) runs `wiktionary_committed_samples_verify_oracle_and_report`
 /// against the committed 49-entry fixture `tests/wiktionary/gem-pro-samples.jsonl`.
 /// Running this full-extract comparison in CI on every data release waits on uploading
-/// `gem-pro-2026-10-01.jsonl.zst` in `SF-378` (tracked on `SF-426`).
+/// `gem-pro-2026-10-01.jsonl.zst` to the data release.
 #[cfg(feature = "authoring")]
 #[test]
 #[ignore]

@@ -419,7 +419,7 @@ fn real_reference_words_roundtrip_without_eviction() {
     let morph = Morphology::builtin();
 
     // Reference sample across all noun, adjective, and verb classes (excluding strong/pp
-    // past/ablaut stems which are excluded from standalone analyse per SF-426).
+    // past/ablaut stems which are excluded from standalone analyse per spec).
     let strip_samples: &[(&str, &str)] = &[
         ("noun.a.m", "dagaz"),
         ("noun.a.n", "swerdą"),
@@ -643,7 +643,7 @@ proptest! {
 
     /// Property test across all 11 PrincipalParts classes (`verb.st.*`, `verb.st-j.*`, `verb.pp`):
     /// every present-stem slot analyses back to `(lemma, class)` within cap 20 (past/ablaut stems
-    /// are explicitly excluded from standalone `analyse` per SF-426, no ablaut guessing).
+    /// are explicitly excluded from standalone `analyse`, no ablaut guessing).
     #[test]
     fn every_generated_present_pp_form_analyses_back_to_lemma_and_class(
         class_pos in 0..pp_class_indices().len(),

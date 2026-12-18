@@ -148,10 +148,10 @@ wiktionary = ["past"]
 id = "VerbForm"
 local = false
 
-# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki (confirmed in SF-372).
+# VerbForm=Fin is implied by Mood/Person on finite verb forms in Kaikki.
 # Note: all 1,835 templated verbs in Kaikki omit both 'present' and 'past' on finite slots
-# (present vs past active finite rows carry identical tags; SF-426 updates the Tense row)
-# and past participles carry a spurious 'subjunctive' tag (to be handled in SF-376).
+# (present vs past active finite rows carry identical tags; Tense mapping needs spec alignment)
+# and past participles carry a spurious 'subjunctive' tag (handled in comparison).
 [[feature.value]]
 id = "Fin"
 implied = true
@@ -315,7 +315,7 @@ VERB = [
 # Canonical PRON slot order covering ungendered personal pronouns (Case|Number),
 # transnumeral reflexive forms (Case), and gendered demonstratives/interrogatives (Case|Gender|Number).
 # Note: Wiktionary {{gem-pro-personal pronouns}} has no Gen column and merges Dat/Ins, so personal
-# and reflexive Case=Gen slots stay defective and Ins copies Dat in SF-436 / SF-376.
+# and reflexive Case=Gen slots stay defective and Ins copies Dat pending curated overrides.
 PRON = [
   "Case=Nom|Number=Sing",
   "Case=Acc|Number=Sing",

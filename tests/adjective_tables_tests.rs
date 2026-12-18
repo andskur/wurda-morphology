@@ -718,7 +718,7 @@ fn adjective_classes_match_reference_paradigms() {
     //   supplies 58 of the 60 positive slots (all positive slots except -at in Strong Neut Nom/Acc Sing).
     // - Copy of adj.a per docs/spec.md: supplies the -at variant in Strong Neut Nom/Acc Sing
     //   (from adj.a's unified {{gem-decl-adj}}). *garwaz uses bare {{gem-adj}}, so no Degree=Cmp/Sup
-    //   forms are asserted here (keep-or-drop parked on SF-426).
+    //   forms are asserted here (keep-or-drop pending spec review).
     let adj_wa = morph.class("gem-pro", "adj.wa").expect("adj.wa");
     let garw = build_adj_slot_forms(morph, adj_wa, "garwaz");
     assert_positive_paradigm(

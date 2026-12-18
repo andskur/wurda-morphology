@@ -149,7 +149,7 @@ id = "adj.wa"
 pos = "ADJ"
 lemma_ending = "az"
 stem = { strip = "az" }
-source = "Copy of adj.a per docs/spec.md (0 Wiktionary wa-stem tags; *garwaz is tagged a-stem; keep-or-drop parked on SF-426)"
+source = "Copy of adj.a per docs/spec.md (0 Wiktionary wa-stem tags; *garwaz is tagged a-stem; keep-or-drop pending spec review)"
 
 [class.slots]
 "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = ["az"]
