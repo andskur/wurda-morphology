@@ -1,0 +1,6228 @@
+{
+  "format_version": 1,
+  "language": "gem-pro",
+  "generate": [
+    {
+      "id": "noun-a-n-swerda",
+      "lemma": "swerdą",
+      "class": "noun.a.n",
+      "gender": "Neut",
+      "paradigm": {
+        "lemma": "swerdą",
+        "class": "noun.a.n",
+        "rows": [
+          {
+            "slot": "Case=Nom|Number=Sing",
+            "forms": [
+              {
+                "text": "swerdą",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Number=Plur",
+            "forms": [
+              {
+                "text": "swerdō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Sing",
+            "forms": [
+              {
+                "text": "swerdą",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Plur",
+            "forms": [
+              {
+                "text": "swerdō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Sing",
+            "forms": [
+              {
+                "text": "swerdą",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Plur",
+            "forms": [
+              {
+                "text": "swerdō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Sing",
+            "forms": [
+              {
+                "text": "swerdas",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "swirdis",
+                "origin": "Generated",
+                "rules": [
+                  "gem.raise-e"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Plur",
+            "forms": [
+              {
+                "text": "swerdǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Sing",
+            "forms": [
+              {
+                "text": "swerdai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Plur",
+            "forms": [
+              {
+                "text": "swerdamaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Sing",
+            "forms": [
+              {
+                "text": "swerdō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Plur",
+            "forms": [
+              {
+                "text": "swerdamiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "noun-ja-m-harjaz",
+      "lemma": "harjaz",
+      "class": "noun.ja.m",
+      "gender": "Masc",
+      "paradigm": {
+        "lemma": "harjaz",
+        "class": "noun.ja.m",
+        "rows": [
+          {
+            "slot": "Case=Nom|Number=Sing",
+            "forms": [
+              {
+                "text": "harjaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Number=Plur",
+            "forms": [
+              {
+                "text": "harjōz",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "harjōs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Sing",
+            "forms": [
+              {
+                "text": "hari",
+                "origin": "Generated",
+                "rules": [
+                  "gem.vocalize-ji"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Plur",
+            "forms": [
+              {
+                "text": "harjōz",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "harjōs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Sing",
+            "forms": [
+              {
+                "text": "harją",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Plur",
+            "forms": [
+              {
+                "text": "harjanz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Sing",
+            "forms": [
+              {
+                "text": "harjas",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "haris",
+                "origin": "Generated",
+                "rules": [
+                  "gem.vocalize-ji"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Plur",
+            "forms": [
+              {
+                "text": "harjǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Sing",
+            "forms": [
+              {
+                "text": "harjai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Plur",
+            "forms": [
+              {
+                "text": "harjamaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Sing",
+            "forms": [
+              {
+                "text": "harjō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Plur",
+            "forms": [
+              {
+                "text": "harjamiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "noun-ja-m-hirdijaz",
+      "lemma": "hirdijaz",
+      "class": "noun.ja.m",
+      "gender": "Masc",
+      "paradigm": {
+        "lemma": "hirdijaz",
+        "class": "noun.ja.m",
+        "rows": [
+          {
+            "slot": "Case=Nom|Number=Sing",
+            "forms": [
+              {
+                "text": "hirdijaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Number=Plur",
+            "forms": [
+              {
+                "text": "hirdijōz",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "hirdijōs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Sing",
+            "forms": [
+              {
+                "text": "hirdī",
+                "origin": "Generated",
+                "rules": [
+                  "gem.sievers-ij"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Plur",
+            "forms": [
+              {
+                "text": "hirdijōz",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "hirdijōs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Sing",
+            "forms": [
+              {
+                "text": "hirdiją",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Plur",
+            "forms": [
+              {
+                "text": "hirdijanz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Sing",
+            "forms": [
+              {
+                "text": "hirdijas",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "hirdīs",
+                "origin": "Generated",
+                "rules": [
+                  "gem.sievers-ij"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Plur",
+            "forms": [
+              {
+                "text": "hirdijǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Sing",
+            "forms": [
+              {
+                "text": "hirdijai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Plur",
+            "forms": [
+              {
+                "text": "hirdijamaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Sing",
+            "forms": [
+              {
+                "text": "hirdijō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Plur",
+            "forms": [
+              {
+                "text": "hirdijamiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "noun-r-theuhter",
+      "lemma": "þeuhtēr",
+      "class": "noun.r",
+      "gender": "Masc",
+      "paradigm": {
+        "lemma": "þeuhtēr",
+        "class": "noun.r",
+        "rows": [
+          {
+            "slot": "Case=Nom|Number=Sing",
+            "forms": [
+              {
+                "text": "þeuhtēr",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Number=Plur",
+            "forms": [
+              {
+                "text": "þiuhtriz",
+                "origin": "Generated",
+                "rules": [
+                  "gem.raise-eu"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Sing",
+            "forms": [
+              {
+                "text": "þeuhter",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Plur",
+            "forms": [
+              {
+                "text": "þiuhtriz",
+                "origin": "Generated",
+                "rules": [
+                  "gem.raise-eu"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Sing",
+            "forms": [
+              {
+                "text": "þeuhterų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Plur",
+            "forms": [
+              {
+                "text": "þeuhtrunz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Sing",
+            "forms": [
+              {
+                "text": "þeuhturz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Plur",
+            "forms": [
+              {
+                "text": "þeuhtrǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Sing",
+            "forms": [
+              {
+                "text": "þiuhtri",
+                "origin": "Generated",
+                "rules": [
+                  "gem.raise-eu"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Plur",
+            "forms": [
+              {
+                "text": "þeuhtrumaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Sing",
+            "forms": [
+              {
+                "text": "þeuhtrē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Plur",
+            "forms": [
+              {
+                "text": "þeuhtrumiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "noun-root-burgz",
+      "lemma": "burgz",
+      "class": "noun.root",
+      "gender": "Fem",
+      "paradigm": {
+        "lemma": "burgz",
+        "class": "noun.root",
+        "rows": [
+          {
+            "slot": "Case=Nom|Number=Sing",
+            "forms": [
+              {
+                "text": "burgz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Number=Plur",
+            "forms": [
+              {
+                "text": "burgiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Sing",
+            "forms": [
+              {
+                "text": "burg",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Plur",
+            "forms": [
+              {
+                "text": "burgiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Sing",
+            "forms": [
+              {
+                "text": "burgų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Plur",
+            "forms": [
+              {
+                "text": "burgunz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Sing",
+            "forms": [
+              {
+                "text": "burgiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Plur",
+            "forms": [
+              {
+                "text": "burgǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Sing",
+            "forms": [
+              {
+                "text": "burgi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Plur",
+            "forms": [
+              {
+                "text": "burgumaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Sing",
+            "forms": [
+              {
+                "text": "burgē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Plur",
+            "forms": [
+              {
+                "text": "burgumiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "noun-root-s-riks",
+      "lemma": "rīks",
+      "class": "noun.root.s",
+      "gender": "Masc",
+      "paradigm": {
+        "lemma": "rīks",
+        "class": "noun.root.s",
+        "rows": [
+          {
+            "slot": "Case=Nom|Number=Sing",
+            "forms": [
+              {
+                "text": "rīks",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Number=Plur",
+            "forms": [
+              {
+                "text": "rīkiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Sing",
+            "forms": [
+              {
+                "text": "rīk",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Voc|Number=Plur",
+            "forms": [
+              {
+                "text": "rīkiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Sing",
+            "forms": [
+              {
+                "text": "rīkų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Number=Plur",
+            "forms": [
+              {
+                "text": "rīkunz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Sing",
+            "forms": [
+              {
+                "text": "rīkiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Plur",
+            "forms": [
+              {
+                "text": "rīkǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Sing",
+            "forms": [
+              {
+                "text": "rīki",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Number=Plur",
+            "forms": [
+              {
+                "text": "rīkumaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Sing",
+            "forms": [
+              {
+                "text": "rīkē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Number=Plur",
+            "forms": [
+              {
+                "text": "rīkumiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "adj-a-langaz",
+      "lemma": "langaz",
+      "class": "adj.a",
+      "paradigm": {
+        "lemma": "langaz",
+        "class": "adj.a",
+        "rows": [
+          {
+            "slot": "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langą",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "langat",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "langatō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langanǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langą",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "langat",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "langatō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langas",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "langis",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaizōz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langas",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "langis",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langammai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaizōi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langammai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langanō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaizō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "langanō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langôz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langanz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langōz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaizǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaizǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaizǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaimaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaimaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaimaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaimiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaimiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "langaimiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langô",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langô",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langanų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōnų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langô",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langiniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langiniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langini",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōni",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langini",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langinē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōnē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "langinē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langaniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōnō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langanunz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōnunz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōnō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langanǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōnǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langanǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langammaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōmaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langammaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langammiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langōmiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "langammiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Degree=Cmp",
+            "forms": [
+              {
+                "text": "langizô",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Degree=Sup",
+            "forms": [
+              {
+                "text": "langistaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "adj-i-seliz",
+      "lemma": "sēliz",
+      "class": "adj.i",
+      "paradigm": {
+        "lemma": "sēliz",
+        "class": "adj.i",
+        "rows": [
+          {
+            "slot": "Case=Nom|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēliz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlī",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlį",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "sēljatō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijanǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlį",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "sēljatō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijas",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "sēlīs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaizōz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijas",
+                "origin": "Generated",
+                "rules": []
+              },
+              {
+                "text": "sēlīs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijammai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaizōi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijammai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Masc|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijanō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Fem|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaizō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Neut|Number=Sing|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijanō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijôz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijanz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijōz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaizǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaizǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaizǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaimaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaimaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaimaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Masc|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaimiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Fem|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaimiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Neut|Number=Plur|Strength=Strong",
+            "forms": [
+              {
+                "text": "sēlijaimiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijô",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijô",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijanų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōnų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijô",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlīniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlīniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlīni",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōni",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlīni",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Masc|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlīnē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Fem|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōnē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Neut|Number=Sing|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlīnē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijaniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōniz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōnō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijanunz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōnunz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōnō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijanǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōnǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijanǫ̂",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijammaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōmaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Dat|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijammaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Masc|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijammiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Fem|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijōmiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Ins|Gender=Neut|Number=Plur|Strength=Weak",
+            "forms": [
+              {
+                "text": "sēlijammiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Degree=Cmp",
+            "forms": [
+              {
+                "text": "sēlizô",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Degree=Sup",
+            "forms": [
+              {
+                "text": "sēlistaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verb-st3-belgana",
+      "lemma": "belganą",
+      "class": "verb.st.3",
+      "stems": {
+        "present": "belg",
+        "past_sing": "balg",
+        "past_plur": "bulg",
+        "past_participle": "bulg"
+      },
+      "paradigm": {
+        "lemma": "belganą",
+        "class": "verb.st.3",
+        "rows": [
+          {
+            "slot": "VerbForm=Inf",
+            "forms": [
+              {
+                "text": "belganą",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bilgizi",
+                "origin": "Generated",
+                "rules": [
+                  "gem.raise-e-verb"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bilgidi",
+                "origin": "Generated",
+                "rules": [
+                  "gem.raise-e-verb"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgōz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgadiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgamaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bilgid",
+                "origin": "Generated",
+                "rules": [
+                  "gem.raise-e-verb"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgandi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgaų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgaiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgaiw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgaidiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgaim",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgaid",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgain",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belg",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgadau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgadiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bilgid",
+                "origin": "Generated",
+                "rules": [
+                  "gem.raise-e-verb"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "belgandau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "balg",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "balht",
+                "origin": "Generated",
+                "rules": [
+                  "gem.past2s-velar-g"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "balg",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgū",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgudiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgum",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgud",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgun",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgį̄",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgīz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgī",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgīw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgīdiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgīm",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgīd",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bulgīn",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgazai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgadai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgandai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgandai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgandai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgaizau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgaidau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgaindau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgaindau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "belgaindau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Pres|VerbForm=Part",
+            "forms": [
+              {
+                "text": "belgandz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Past|VerbForm=Part",
+            "forms": [
+              {
+                "text": "bulganaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verb-stj5-bidjana",
+      "lemma": "bidjaną",
+      "class": "verb.st-j.5",
+      "stems": {
+        "present": "bidj",
+        "past_sing": "bad",
+        "past_plur": "bēd",
+        "past_participle": "bed"
+      },
+      "paradigm": {
+        "lemma": "bidjaną",
+        "class": "verb.st-j.5",
+        "rows": [
+          {
+            "slot": "VerbForm=Inf",
+            "forms": [
+              {
+                "text": "bidjaną",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidisi",
+                "origin": "Generated",
+                "rules": [
+                  "gem.vocalize-ji"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidiþi",
+                "origin": "Generated",
+                "rules": [
+                  "gem.vocalize-ji"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjōs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjaþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjamaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidiþ",
+                "origin": "Generated",
+                "rules": [
+                  "gem.vocalize-ji"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjanþi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjaų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjais",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjaiw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjaiþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjaim",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjaiþ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjain",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidi",
+                "origin": "Generated",
+                "rules": [
+                  "gem.vocalize-ji"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjaþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjaþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidiþ",
+                "origin": "Generated",
+                "rules": [
+                  "gem.vocalize-ji"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bidjanþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bad",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bast",
+                "origin": "Generated",
+                "rules": [
+                  "gem.past2s-dental-d"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bad",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdū",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdudiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdum",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdud",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdun",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdį̄",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdīz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdī",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdīw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdīdiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdīm",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdīd",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "bēdīn",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjasai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjaþai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjanþai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjanþai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjanþai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjaisau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjaiþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjainþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjainþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "bidjainþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Pres|VerbForm=Part",
+            "forms": [
+              {
+                "text": "bidjandz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Past|VerbForm=Part",
+            "forms": [
+              {
+                "text": "bedanaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verb-wk1-abnijana",
+      "lemma": "abnijaną",
+      "class": "verb.wk.1",
+      "paradigm": {
+        "lemma": "abnijaną",
+        "class": "verb.wk.1",
+        "rows": [
+          {
+            "slot": "VerbForm=Inf",
+            "forms": [
+              {
+                "text": "abnijaną",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnīsi",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-long-i-cons"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnīþi",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-long-i-cons"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijōs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijaþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijamaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnīþ",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-long-i-cons"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijanþi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijaų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijais",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijaiw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijaiþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijaim",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijaiþ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijain",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnī",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-long-i-end"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijaþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijaþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnīþ",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-long-i-cons"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnijanþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidǭ",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēz",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidē",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdū",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdudiz",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdum",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdud",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdun",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdį̄",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdīz",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdī",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdīw",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdīdiz",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdīm",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdīd",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "abnidēdīn",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijasai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijaþai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijanþai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijanþai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijanþai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijaisau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijaiþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijainþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijainþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
+            "forms": [
+              {
+                "text": "abnijainþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Pres|VerbForm=Part",
+            "forms": [
+              {
+                "text": "abnijandz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Past|VerbForm=Part",
+            "forms": [
+              {
+                "text": "abnidaz",
+                "origin": "Generated",
+                "rules": [
+                  "gem.wk1-short-i-past"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verb-wk3j-hugjana",
+      "lemma": "hugjaną",
+      "class": "verb.wk.3-j",
+      "paradigm": {
+        "lemma": "hugjaną",
+        "class": "verb.wk.3-j",
+        "rows": [
+          {
+            "slot": "VerbForm=Inf",
+            "forms": [
+              {
+                "text": "hugjaną",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugaisi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugaiþi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjōs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjaþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjamaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugaiþ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjanþi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjaų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjais",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjaiw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjaiþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjaim",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjaiþ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjain",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjaþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjaþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugaiþ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugjanþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdū",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdudiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdum",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdud",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdun",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdį̄",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdīz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdī",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdīw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdīdiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdīm",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdīd",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "hugdēdīn",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Pres|VerbForm=Part",
+            "forms": [
+              {
+                "text": "hugjandz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Past|VerbForm=Part",
+            "forms": [
+              {
+                "text": "hugdaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verb-wk4-fullnana",
+      "lemma": "fullnaną",
+      "class": "verb.wk.4",
+      "paradigm": {
+        "lemma": "fullnaną",
+        "class": "verb.wk.4",
+        "rows": [
+          {
+            "slot": "VerbForm=Inf",
+            "forms": [
+              {
+                "text": "fullnaną",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōsi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōþi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōs",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnamaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaþ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnanþi",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaų",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnais",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnai",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaiw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaiþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaim",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaiþ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnain",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnō",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaþiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnaþ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Imp|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnanþau",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdū",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdudiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdum",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdud",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdun",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdį̄",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdīz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdī",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdīw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdīdiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdīm",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdīd",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "fullnōdēdīn",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Pres|VerbForm=Part",
+            "forms": [
+              {
+                "text": "fullnandz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verb-pp-witana",
+      "lemma": "witaną",
+      "class": "verb.pp",
+      "stems": {
+        "present": "wit",
+        "past_sing": "wait",
+        "past_plur": "wiss",
+        "past_participle": "wiss"
+      },
+      "paradigm": {
+        "lemma": "witaną",
+        "class": "verb.pp",
+        "rows": [
+          {
+            "slot": "VerbForm=Inf",
+            "forms": [
+              {
+                "text": "witaną",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wait",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "waist",
+                "origin": "Generated",
+                "rules": [
+                  "gem.past2s-dental-t"
+                ]
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wait",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witū",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witudiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witum",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witud",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witun",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witį̄",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witīz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witī",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witīw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witīdiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witīm",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witīd",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "witīn",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissǭ",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissē",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdū",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdudiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdum",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdud",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdun",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdį̄",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdīz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdī",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdīw",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Dual|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdīdiz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdīm",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdīd",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "wissēdīn",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Pres|VerbForm=Part",
+            "forms": [
+              {
+                "text": "witandz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Tense=Past|VerbForm=Part",
+            "forms": [
+              {
+                "text": "wissaz",
+                "origin": "Generated",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verb-irreg-dona-with-full-override-and-add",
+      "lemma": "dōną",
+      "class": "verb.irreg",
+      "overrides": [
+        {
+          "kind": "Add",
+          "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "form": "dōmi-alt"
+        },
+        {
+          "kind": "Full",
+          "rows": [
+            {
+              "slot": "VerbForm=Inf",
+              "forms": [
+                "dōną"
+              ]
+            },
+            {
+              "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+              "forms": [
+                "dōmi"
+              ]
+            }
+          ]
+        }
+      ],
+      "paradigm": {
+        "lemma": "dōną",
+        "class": "verb.irreg",
+        "rows": [
+          {
+            "slot": "VerbForm=Inf",
+            "forms": [
+              {
+                "text": "dōną",
+                "origin": "Override",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+            "forms": [
+              {
+                "text": "dōmi",
+                "origin": "Override",
+                "rules": []
+              },
+              {
+                "text": "dōmi-alt",
+                "origin": "Override",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pron-full-ek-with-defective",
+      "lemma": "ek",
+      "class": "pron.full",
+      "overrides": [
+        {
+          "kind": "Full",
+          "rows": [
+            {
+              "slot": "Case=Nom|Number=Sing",
+              "forms": [
+                "ek",
+                "ik"
+              ]
+            },
+            {
+              "slot": "Case=Gen|Number=Sing",
+              "forms": []
+            },
+            {
+              "slot": "Case=Dat|Number=Sing",
+              "forms": [
+                "miz"
+              ]
+            }
+          ]
+        }
+      ],
+      "paradigm": {
+        "lemma": "ek",
+        "class": "pron.full",
+        "rows": [
+          {
+            "slot": "Case=Nom|Number=Sing",
+            "forms": [
+              {
+                "text": "ek",
+                "origin": "Override",
+                "rules": []
+              },
+              {
+                "text": "ik",
+                "origin": "Override",
+                "rules": []
+              }
+            ]
+          },
+          {
+            "slot": "Case=Gen|Number=Sing",
+            "forms": []
+          },
+          {
+            "slot": "Case=Dat|Number=Sing",
+            "forms": [
+              {
+                "text": "miz",
+                "origin": "Override",
+                "rules": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "generate_errors": [
+    {
+      "id": "gender-mismatch-swerda",
+      "lemma": "swerdą",
+      "class": "noun.a.n",
+      "gender": "Masc",
+      "expected_code": "gender_mismatch"
+    },
+    {
+      "id": "missing-stems-strong-verb",
+      "lemma": "belganą",
+      "class": "verb.st.3",
+      "expected_code": "missing_stems"
+    },
+    {
+      "id": "missing-stems-full-override",
+      "lemma": "dōną",
+      "class": "verb.irreg",
+      "expected_code": "missing_stems"
+    },
+    {
+      "id": "unknown-language",
+      "language": "non",
+      "lemma": "swerdą",
+      "class": "noun.a.n",
+      "expected_code": "unknown_language"
+    },
+    {
+      "id": "unknown-class",
+      "lemma": "swerdą",
+      "class": "noun.missing",
+      "expected_code": "unknown_class"
+    }
+  ],
+  "analyse": [
+    {
+      "id": "swerdamaz-spec-example",
+      "form": "swerdamaz",
+      "max": 0,
+      "candidates": [
+        {
+          "lemma": "swerdaz",
+          "class": "noun.a.m",
+          "slot": "Case=Dat|Number=Plur",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdą",
+          "class": "noun.a.n",
+          "slot": "Case=Dat|Number=Plur",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdaz",
+          "class": "noun.ja.m",
+          "slot": "Case=Dat|Number=Plur",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdą",
+          "class": "noun.ja.n",
+          "slot": "Case=Dat|Number=Plur",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdaną",
+          "class": "verb.st.1",
+          "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdaną",
+          "class": "verb.st.2",
+          "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdaną",
+          "class": "verb.st.3",
+          "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdaną",
+          "class": "verb.st.4",
+          "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdaną",
+          "class": "verb.st.5",
+          "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 4900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swerdaną",
+          "class": "verb.st.6",
+          "slot": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 4900,
+          "undone_rules": []
+        }
+      ]
+    },
+    {
+      "id": "swirdis-raise-e-undo",
+      "form": "swirdis",
+      "max": 20,
+      "candidates": [
+        {
+          "lemma": "swirdaz",
+          "class": "noun.a.m",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdą",
+          "class": "noun.a.n",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdaz",
+          "class": "adj.a",
+          "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdaz",
+          "class": "adj.a",
+          "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdaz",
+          "class": "noun.ja.m",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdą",
+          "class": "noun.ja.n",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdaz",
+          "class": "adj.ja",
+          "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdaz",
+          "class": "adj.ja",
+          "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdaz",
+          "class": "adj.wa",
+          "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdaz",
+          "class": "adj.wa",
+          "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdjaz",
+          "class": "noun.ja.m",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2800,
+          "undone_rules": [
+            "gem.vocalize-ji"
+          ]
+        },
+        {
+          "lemma": "swirdją",
+          "class": "noun.ja.n",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2800,
+          "undone_rules": [
+            "gem.vocalize-ji"
+          ]
+        },
+        {
+          "lemma": "swirdjaz",
+          "class": "adj.ja",
+          "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+          "score": 2800,
+          "undone_rules": [
+            "gem.vocalize-ji"
+          ]
+        },
+        {
+          "lemma": "swirdjaz",
+          "class": "adj.ja",
+          "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 2800,
+          "undone_rules": [
+            "gem.vocalize-ji"
+          ]
+        },
+        {
+          "lemma": "swerdaz",
+          "class": "noun.a.m",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2800,
+          "undone_rules": [
+            "gem.raise-e"
+          ]
+        },
+        {
+          "lemma": "swerdą",
+          "class": "noun.a.n",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2800,
+          "undone_rules": [
+            "gem.raise-e"
+          ]
+        },
+        {
+          "lemma": "swirdis",
+          "class": "noun.root.s",
+          "slot": "Case=Nom|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdisaz",
+          "class": "noun.a.m",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdisz",
+          "class": "noun.root",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "swirdiss",
+          "class": "noun.root.s",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 900,
+          "undone_rules": []
+        }
+      ]
+    },
+    {
+      "id": "hirdis-nfd-normalized",
+      "form": "hirdīs",
+      "max": 10,
+      "candidates": [
+        {
+          "lemma": "hirdiz",
+          "class": "adj.i",
+          "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "hirdiz",
+          "class": "adj.i",
+          "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "hirduz",
+          "class": "adj.u",
+          "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "hirduz",
+          "class": "adj.u",
+          "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "hirdijaz",
+          "class": "noun.ja.m",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2800,
+          "undone_rules": [
+            "gem.sievers-ij"
+          ]
+        },
+        {
+          "lemma": "hirdiją",
+          "class": "noun.ja.n",
+          "slot": "Case=Gen|Number=Sing",
+          "score": 2800,
+          "undone_rules": [
+            "gem.sievers-ij"
+          ]
+        },
+        {
+          "lemma": "hirdijaz",
+          "class": "adj.ja",
+          "slot": "Case=Gen|Gender=Masc|Number=Sing|Strength=Strong",
+          "score": 2800,
+          "undone_rules": [
+            "gem.sievers-ij"
+          ]
+        },
+        {
+          "lemma": "hirdijaz",
+          "class": "adj.ja",
+          "slot": "Case=Gen|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 2800,
+          "undone_rules": [
+            "gem.sievers-ij"
+          ]
+        },
+        {
+          "lemma": "hirdīs",
+          "class": "noun.root.s",
+          "slot": "Case=Nom|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "hirdīsaz",
+          "class": "noun.a.m",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 900,
+          "undone_rules": []
+        }
+      ]
+    },
+    {
+      "id": "abiso-weak-verb",
+      "form": "abisō",
+      "max": 20,
+      "candidates": [
+        {
+          "lemma": "abisaz",
+          "class": "noun.a.m",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisą",
+          "class": "noun.a.n",
+          "slot": "Case=Nom|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisą",
+          "class": "noun.a.n",
+          "slot": "Case=Voc|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisą",
+          "class": "noun.a.n",
+          "slot": "Case=Acc|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisą",
+          "class": "noun.a.n",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisō",
+          "class": "noun.o.f",
+          "slot": "Case=Nom|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisō",
+          "class": "noun.o.f",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisō",
+          "class": "noun.o.f",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisaz",
+          "class": "adj.a",
+          "slot": "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisaz",
+          "class": "adj.a",
+          "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisaz",
+          "class": "adj.a",
+          "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisōną",
+          "class": "verb.wk.2",
+          "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisōną",
+          "class": "verb.wk.2",
+          "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisōną",
+          "class": "verb.wk.2",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisāną",
+          "class": "verb.wk.3",
+          "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisaz",
+          "class": "noun.ja.m",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisą",
+          "class": "noun.ja.n",
+          "slot": "Case=Nom|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisą",
+          "class": "noun.ja.n",
+          "slot": "Case=Voc|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisą",
+          "class": "noun.ja.n",
+          "slot": "Case=Acc|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abisą",
+          "class": "noun.ja.n",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        }
+      ]
+    },
+    {
+      "id": "abahandijo-ja-adj",
+      "form": "abahandijō",
+      "max": 20,
+      "candidates": [
+        {
+          "lemma": "abahandī",
+          "class": "noun.i-jo.f",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandiz",
+          "class": "adj.i",
+          "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandiz",
+          "class": "adj.i",
+          "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahanduz",
+          "class": "adj.u",
+          "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahanduz",
+          "class": "adj.u",
+          "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijaną",
+          "class": "verb.wk.1",
+          "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijaną",
+          "class": "verb.wk.3-j",
+          "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 2900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijaz",
+          "class": "noun.ja.m",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandiją",
+          "class": "noun.ja.n",
+          "slot": "Case=Nom|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandiją",
+          "class": "noun.ja.n",
+          "slot": "Case=Voc|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandiją",
+          "class": "noun.ja.n",
+          "slot": "Case=Acc|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandiją",
+          "class": "noun.ja.n",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijō",
+          "class": "noun.jo.f",
+          "slot": "Case=Nom|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijō",
+          "class": "noun.jo.f",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijō",
+          "class": "noun.jo.f",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijaz",
+          "class": "adj.ja",
+          "slot": "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijaz",
+          "class": "adj.ja",
+          "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijaz",
+          "class": "adj.ja",
+          "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandijaz",
+          "class": "noun.a.m",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abahandiją",
+          "class": "noun.a.n",
+          "slot": "Case=Nom|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        }
+      ]
+    },
+    {
+      "id": "abagebanato-ato-slot",
+      "form": "abagebanatō",
+      "max": 20,
+      "candidates": [
+        {
+          "lemma": "abagebanaz",
+          "class": "adj.a",
+          "slot": "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanaz",
+          "class": "adj.a",
+          "slot": "Case=Acc|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanaz",
+          "class": "adj.ja",
+          "slot": "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanaz",
+          "class": "adj.ja",
+          "slot": "Case=Acc|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanaz",
+          "class": "adj.wa",
+          "slot": "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanaz",
+          "class": "adj.wa",
+          "slot": "Case=Acc|Gender=Neut|Number=Sing|Strength=Strong",
+          "score": 3900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanataz",
+          "class": "noun.a.m",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatą",
+          "class": "noun.a.n",
+          "slot": "Case=Nom|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatą",
+          "class": "noun.a.n",
+          "slot": "Case=Voc|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatą",
+          "class": "noun.a.n",
+          "slot": "Case=Acc|Number=Plur",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatą",
+          "class": "noun.a.n",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatō",
+          "class": "noun.o.f",
+          "slot": "Case=Nom|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatō",
+          "class": "noun.o.f",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatō",
+          "class": "noun.o.f",
+          "slot": "Case=Ins|Number=Sing",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanataz",
+          "class": "adj.a",
+          "slot": "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanataz",
+          "class": "adj.a",
+          "slot": "Case=Nom|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanataz",
+          "class": "adj.a",
+          "slot": "Case=Acc|Gender=Neut|Number=Plur|Strength=Strong",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatōną",
+          "class": "verb.wk.2",
+          "slot": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatōną",
+          "class": "verb.wk.2",
+          "slot": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 1900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "abagebanatōną",
+          "class": "verb.wk.2",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 1900,
+          "undone_rules": []
+        }
+      ]
+    },
+    {
+      "id": "empty-form-returns-empty",
+      "form": "",
+      "max": 10,
+      "candidates": []
+    },
+    {
+      "id": "balht-past-stem-excluded-in-standalone-analyse",
+      "form": "balht",
+      "max": 20,
+      "candidates": [
+        {
+          "lemma": "balhtaz",
+          "class": "noun.a.m",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhtz",
+          "class": "noun.root",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhts",
+          "class": "noun.root.s",
+          "slot": "Case=Voc|Number=Sing",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhtaną",
+          "class": "verb.st.1",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhtaną",
+          "class": "verb.st.2",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhtaną",
+          "class": "verb.st.3",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhtaną",
+          "class": "verb.st.4",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhtaną",
+          "class": "verb.st.5",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhtaną",
+          "class": "verb.st.6",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 900,
+          "undone_rules": []
+        },
+        {
+          "lemma": "balhtaną",
+          "class": "verb.st.7",
+          "slot": "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act",
+          "score": 900,
+          "undone_rules": []
+        }
+      ]
+    }
+  ],
+  "analyse_errors": [
+    {
+      "id": "input-too-long",
+      "form": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max": 10,
+      "expected_code": "input_too_long"
+    },
+    {
+      "id": "unknown-language",
+      "language": "non",
+      "form": "swerdamaz",
+      "max": 10,
+      "expected_code": "unknown_language"
+    }
+  ],
+  "compare_and_accept": {
+    "lemma": "swerdą",
+    "class": "noun.a.n",
+    "gender": "Neut",
+    "accepted_entry_id": "gem-pro/swerda-1",
+    "non_matching_entry_id": "swerdą",
+    "accepted_slot": "Case=Gen|Number=Sing",
+    "accepted_wurda_forms": [
+      "swerdas",
+      "swirdis"
+    ],
+    "accepted_wiktionary_forms": [
+      "swerdas"
+    ],
+    "unfiltered_diffs": [
+      {
+        "slot": "Case=Nom|Number=Sing",
+        "kind": "missing in Wurda",
+        "wurda_forms": [
+          "swerdą"
+        ],
+        "wiktionary_forms": [
+          "swerdat",
+          "swerdą"
+        ]
+      },
+      {
+        "slot": "Case=Nom|Number=Plur",
+        "kind": "Wurda defective",
+        "wurda_forms": [],
+        "wiktionary_forms": [
+          "swerdō"
+        ]
+      },
+      {
+        "slot": "Case=Gen|Number=Sing",
+        "kind": "extra in Wurda",
+        "wurda_forms": [
+          "swerdas",
+          "swirdis"
+        ],
+        "wiktionary_forms": [
+          "swerdas"
+        ]
+      },
+      {
+        "slot": "Case=Dat|Number=Sing",
+        "kind": "different form",
+        "wurda_forms": [
+          "swerdai"
+        ],
+        "wiktionary_forms": [
+          "swerde"
+        ]
+      },
+      {
+        "slot": "Case=Ins|Number=Plur",
+        "kind": "Wiktionary defective",
+        "wurda_forms": [
+          "swerdamiz"
+        ],
+        "wiktionary_forms": []
+      }
+    ],
+    "filtered_for_matching_id": [
+      {
+        "slot": "Case=Nom|Number=Sing",
+        "kind": "missing in Wurda",
+        "wurda_forms": [
+          "swerdą"
+        ],
+        "wiktionary_forms": [
+          "swerdat",
+          "swerdą"
+        ]
+      },
+      {
+        "slot": "Case=Nom|Number=Plur",
+        "kind": "Wurda defective",
+        "wurda_forms": [],
+        "wiktionary_forms": [
+          "swerdō"
+        ]
+      },
+      {
+        "slot": "Case=Dat|Number=Sing",
+        "kind": "different form",
+        "wurda_forms": [
+          "swerdai"
+        ],
+        "wiktionary_forms": [
+          "swerde"
+        ]
+      },
+      {
+        "slot": "Case=Ins|Number=Plur",
+        "kind": "Wiktionary defective",
+        "wurda_forms": [
+          "swerdamiz"
+        ],
+        "wiktionary_forms": []
+      }
+    ],
+    "filtered_for_non_matching_id": [
+      {
+        "slot": "Case=Nom|Number=Sing",
+        "kind": "missing in Wurda",
+        "wurda_forms": [
+          "swerdą"
+        ],
+        "wiktionary_forms": [
+          "swerdat",
+          "swerdą"
+        ]
+      },
+      {
+        "slot": "Case=Nom|Number=Plur",
+        "kind": "Wurda defective",
+        "wurda_forms": [],
+        "wiktionary_forms": [
+          "swerdō"
+        ]
+      },
+      {
+        "slot": "Case=Gen|Number=Sing",
+        "kind": "extra in Wurda",
+        "wurda_forms": [
+          "swerdas",
+          "swirdis"
+        ],
+        "wiktionary_forms": [
+          "swerdas"
+        ]
+      },
+      {
+        "slot": "Case=Dat|Number=Sing",
+        "kind": "different form",
+        "wurda_forms": [
+          "swerdai"
+        ],
+        "wiktionary_forms": [
+          "swerde"
+        ]
+      },
+      {
+        "slot": "Case=Ins|Number=Plur",
+        "kind": "Wiktionary defective",
+        "wurda_forms": [
+          "swerdamiz"
+        ],
+        "wiktionary_forms": []
+      }
+    ]
+  },
+  "wiktionary_oracle": {
+    "fixture_file": "tests/wiktionary/gem-pro-samples.jsonl",
+    "expected_total_lines": 49,
+    "expected_total_unexplained": 2,
+    "expected_clean_classes": [
+      "adj.i",
+      "adj.in",
+      "adj.n",
+      "adj.u",
+      "noun.a.n",
+      "noun.an.m",
+      "noun.an.n",
+      "noun.i-jo.f",
+      "noun.i.f",
+      "noun.in.f",
+      "noun.ja.m",
+      "noun.ja.n",
+      "noun.o.f",
+      "noun.on.f",
+      "noun.r",
+      "noun.root",
+      "noun.root.s",
+      "noun.u.f",
+      "noun.u.m",
+      "noun.z.n",
+      "verb.pp",
+      "verb.st-j.5",
+      "verb.st-j.6",
+      "verb.st-j.7",
+      "verb.st.1",
+      "verb.st.2",
+      "verb.st.3",
+      "verb.st.4",
+      "verb.st.5",
+      "verb.st.6",
+      "verb.st.7",
+      "verb.wk.1",
+      "verb.wk.2",
+      "verb.wk.3",
+      "verb.wk.3-j",
+      "verb.wk.4"
+    ],
+    "expected_diffs": [
+      {
+        "entry_id": "gem-pro/ehwaz-1",
+        "class_id": "noun.a.m",
+        "slot": "Case=Gen|Number=Sing",
+        "kind": "different form",
+        "wurda_forms": [
+          "ehwas",
+          "ihwis"
+        ],
+        "wiktionary_forms": [
+          "ehwas",
+          "ehwis"
+        ]
+      },
+      {
+        "entry_id": "gem-pro/winiz-1",
+        "class_id": "noun.i.m",
+        "slot": "Case=Gen|Number=Plur",
+        "kind": "different form",
+        "wurda_forms": [
+          "winijǫ̂"
+        ],
+        "wiktionary_forms": [
+          "winjǫ̂"
+        ]
+      }
+    ]
+  }
+}

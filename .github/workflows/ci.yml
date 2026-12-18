@@ -11,4 +11,6 @@ permissions:
 
 jobs:
   ci:
-    uses: andskur/wurda-ci/.github/workflows/rust-ci.yml@main
+    uses: andskur/wurda-ci/.github/workflows/rust-ci.yml@a597275872ee16d328671014e26817f1cc8e2e0b
+    with:
+      conformance-command: "cargo test --test conformance_vectors --all-features"
