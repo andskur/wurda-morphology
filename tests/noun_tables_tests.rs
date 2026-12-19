@@ -142,12 +142,13 @@ fn all_twenty_one_noun_classes_load_from_builtin_and_runtime_pack() {
         .iter()
         .filter(|c| c.pos == PartOfSpeech::Noun)
         .collect();
-    assert_eq!(noun_classes.len(), 21);
+    assert_eq!(noun_classes.len(), 22);
     for class in noun_classes {
+        let expected_slots = if class.id == "noun.irreg" { 0 } else { 12 };
         assert_eq!(
             class.slots.len(),
-            12,
-            "class {} must define all 12 noun slots",
+            expected_slots,
+            "class {} must define {expected_slots} noun slots",
             class.id
         );
         assert!(!class.source.is_empty());
@@ -655,4 +656,79 @@ fn noun_classes_match_reference_paradigms() {
             );
         }
     }
+}
+
+#[test]
+fn noun_irreg_accepts_full_override_and_rejects_missing_stems() {
+    use wurda_morphology::{Form, Gender, MorphError, Override, Row, Slot};
+
+    let morph = Morphology::builtin();
+    let missing = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "watōr",
+            class: "noun.irreg",
+            gender: Some(Gender::Neut),
+            stems: None,
+            overrides: &[],
+        })
+        .expect_err("noun.irreg without Override::Full must fail");
+    assert!(matches!(missing, MorphError::MissingStems { .. }));
+
+    let nom_sg = Slot::parse("Case=Nom|Number=Sing").expect("valid slot");
+    let gen_sg = Slot::parse("Case=Gen|Number=Sing").expect("valid slot");
+    let paradigm = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "watōr",
+            class: "noun.irreg",
+            gender: Some(Gender::Neut),
+            stems: None,
+            overrides: &[Override::Full {
+                rows: vec![
+                    Row {
+                        slot: nom_sg.clone(),
+                        forms: vec![Form {
+                            text: "watōr".to_string(),
+                            origin: Origin::Override,
+                            rules: vec![],
+                        }],
+                    },
+                    Row {
+                        slot: gen_sg.clone(),
+                        forms: vec![Form {
+                            text: "watiniz".to_string(),
+                            origin: Origin::Override,
+                            rules: vec![],
+                        }],
+                    },
+                ],
+            }],
+        })
+        .expect("noun.irreg with Override::Full succeeds");
+    assert_eq!(paradigm.rows.len(), 2);
+    assert_eq!(paradigm.rows[0].forms[0].text, "watōr");
+    assert_eq!(paradigm.rows[1].forms[0].text, "watiniz");
+    assert_eq!(paradigm.rows[0].forms[0].origin, Origin::Override);
+
+    let masc = morph
+        .generate(&GenerateRequest {
+            language: "gem-pro",
+            lemma: "mann-",
+            class: "noun.irreg",
+            gender: Some(Gender::Masc),
+            stems: None,
+            overrides: &[Override::Full {
+                rows: vec![Row {
+                    slot: nom_sg,
+                    forms: vec![Form {
+                        text: "mann-".to_string(),
+                        origin: Origin::Override,
+                        rules: vec![],
+                    }],
+                }],
+            }],
+        })
+        .expect("noun.irreg works with Masc gender and non-z lemma");
+    assert_eq!(masc.rows[0].forms[0].text, "mann-");
 }

@@ -52,7 +52,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert_eq!(langs[0].id, "gem-pro");
 
     let classes = morph.classes("gem-pro").expect("gem-pro classes");
-    assert_eq!(classes.len(), 46);
+    assert_eq!(classes.len(), 47);
     assert!(morph.class("gem-pro", "pron.full").is_ok());
 
     let a_neut = morph.class("gem-pro", "noun.a.n").expect("noun.a.n");
