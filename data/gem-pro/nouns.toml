@@ -471,3 +471,9 @@ source = "wiktionary:gem-decl-noun"
 "Case=Dat|Number=Plur" = ["umaz"]
 "Case=Ins|Number=Sing" = ["ē"]
 "Case=Ins|Number=Plur" = ["umiz"]
+
+[[class]]
+id = "noun.irreg"
+pos = "NOUN"
+stem = { full_override = true }
+source = "wiktionary:gem-decl-noun"
