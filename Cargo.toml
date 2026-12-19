@@ -5,6 +5,11 @@ edition = "2024"
 license = "MPL-2.0"
 description = "Inflection generator and morphological analyser for Wurda"
 repository = "https://github.com/andskur/wurda-morphology"
+readme = "README.md"
+rust-version = "1.100.1"
+keywords = ["morphology", "inflection", "proto-germanic", "linguistics", "germanic"]
+categories = ["text-processing", "internationalization", "wasm"]
+exclude = [".github/*", "docs/class-census.md", "docs/decisions.md", "docs/spec.md", "tests/vectors/*", "tests/fixtures/*"]
 
 [features]
 default = []
