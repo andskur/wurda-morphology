@@ -172,6 +172,7 @@ struct RawAccepted {
 }
 
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct RawNamesFile {
     format_version: u16,
     language: String,
@@ -182,6 +183,7 @@ struct RawNamesFile {
 }
 
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct RawFirstElementRule {
     id: String,
     classes: Vec<String>,
@@ -203,12 +205,14 @@ struct RawFirstElementRule {
 }
 
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct RawFemaleEndingWarning {
     ending: String,
     message: String,
 }
 
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct RawFemaleRule {
     id: String,
     source_ending: String,
@@ -664,6 +668,37 @@ pub fn compile_sources(
                 &rule_ids,
                 &mut seen_class_ids,
             )?);
+        }
+        if let Some((names_file, _)) = lang.names_file {
+            for rule in &name_rules.first_element_rules {
+                for cls in &rule.classes {
+                    if !seen_class_ids.contains(cls.as_str()) {
+                        return Err(CompileError::new(
+                            names_file,
+                            format!("{}.classes", rule.id),
+                            format!("unknown class id '{cls}'"),
+                        ));
+                    }
+                }
+            }
+            for rule in &name_rules.female_rules {
+                for cls in &rule.source_classes {
+                    if !seen_class_ids.contains(cls.as_str()) {
+                        return Err(CompileError::new(
+                            names_file,
+                            format!("{}.source_classes", rule.id),
+                            format!("unknown source class id '{cls}'"),
+                        ));
+                    }
+                }
+                if !seen_class_ids.contains(rule.target_class.as_str()) {
+                    return Err(CompileError::new(
+                        names_file,
+                        format!("{}.target_class", rule.id),
+                        format!("unknown target class id '{}'", rule.target_class),
+                    ));
+                }
+            }
         }
         lang_tables.push(LanguageTable {
             language: lang.language.to_string(),

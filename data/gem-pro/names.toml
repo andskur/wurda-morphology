@@ -65,11 +65,11 @@ append = "a"
 variant_strip_stem_suffix = "j"
 variant_append = "i"
 weak_evidence = false
-supporting_count = 1
+supporting_count = 2
 total_count = 2
-examples = ["harja- (*harjaz)"]
-counter_examples = ["kuni- (*kunją)"]
-note = "Morphology ja-stem keeps j on the stem (harj, kunj), so stem + a gives harja- and the variant stripping j + i gives kuni- (also Proto-Norse hari- on DR 357)."
+examples = ["harja- (*harjaz)", "kuni- (*kunją, variant)"]
+counter_examples = []
+note = "2 of 2 attested elements match (1 primary, 1 via variant). Morphology ja-stem keeps j on the stem (harj, kunj), so stem + a gives harja- and the variant stripping j + i gives kuni- (also Proto-Norse hari- on DR 357)."
 sources = [
   "wiktionary:Reconstruction:Proto-Germanic/Harjagastiz",
   "wiktionary:Reconstruction:Proto-Germanic/Kunimunduz",
@@ -85,7 +85,7 @@ supporting_count = 2
 total_count = 3
 examples = ["þeudō-", "badwō-"]
 counter_examples = ["agi- (*agjō)"]
-note = "2 of 3 attested o-stem first elements take stem + ō."
+note = "2 of 3 attested o-stem first elements take stem + ō. Excludes noun.jo.f (for example *agjō -> agi-)."
 sources = [
   "wiktionary:Reconstruction:Proto-Germanic/Þeudōmēraz",
   "wiktionary:Reconstruction:Proto-Germanic/Badwōhildiz",
@@ -101,7 +101,7 @@ supporting_count = 1
 total_count = 4
 examples = ["wilja- (*wiljô)"]
 counter_examples = ["anu- (*anô)", "ingwô- (*Ingwô)", "brunjō- (*brunjǭ)"]
-note = "Weak evidence: 1 of 4 n-stem entries with an extract record (*wiljô -> wilja-), plus *uhtô -> uhta- (no extract entry)."
+note = "Weak evidence: 1 of 4 n-stem entries with an extract record (*wiljô -> wilja-), plus *uhtô -> uhta- (no extract entry). Excludes noun.in.f."
 sources = [
   "wiktionary:Reconstruction:Proto-Germanic/Wiljahelmaz",
   "wiktionary:Reconstruction:Proto-Germanic/Anulaibaz",

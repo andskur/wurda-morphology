@@ -24,6 +24,9 @@ pub struct FirstElement<'a> {
 }
 
 /// Second element supplied to [`Morphology::compound_name`].
+///
+/// The engine validates class/POS/gender consistency, while the SDK layer is
+/// responsible for restricting second elements to the attested list from lexicon data.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SecondElement<'a> {
     /// Name-ending lemma without leading asterisk or hyphen (for example `"gastiz"`, `"munduz"`).
@@ -280,9 +283,31 @@ fn resolve_second_element(
             reason: "second element ending must not be empty".to_string(),
         });
     }
-    if !compiled.class_index.contains_key(second.class) {
+    let Some(&sec_idx) = compiled.class_index.get(second.class) else {
         return Err(MorphError::UnknownClass {
             id: second.class.to_string(),
+        });
+    };
+    let sec_info = &lang.classes[sec_idx];
+    if !matches!(sec_info.pos, PartOfSpeech::Noun | PartOfSpeech::Adj) {
+        return Err(MorphError::UnsupportedNameElement {
+            part: "second".to_string(),
+            reason: format!(
+                "second element class '{}' must be a noun or adjective class (got {})",
+                second.class,
+                sec_info.pos.as_str()
+            ),
+        });
+    }
+    if let Some(expected_gender) = sec_info.gender
+        && expected_gender != second.gender
+    {
+        return Err(MorphError::UnsupportedNameElement {
+            part: "second".to_string(),
+            reason: format!(
+                "second element gender {:?} does not match class '{}' gender {:?}",
+                second.gender, second.class, expected_gender
+            ),
         });
     }
 
@@ -305,22 +330,54 @@ fn resolve_second_element(
         ));
     }
 
-    // Attested feminine ending overrides rules when supplied.
-    if let (Some(fem_lemma), Some(fem_class)) =
-        (second.attested_female_lemma, second.attested_female_class)
-    {
-        if !compiled.class_index.contains_key(fem_class) {
-            return Err(MorphError::UnknownClass {
-                id: fem_class.to_string(),
+    // Attested feminine ending overrides rules when both fields are supplied.
+    match (second.attested_female_lemma, second.attested_female_class) {
+        (Some(fem_lemma), Some(fem_class)) => {
+            let Some(&fem_idx) = compiled.class_index.get(fem_class) else {
+                return Err(MorphError::UnknownClass {
+                    id: fem_class.to_string(),
+                });
+            };
+            let fem_info = &lang.classes[fem_idx];
+            if !matches!(fem_info.pos, PartOfSpeech::Noun | PartOfSpeech::Adj)
+                || fem_info.gender != Some(Gender::Fem)
+            {
+                return Err(MorphError::UnsupportedNameElement {
+                    part: "second".to_string(),
+                    reason: format!(
+                        "attested female class '{fem_class}' must be a feminine noun or adjective class"
+                    ),
+                });
+            }
+            let cleaned = norm_lower(fem_lemma).trim_start_matches('-').to_string();
+            if cleaned.is_empty() {
+                return Err(MorphError::UnsupportedNameElement {
+                    part: "second".to_string(),
+                    reason: "attested female ending must not be empty".to_string(),
+                });
+            }
+            warnings.push(NameWarning {
+                part: "second".to_string(),
+                rule_id: "attested_female".to_string(),
+                message: format!(
+                    "using attested feminine ending '-{cleaned}' ({fem_class}) in place of '-{base_lemma}' ({})",
+                    second.class
+                ),
+            });
+            return Ok((
+                cleaned,
+                fem_class.to_string(),
+                Gender::Fem,
+                PartOrigin::Attested,
+            ));
+        }
+        (Some(_), None) | (None, Some(_)) => {
+            return Err(MorphError::UnsupportedNameElement {
+                part: "second".to_string(),
+                reason: "attested_female_lemma and attested_female_class must both be set or both omitted".to_string(),
             });
         }
-        let cleaned = norm_lower(fem_lemma).trim_start_matches('-').to_string();
-        return Ok((
-            cleaned,
-            fem_class.to_string(),
-            Gender::Fem,
-            PartOrigin::Attested,
-        ));
+        (None, None) => {}
     }
 
     // Apply female gender-switch rule table.
@@ -382,6 +439,7 @@ fn resolve_second_element(
         Gender::Fem,
         PartOrigin::Rule {
             rule_id: rule.id.clone(),
+            // Female rules follow regular adjective gender switches; specific ending gaps are in warning_for_endings.
             weak_evidence: false,
         },
     ))

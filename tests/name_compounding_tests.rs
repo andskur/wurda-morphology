@@ -34,64 +34,88 @@ fn strip_inline_tags(raw: &str) -> String {
 }
 
 #[cfg(feature = "authoring")]
-fn second_ending_override(raw_e2: &str) -> Option<(&'static str, &'static str, Gender)> {
-    match raw_e2 {
-        "mundō" => Some(("munduz", "noun.u.m", Gender::Masc)),
-        "laibō" => Some(("laibaz", "noun.a.m", Gender::Masc)),
-        "waldą" => Some(("waldaz", "noun.a.m", Gender::Masc)),
-        "rīks" => Some(("rīks", "noun.root.s", Gender::Masc)),
-        "mērijaz" => Some(("mērijaz", "noun.ja.m", Gender::Masc)),
-        _ => None,
+fn first_element_info(raw_e1: &str) -> (PartOfSpeech, Option<&'static str>, Option<&'static str>) {
+    // Derived from the first element's own lexicon entry (never from the compound name).
+    // `attested_stem` is set ONLY for rule counter-examples, unentered *uhtô, or classes
+    // outside the first-part rule table (so every regular element exercises the rule table).
+    match raw_e1 {
+        // Rule-covered regular elements (attested_stem = None -> derived by names.toml rules):
+        "albiz" => (PartOfSpeech::Noun, Some("noun.i.m"), None),
+        "amalą" => (PartOfSpeech::Noun, Some("noun.a.n"), None),
+        "ansuz" => (PartOfSpeech::Noun, Some("noun.u.m"), None),
+        "arnuz" => (PartOfSpeech::Noun, Some("noun.u.m"), None),
+        "aþalaz" => (PartOfSpeech::Adj, Some("adj.a"), None),
+        "audaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        "badwō" => (PartOfSpeech::Noun, Some("noun.o.f"), None),
+        "berhtaz" => (PartOfSpeech::Adj, Some("adj.a"), None),
+        "ermunaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        "friþuz" => (PartOfSpeech::Noun, Some("noun.u.m"), None),
+        "fulką" => (PartOfSpeech::Noun, Some("noun.a.n"), None),
+        "gaizaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        "gunþiz" => (PartOfSpeech::Noun, Some("noun.i.f"), None),
+        "haimaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        "harjaz" => (PartOfSpeech::Noun, Some("noun.ja.m"), None),
+        "haþuz" => (PartOfSpeech::Noun, Some("noun.u.m"), None),
+        "hildiz" => (PartOfSpeech::Noun, Some("noun.i.f"), None),
+        "hlūdaz" => (PartOfSpeech::Adj, Some("adj.a"), None),
+        "hrōþiz" => (PartOfSpeech::Noun, Some("noun.i.m"), None),
+        "mahtiz" => (PartOfSpeech::Noun, Some("noun.i.f"), None),
+        "rēdaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        "sahsą" => (PartOfSpeech::Noun, Some("noun.a.n"), None),
+        "stainaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        "swēbaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        "þeudō" => (PartOfSpeech::Noun, Some("noun.o.f"), None),
+        "uzdaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        "waldą" => (PartOfSpeech::Noun, Some("noun.a.n"), None),
+        "waluz" => (PartOfSpeech::Noun, Some("noun.u.m"), None),
+        "wiljô" => (PartOfSpeech::Noun, Some("noun.an.m"), None),
+        "wulfaz" => (PartOfSpeech::Noun, Some("noun.a.m"), None),
+        // Attested counter-examples, ja-stem variant, alias *sigiz->*segaz, and non-rule classes:
+        "agjō" => (PartOfSpeech::Noun, Some("noun.o.f"), Some("agi")),
+        "allaz" => (PartOfSpeech::Noun, Some("adj.a"), Some("ala")),
+        "anô" => (PartOfSpeech::Noun, Some("noun.an.m"), Some("anu")),
+        "brunjǭ" => (PartOfSpeech::Noun, Some("noun.on.f"), Some("brunjō")),
+        "duganą" => (PartOfSpeech::Verb, None, Some("dau")),
+        "helpaną" => (PartOfSpeech::Verb, None, Some("helpa")),
+        "ingwô" => (PartOfSpeech::Noun, Some("noun.an.m"), Some("ingwô")),
+        "kunją" => (PartOfSpeech::Noun, Some("noun.ja.n"), Some("kuni")),
+        "mann-" => (PartOfSpeech::Noun, None, Some("mann")),
+        "segaz" | "sigiz" => (PartOfSpeech::Noun, Some("noun.z.n"), Some("sigi")),
+        "þurisaz" => (PartOfSpeech::Noun, Some("noun.a.m"), Some("þursa")),
+        "uhtô" => (PartOfSpeech::Noun, None, Some("uhta")),
+        other => panic!("unlisted first element in test fixture: {other}"),
     }
 }
 
 #[cfg(feature = "authoring")]
-fn class_from_record(rec: &serde_json::Value) -> (&'static str, Gender) {
-    let word = nfc_lower(rec["word"].as_str().expect("word"));
-    if word.ends_with("rīks") {
-        return ("noun.root.s", Gender::Masc);
+fn second_element_info(raw_e2: &str) -> (&'static str, &'static str, Gender) {
+    // Derived from the second element's curated name-ending table (never from the name record).
+    match raw_e2 {
+        "bergō" => ("bergō", "noun.o.f", Gender::Fem),
+        "berhtaz" => ("berhtaz", "noun.a.m", Gender::Masc),
+        "brandaz" => ("brandaz", "noun.a.m", Gender::Masc),
+        "friþuz" => ("friþuz", "noun.u.m", Gender::Masc),
+        "gaizaz" => ("gaizaz", "noun.a.m", Gender::Masc),
+        "gardaz" => ("gardaz", "noun.a.m", Gender::Masc),
+        "gastiz" => ("gastiz", "noun.i.m", Gender::Masc),
+        "harduz" => ("harduz", "noun.u.m", Gender::Masc),
+        "harjaz" => ("harjaz", "noun.ja.m", Gender::Masc),
+        "helmaz" => ("helmaz", "noun.a.m", Gender::Masc),
+        "hildiz" => ("hildiz", "noun.i.f", Gender::Fem),
+        "laibō" => ("laibaz", "noun.a.m", Gender::Masc),
+        "mēraz" => ("mēraz", "noun.a.m", Gender::Masc),
+        "mērijaz" => ("mērijaz", "noun.ja.m", Gender::Masc),
+        "mōdaz" => ("mōdaz", "noun.a.m", Gender::Masc),
+        "mundō" => ("munduz", "noun.u.m", Gender::Masc),
+        "rīks" => ("rīks", "noun.root.s", Gender::Masc),
+        "þewaz" => ("þewaz", "noun.a.m", Gender::Masc),
+        "waldaz" | "waldą" => ("waldaz", "noun.a.m", Gender::Masc),
+        "warduz" => ("warduz", "noun.u.m", Gender::Masc),
+        "warjaz" => ("warjaz", "noun.ja.m", Gender::Masc),
+        "winiz" => ("winiz", "noun.i.m", Gender::Masc),
+        "wulfaz" => ("wulfaz", "noun.a.m", Gender::Masc),
+        other => panic!("unlisted second element in test fixture: {other}"),
     }
-    let gender = rec["head_templates"]
-        .as_array()
-        .and_then(|arr| {
-            arr.iter().find_map(|ht| {
-                let g = ht["args"]["1"].as_str()?;
-                match g {
-                    "m" => Some(Gender::Masc),
-                    "f" => Some(Gender::Fem),
-                    "n" => Some(Gender::Neut),
-                    _ => None,
-                }
-            })
-        })
-        .unwrap_or(Gender::Masc);
-    let raw_cls = rec["forms"]
-        .as_array()
-        .and_then(|arr| {
-            arr.iter().find_map(|f| {
-                let tags = f["tags"].as_array()?;
-                if tags.iter().any(|t| t.as_str() == Some("class")) {
-                    f["form"].as_str()
-                } else {
-                    None
-                }
-            })
-        })
-        .unwrap_or("");
-    let cls = match (raw_cls, gender) {
-        ("a-stem", Gender::Masc) => "noun.a.m",
-        ("ja-stem", Gender::Masc) => "noun.ja.m",
-        ("i-stem", Gender::Masc) => "noun.i.m",
-        ("i-stem", Gender::Fem) => "noun.i.f",
-        ("u-stem", Gender::Masc) => "noun.u.m",
-        ("ō-stem", Gender::Fem) => "noun.o.f",
-        _ if word.ends_with("az") => "noun.a.m",
-        _ if word.ends_with("iz") => "noun.i.m",
-        _ if word.ends_with("uz") => "noun.u.m",
-        _ if word.ends_with('ō') => "noun.o.f",
-        other => panic!("unexpected class for {word}: {other:?}"),
-    };
-    (cls, gender)
 }
 
 #[cfg(feature = "authoring")]
@@ -191,7 +215,8 @@ fn rebuilds_all_72_wiktionary_given_names() {
         .collect();
 
     let mut total = 0usize;
-    let mut exact_matches = 0usize;
+    let mut exact_table_matches = 0usize;
+    let mut nominative_only_matches = 0usize;
     let mut accepted_hits = 0usize;
     let mut unexpected: Vec<String> = Vec::new();
     let mut seen_accepted: BTreeSet<(String, String)> = BTreeSet::new();
@@ -208,25 +233,17 @@ fn rebuilds_all_72_wiktionary_given_names() {
         let raw_e1 = nfc_lower(&strip_inline_tags(etym["args"]["2"].as_str().expect("e1")));
         let raw_e2 = nfc_lower(&strip_inline_tags(etym["args"]["3"].as_str().expect("e2")));
 
-        let (end_lemma, end_class, end_gender) = if let Some(ov) = second_ending_override(&raw_e2) {
-            ov
-        } else {
-            let (cls, g) = class_from_record(&rec);
-            (raw_e2.as_str(), cls, g)
-        };
-
-        let first_stem = name_lemma
-            .strip_suffix(end_lemma)
-            .unwrap_or_else(|| panic!("{name_lemma} does not end with {end_lemma}"));
+        let (e1_pos, e1_class, e1_attested_stem) = first_element_info(&raw_e1);
+        let (end_lemma, end_class, end_gender) = second_element_info(&raw_e2);
 
         let res = morph
             .compound_name(&NameRequest {
                 language: "gem-pro",
                 first: FirstElement {
                     lemma: &raw_e1,
-                    pos: PartOfSpeech::Noun,
-                    class: None,
-                    attested_stem: Some(first_stem),
+                    pos: e1_pos,
+                    class: e1_class,
+                    attested_stem: e1_attested_stem,
                 },
                 second: SecondElement {
                     lemma: end_lemma,
@@ -242,14 +259,26 @@ fn rebuilds_all_72_wiktionary_given_names() {
         assert_eq!(res.nominative, name_lemma, "nominative mismatch");
         assert_eq!(res.class, end_class, "class mismatch for {name_lemma}");
         assert_eq!(res.gender, end_gender, "gender mismatch for {name_lemma}");
-        assert_eq!(res.first_origin, PartOrigin::Attested);
         assert_eq!(res.second_origin, PartOrigin::Attested);
-        assert!(
-            res.warnings.is_empty(),
-            "unexpected warnings on {name_lemma}"
-        );
+        if e1_attested_stem.is_some() {
+            assert_eq!(res.first_origin, PartOrigin::Attested);
+            assert!(
+                res.warnings.is_empty(),
+                "unexpected warnings on attested {name_lemma}"
+            );
+        } else {
+            assert!(
+                matches!(res.first_origin, PartOrigin::Rule { .. }),
+                "expected rule-derived first element for {name_lemma}"
+            );
+        }
 
         let wik_forms = parse_wiktionary_forms(&rec);
+        if wik_forms.is_empty() {
+            nominative_only_matches += 1;
+            total += 1;
+            continue;
+        }
         let diffs = morph.compare(&res.paradigm, &wik_forms);
         // Compare every slot (singular and plural) present in Wiktionary's table.
         let wik_slots: BTreeSet<String> = wik_forms.iter().map(|rf| rf.slot.to_string()).collect();
@@ -259,9 +288,8 @@ fn rebuilds_all_72_wiktionary_given_names() {
             .collect();
 
         if relevant_diffs.is_empty() {
-            exact_matches += 1;
+            exact_table_matches += 1;
         } else {
-            let mut all_accepted = true;
             for d in relevant_diffs {
                 let slot_str = d.slot.to_string();
                 let key = (name_lemma.clone(), slot_str.clone());
@@ -273,25 +301,28 @@ fn rebuilds_all_72_wiktionary_given_names() {
                     seen_accepted.insert(key);
                     accepted_hits += 1;
                 } else {
-                    all_accepted = false;
                     unexpected.push(format!(
                         "{name_lemma} [{end_class}] {slot_str} {:?}: wurda={:?} wikt={:?}",
                         d.kind, d.wurda_forms, d.wiktionary_forms
                     ));
                 }
             }
-            if !all_accepted {
-                // counted in unexpected
-            }
         }
         total += 1;
     }
 
     assert_eq!(total, 72, "expected 72 Wiktionary given-name entries");
+    assert_eq!(
+        exact_table_matches, 68,
+        "expected 68 tabled names to match exactly"
+    );
+    assert_eq!(
+        nominative_only_matches, 4,
+        "expected 4 untabled names checked by nominative only"
+    );
     assert!(
         unexpected.is_empty(),
-        "unexpected Wiktionary table differences ({}/{total} exact, {accepted_hits} accepted):\n{}",
-        exact_matches,
+        "unexpected Wiktionary table differences ({exact_table_matches} tabled exact, {nominative_only_matches} nominative-only, {accepted_hits} accepted):\n{}",
         unexpected.join("\n")
     );
     let unused: Vec<_> = accepted_set
@@ -299,7 +330,6 @@ fn rebuilds_all_72_wiktionary_given_names() {
         .filter(|k| !seen_accepted.contains(*k))
         .collect();
     assert!(unused.is_empty(), "unused accepted entries: {unused:?}");
-    assert!(exact_matches > 0);
 }
 
 #[test]
@@ -647,7 +677,7 @@ fn female_rule_rows_already_feminine_and_refusals() {
     let err = morph
         .compound_name(&NameRequest {
             language: "gem-pro",
-            first: ansu,
+            first: ansu.clone(),
             second: SecondElement {
                 lemma: "rīks",
                 class: "noun.root.s",
@@ -659,6 +689,90 @@ fn female_rule_rows_already_feminine_and_refusals() {
         })
         .expect_err("rīks female should refuse");
     assert!(matches!(err, MorphError::UnsupportedNameElement { part, .. } if part == "second"));
+
+    // SecondElement rejects verb classes and gender mismatches
+    let err = morph
+        .compound_name(&NameRequest {
+            language: "gem-pro",
+            first: ansu.clone(),
+            second: SecondElement {
+                lemma: "beraną",
+                class: "verb.st.4",
+                gender: Gender::Masc,
+                attested_female_lemma: None,
+                attested_female_class: None,
+            },
+            female: false,
+        })
+        .expect_err("verb second element refused");
+    assert!(matches!(err, MorphError::UnsupportedNameElement { part, .. } if part == "second"));
+
+    let err = morph
+        .compound_name(&NameRequest {
+            language: "gem-pro",
+            first: ansu.clone(),
+            second: SecondElement {
+                lemma: "waldaz",
+                class: "noun.a.m",
+                gender: Gender::Neut,
+                attested_female_lemma: None,
+                attested_female_class: None,
+            },
+            female: true,
+        })
+        .expect_err("gender mismatch refused");
+    assert!(matches!(err, MorphError::UnsupportedNameElement { part, .. } if part == "second"));
+
+    // Half-pair attested female override is refused
+    let err = morph
+        .compound_name(&NameRequest {
+            language: "gem-pro",
+            first: ansu.clone(),
+            second: SecondElement {
+                lemma: "wulfaz",
+                class: "noun.a.m",
+                gender: Gender::Masc,
+                attested_female_lemma: Some("wulfō"),
+                attested_female_class: None,
+            },
+            female: true,
+        })
+        .expect_err("half-pair female override refused");
+    assert!(matches!(err, MorphError::UnsupportedNameElement { part, .. } if part == "second"));
+
+    // Full attested female override emits a warning and enforces feminine class
+    let r_att_f = morph
+        .compound_name(&NameRequest {
+            language: "gem-pro",
+            first: ansu.clone(),
+            second: SecondElement {
+                lemma: "wulfaz",
+                class: "noun.a.m",
+                gender: Gender::Masc,
+                attested_female_lemma: Some("wulfō"),
+                attested_female_class: Some("noun.o.f"),
+            },
+            female: true,
+        })
+        .expect("attested female override");
+    assert_eq!(r_att_f.warnings.len(), 1);
+    assert_eq!(r_att_f.warnings[0].rule_id, "attested_female");
+
+    let err = morph
+        .compound_name(&NameRequest {
+            language: "gem-pro",
+            first: ansu,
+            second: SecondElement {
+                lemma: "wulfaz",
+                class: "noun.a.m",
+                gender: Gender::Masc,
+                attested_female_lemma: Some("wulfaz"),
+                attested_female_class: Some("noun.a.m"),
+            },
+            female: true,
+        })
+        .expect_err("non-feminine attested female class refused");
+    assert!(matches!(err, MorphError::UnsupportedNameElement { part, .. } if part == "second"));
 }
 
 #[test]
@@ -669,4 +783,53 @@ fn names_toml_validates_against_schema() {
         include_str!("../data/gem-pro/names.toml"),
     )
     .expect("names.toml matches names.schema.json");
+}
+
+#[cfg(feature = "authoring")]
+#[test]
+fn compiler_rejects_unknown_fields_and_classes_in_names_toml() {
+    use wurda_morphology::authoring::compiler::{LanguageSources, compile_sources};
+    let bad_field = include_str!("../data/gem-pro/names.toml")
+        .replace("variant_append = \"i\"", "varient_append = \"i\"");
+    let data_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
+    let tags = std::fs::read_to_string(data_dir.join("tags.toml")).expect("tags");
+    let rules = std::fs::read_to_string(data_dir.join("gem-pro/rules.toml")).expect("rules");
+    let accepted = std::fs::read_to_string(data_dir.join("gem-pro/accepted.toml")).expect("acc");
+    let nouns = std::fs::read_to_string(data_dir.join("gem-pro/nouns.toml")).expect("nouns");
+    let tables = [("gem-pro/nouns.toml", nouns.as_str())];
+    assert!(
+        compile_sources(
+            "test",
+            "tags.toml",
+            &tags,
+            &[LanguageSources {
+                language: "gem-pro",
+                rules_file: ("gem-pro/rules.toml", &rules),
+                accepted_file: ("gem-pro/accepted.toml", &accepted),
+                names_file: Some(("gem-pro/names.toml", &bad_field)),
+                tables: &tables,
+            }],
+        )
+        .is_err()
+    );
+
+    let bad_class = include_str!("../data/gem-pro/names.toml").replace(
+        "target_class = \"noun.o.f\"",
+        "target_class = \"noun.bogus\"",
+    );
+    assert!(
+        compile_sources(
+            "test",
+            "tags.toml",
+            &tags,
+            &[LanguageSources {
+                language: "gem-pro",
+                rules_file: ("gem-pro/rules.toml", &rules),
+                accepted_file: ("gem-pro/accepted.toml", &accepted),
+                names_file: Some(("gem-pro/names.toml", &bad_class)),
+                tables: &tables,
+            }],
+        )
+        .is_err()
+    );
 }
