@@ -373,6 +373,7 @@ fn variant_mode_and_full_context_grammar_execute_deterministically() {
             rule_classes,
             rules,
             accepted: Vec::new(),
+            name_rules: Default::default(),
         }],
     };
     let bytes = encode_table_pack("1.0.0", &payload).expect("encode");
@@ -976,6 +977,7 @@ fn non_overlapping_multi_match_quantifiers_and_combining_mark_boundaries() {
             rule_classes,
             rules,
             accepted: Vec::new(),
+            name_rules: Default::default(),
         }],
     };
     let bytes = encode_table_pack("1.0.0", &payload).expect("encode");
@@ -1030,6 +1032,7 @@ fn non_overlapping_multi_match_quantifiers_and_combining_mark_boundaries() {
             rule_classes: no_long_nasal,
             rules: engine.rules("x-ctx").expect("rules").to_vec(),
             accepted: Vec::new(),
+            name_rules: Default::default(),
         }],
     };
     let bytes2 = encode_table_pack("1.0.0", &payload2).expect("encode2");
@@ -1142,6 +1145,7 @@ fn match_pattern_respects_combining_mark_boundaries() {
             rule_classes: BTreeMap::new(),
             rules,
             accepted: Vec::new(),
+            name_rules: Default::default(),
         }],
     };
     let bytes = encode_table_pack("1.0.0", &payload).expect("encode");

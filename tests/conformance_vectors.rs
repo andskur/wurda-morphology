@@ -650,6 +650,7 @@ mod suite {
                 reviewer: "test-suite".to_string(),
                 date: "2026-12-18".to_string(),
             }],
+            name_rules: Default::default(),
         };
         let payload = TablePackPayload {
             format_version: 1,

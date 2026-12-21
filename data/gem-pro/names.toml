@@ -1,0 +1,162 @@
+format_version = 1
+language = "gem-pro"
+
+# First-element compounding rules derived from the 72 Wiktionary Proto-Germanic
+# given-name entries (2026-10-01 Wiktextract extract).
+# Attested first-part forms from name-element data always take precedence over these rules.
+
+[[first_element_rule]]
+id = "gem.name.first.a"
+classes = ["noun.a.m", "noun.a.n", "adj.a"]
+append = "a"
+weak_evidence = false
+supporting_count = 16
+total_count = 18
+examples = ["gaiza-", "auda-", "aþala-", "staina-"]
+counter_examples = ["ala- (*allaz)", "þursa- (*þurisaz)"]
+note = "15 of 17 a-stem nouns and adjectives (16 of 18 including determiner *allaz -> ala-)."
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/Gaizawulfaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Audawulfaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Aþalawulfaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Stainawarjaz",
+]
+
+[[first_element_rule]]
+id = "gem.name.first.i"
+classes = ["noun.i.m", "noun.i.f", "noun.i.n", "adj.i"]
+append = "i"
+weak_evidence = false
+supporting_count = 5
+total_count = 5
+examples = ["hrōþi-", "gunþi-", "hildi-", "albi-", "mahti-"]
+counter_examples = []
+note = "5 of 5 attested i-stem first elements take stem + i."
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/Hrōþiwulfaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Gunþiwulfaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Hildibrandaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Albiharjaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Mahtihildiz",
+]
+
+[[first_element_rule]]
+id = "gem.name.first.u"
+classes = ["noun.u.m", "noun.u.f", "noun.u.n", "adj.u"]
+append = "u"
+weak_evidence = false
+supporting_count = 5
+total_count = 5
+examples = ["friþu-", "ansu-", "haþu-", "arnu-", "walu-"]
+counter_examples = []
+note = "5 of 5 attested u-stem first elements take stem + u."
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/Friþumunduz",
+  "wiktionary:Reconstruction:Proto-Germanic/Ansulaibaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Haþuwulfaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Arnuwulfaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Walubergō",
+]
+
+[[first_element_rule]]
+id = "gem.name.first.ja"
+classes = ["noun.ja.m", "noun.ja.n", "adj.ja"]
+append = "a"
+variant_strip_stem_suffix = "j"
+variant_append = "i"
+weak_evidence = false
+supporting_count = 1
+total_count = 2
+examples = ["harja- (*harjaz)"]
+counter_examples = ["kuni- (*kunją)"]
+note = "Morphology ja-stem keeps j on the stem (harj, kunj), so stem + a gives harja- and the variant stripping j + i gives kuni- (also Proto-Norse hari- on DR 357)."
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/Harjagastiz",
+  "wiktionary:Reconstruction:Proto-Germanic/Kunimunduz",
+  "inscription:dr-357",
+]
+
+[[first_element_rule]]
+id = "gem.name.first.o"
+classes = ["noun.o.f"]
+append = "ō"
+weak_evidence = false
+supporting_count = 2
+total_count = 3
+examples = ["þeudō-", "badwō-"]
+counter_examples = ["agi- (*agjō)"]
+note = "2 of 3 attested o-stem first elements take stem + ō."
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/Þeudōmēraz",
+  "wiktionary:Reconstruction:Proto-Germanic/Badwōhildiz",
+  "wiktionary:Reconstruction:Proto-Germanic/Agiþewaz",
+]
+
+[[first_element_rule]]
+id = "gem.name.first.n"
+classes = ["noun.an.m", "noun.an.n", "noun.on.f", "adj.n", "adj.in"]
+append = "a"
+weak_evidence = true
+supporting_count = 1
+total_count = 4
+examples = ["wilja- (*wiljô)"]
+counter_examples = ["anu- (*anô)", "ingwô- (*Ingwô)", "brunjō- (*brunjǭ)"]
+note = "Weak evidence: 1 of 4 n-stem entries with an extract record (*wiljô -> wilja-), plus *uhtô -> uhta- (no extract entry)."
+sources = [
+  "wiktionary:Reconstruction:Proto-Germanic/Wiljahelmaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Anulaibaz",
+  "wiktionary:Reconstruction:Proto-Germanic/Ingwômēraz",
+  "wiktionary:Reconstruction:Proto-Germanic/Brunjōhildiz",
+  "wiktionary:Reconstruction:Proto-Germanic/Uhtaharjaz",
+]
+
+# Female second-element rules following the Proto-Germanic adjective gender switch.
+
+[[female_rule]]
+id = "gem.name.female.a"
+source_ending = "az"
+source_classes = ["noun.a.m"]
+target_ending = "ō"
+target_class = "noun.o.f"
+note = "Follows strong a/o adjective gender switch (-wulfaz -> -wulfō)."
+sources = ["wiktionary:Appendix:Proto-Germanic_adjectives"]
+
+[[female_rule]]
+id = "gem.name.female.ja"
+source_ending = "jaz"
+source_classes = ["noun.ja.m"]
+target_ending = "jō"
+target_class = "noun.jo.f"
+note = "Follows strong ja/jo adjective gender switch (-harjaz -> -harjō)."
+sources = ["wiktionary:Appendix:Proto-Germanic_adjectives"]
+
+[[female_rule]]
+id = "gem.name.female.an"
+source_ending = "ô"
+source_classes = ["noun.an.m"]
+target_ending = "ǭ"
+target_class = "noun.on.f"
+note = "Follows weak an/on adjective gender switch."
+sources = ["wiktionary:Appendix:Proto-Germanic_adjectives"]
+
+[[female_rule]]
+id = "gem.name.female.i"
+source_ending = "iz"
+source_classes = ["noun.i.m"]
+target_ending = "iz"
+target_class = "noun.i.f"
+note = "Same nominative singular; switches to feminine i-stem declension."
+sources = ["wiktionary:Appendix:Proto-Germanic_nouns"]
+
+[[female_rule]]
+id = "gem.name.female.u"
+source_ending = "uz"
+source_classes = ["noun.u.m"]
+target_ending = "uz"
+target_class = "noun.u.f"
+note = "Same nominative singular; switches to feminine u-stem declension."
+sources = ["wiktionary:Appendix:Proto-Germanic_nouns", "inscription:n-kj69"]
+
+[[female_rule.warning_for_endings]]
+ending = "munduz"
+message = "Known gap: the Rosseland stone (N KJ69) has the feminine name agilamundon ending in -mundo-, while this rule keeps -munduz."

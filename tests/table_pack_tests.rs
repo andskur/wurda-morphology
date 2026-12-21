@@ -36,6 +36,7 @@ fn clone_builtin_payload() -> TablePackPayload {
             )]),
             rules: morph.rules("gem-pro").expect("rules").to_vec(),
             accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
+            name_rules: Default::default(),
         }],
     }
 }
@@ -410,6 +411,7 @@ mod authoring_tests {
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("duplicate wiktionary tag");
@@ -438,6 +440,7 @@ mod authoring_tests {
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("implied with non-empty wiktionary list");
@@ -463,6 +466,7 @@ mod authoring_tests {
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("unordered slot");
@@ -549,6 +553,7 @@ source = "wiktionary:gem-decl-noun"
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("unknown rule");
@@ -582,6 +587,7 @@ source = "wiktionary:gem-decl-noun"
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("ending mismatch");
@@ -647,6 +653,7 @@ examples = ["swirdis"]
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("unknown letter class in context");
@@ -680,6 +687,7 @@ examples = ["swirdis"]
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("combining mark in inline context set");
@@ -721,6 +729,7 @@ source = "wiktionary:gem-decl-noun"
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("duplicate class in TOML");
@@ -758,6 +767,7 @@ examples = ["swirdis"]
                     "gem-pro/accepted.toml",
                     include_str!("../data/gem-pro/accepted.toml"),
                 ),
+                names_file: None,
             }],
         )
         .expect_err("empty rule class entry");

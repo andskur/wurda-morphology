@@ -8,8 +8,8 @@ use unicode_normalization::UnicodeNormalization;
 use crate::rules::{JunctionRule, RuleAction, RuleMode, validate_rule_classes};
 use crate::tablepack::encode_table_pack;
 use crate::tables::{
-    AcceptedDifference, ClassInfo, ClassSlot, Ending, LanguageTable, StemRule, TablePackPayload,
-    validate_class,
+    AcceptedDifference, ClassInfo, ClassSlot, Ending, FemaleEndingWarning, FemaleRule,
+    FirstElementRule, LanguageTable, NameRules, StemRule, TablePackPayload, validate_class,
 };
 use crate::tags::{Feature, FeatureDef, Gender, PartOfSpeech, Slot, TagSet, Value, ValueDef};
 
@@ -49,6 +49,8 @@ pub struct LanguageSources<'a> {
     pub rules_file: (&'a str, &'a str),
     /// Accepted Wiktionary differences `(file_name, toml_source)`.
     pub accepted_file: (&'a str, &'a str),
+    /// Optional name-compounding rules `(file_name, toml_source)`.
+    pub names_file: Option<(&'a str, &'a str)>,
 }
 
 #[derive(Deserialize)]
@@ -167,6 +169,57 @@ struct RawAccepted {
     reason: String,
     reviewer: String,
     date: String,
+}
+
+#[derive(Deserialize)]
+struct RawNamesFile {
+    format_version: u16,
+    language: String,
+    #[serde(default)]
+    first_element_rule: Vec<RawFirstElementRule>,
+    #[serde(default)]
+    female_rule: Vec<RawFemaleRule>,
+}
+
+#[derive(Deserialize)]
+struct RawFirstElementRule {
+    id: String,
+    classes: Vec<String>,
+    #[serde(default)]
+    strip_stem_suffix: Option<String>,
+    append: String,
+    #[serde(default)]
+    variant_strip_stem_suffix: Option<String>,
+    #[serde(default)]
+    variant_append: Option<String>,
+    weak_evidence: bool,
+    supporting_count: u32,
+    total_count: u32,
+    examples: Vec<String>,
+    counter_examples: Vec<String>,
+    #[serde(default)]
+    note: Option<String>,
+    sources: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct RawFemaleEndingWarning {
+    ending: String,
+    message: String,
+}
+
+#[derive(Deserialize)]
+struct RawFemaleRule {
+    id: String,
+    source_ending: String,
+    source_classes: Vec<String>,
+    target_ending: String,
+    target_class: String,
+    #[serde(default)]
+    note: Option<String>,
+    #[serde(default)]
+    warning_for_endings: Vec<RawFemaleEndingWarning>,
+    sources: Vec<String>,
 }
 
 fn nfc(s: &str) -> String {
@@ -513,6 +566,76 @@ fn parse_accepted(
     Ok(accepted)
 }
 
+fn parse_names(file: &str, expected_lang: &str, src: &str) -> Result<NameRules, CompileError> {
+    let raw: RawNamesFile =
+        toml::from_str(src).map_err(|e| CompileError::new(file, "toml", e.to_string()))?;
+    if raw.format_version != 1 {
+        return Err(CompileError::new(
+            file,
+            "format_version",
+            format!("unsupported format_version {}", raw.format_version),
+        ));
+    }
+    if raw.language != expected_lang {
+        return Err(CompileError::new(
+            file,
+            "language",
+            format!(
+                "language '{}' does not match directory language '{expected_lang}'",
+                raw.language
+            ),
+        ));
+    }
+    let first_element_rules = raw
+        .first_element_rule
+        .into_iter()
+        .map(|r| FirstElementRule {
+            id: nfc(&r.id),
+            classes: r.classes.into_iter().map(|c| nfc(&c)).collect(),
+            strip_stem_suffix: r.strip_stem_suffix.map(|s| nfc(&s)),
+            append: nfc(&r.append),
+            variant_strip_stem_suffix: r.variant_strip_stem_suffix.map(|s| nfc(&s)),
+            variant_append: r.variant_append.map(|s| nfc(&s)),
+            weak_evidence: r.weak_evidence,
+            supporting_count: r.supporting_count,
+            total_count: r.total_count,
+            examples: r.examples.into_iter().map(|e| nfc(&e)).collect(),
+            counter_examples: r.counter_examples.into_iter().map(|c| nfc(&c)).collect(),
+            note: r.note.map(|n| nfc(&n)),
+            sources: r.sources.into_iter().map(|s| nfc(&s)).collect(),
+        })
+        .collect();
+    let female_rules = raw
+        .female_rule
+        .into_iter()
+        .map(|r| FemaleRule {
+            id: nfc(&r.id),
+            source_ending: nfc(&r.source_ending),
+            source_classes: r.source_classes.into_iter().map(|c| nfc(&c)).collect(),
+            target_ending: nfc(&r.target_ending),
+            target_class: nfc(&r.target_class),
+            note: r.note.map(|n| nfc(&n)),
+            warning_for_endings: r
+                .warning_for_endings
+                .into_iter()
+                .map(|w| FemaleEndingWarning {
+                    ending: nfc(&w.ending),
+                    message: nfc(&w.message),
+                })
+                .collect(),
+            sources: r.sources.into_iter().map(|s| nfc(&s)).collect(),
+        })
+        .collect();
+    let name_rules = NameRules {
+        first_element_rules,
+        female_rules,
+    };
+    name_rules
+        .validate("names")
+        .map_err(|(field, msg)| CompileError::new(file, field, msg))?;
+    Ok(name_rules)
+}
+
 /// Compiles `tags.toml` and language TOML sources into a `WURDATP\0` table pack.
 pub fn compile_sources(
     version: &str,
@@ -526,6 +649,10 @@ pub fn compile_sources(
         let parsed_rules = parse_rules(lang.rules_file.0, lang.language, lang.rules_file.1)?;
         let rule_ids: BTreeSet<&str> = parsed_rules.rules.iter().map(|r| r.id.as_str()).collect();
         let accepted = parse_accepted(lang.accepted_file.0, lang.language, lang.accepted_file.1)?;
+        let name_rules = match lang.names_file {
+            Some((names_file, names_src)) => parse_names(names_file, lang.language, names_src)?,
+            None => NameRules::default(),
+        };
         let mut classes = Vec::new();
         let mut seen_class_ids = BTreeSet::new();
         for &(table_file, table_src) in lang.tables {
@@ -544,6 +671,7 @@ pub fn compile_sources(
             rule_classes: parsed_rules.classes,
             rules: parsed_rules.rules,
             accepted,
+            name_rules,
         });
     }
     lang_tables.sort_by(|a, b| a.language.cmp(&b.language));

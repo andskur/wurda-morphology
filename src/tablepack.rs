@@ -22,7 +22,7 @@ pub const MAGIC: &[u8; 8] = b"WURDATP\0";
 pub const FORMAT_MAJOR: u16 = 1;
 
 /// Current binary table pack minor format version.
-pub const FORMAT_MINOR: u16 = 0;
+pub const FORMAT_MINOR: u16 = 1;
 
 /// Maximum accepted payload size (16 MiB) to guard against malformed length headers.
 pub const MAX_PAYLOAD_LEN: usize = 16 * 1024 * 1024;

@@ -54,6 +54,13 @@ pub enum MorphError {
         /// Conflicting gender supplied in the request.
         actual: Gender,
     },
+    /// A name-compounding element or gender switch is not supported by data or rules.
+    UnsupportedNameElement {
+        /// Which part failed (`"first"` or `"second"`).
+        part: String,
+        /// Human-readable reason explaining the refusal.
+        reason: String,
+    },
     /// Table pack decoding, integrity verification, or validation failed.
     TablePack {
         /// Detailed reason naming the offending header or payload field.
@@ -72,6 +79,7 @@ impl MorphError {
             Self::BadOverride { .. } => "bad_override",
             Self::InputTooLong { .. } => "input_too_long",
             Self::GenderMismatch { .. } => "gender_mismatch",
+            Self::UnsupportedNameElement { .. } => "unsupported_name_element",
             Self::TablePack { .. } => "table_pack",
         }
     }
@@ -108,6 +116,9 @@ impl fmt::Display for MorphError {
                 f,
                 "gender_mismatch: class '{class}' expects gender '{expected}', got '{actual}'"
             ),
+            Self::UnsupportedNameElement { part, reason } => {
+                write!(f, "unsupported_name_element ({part}): {reason}")
+            }
             Self::TablePack { detail } => write!(f, "table_pack: {detail}"),
         }
     }

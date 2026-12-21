@@ -10,6 +10,7 @@ pub mod analyse;
 pub mod compare;
 pub mod error;
 pub mod generate;
+pub mod names;
 pub mod rules;
 pub mod tablepack;
 pub mod tables;
@@ -26,6 +27,10 @@ use analyse::{SuffixTrie, build_suffix_index};
 pub use compare::{Difference, DifferenceKind, ReferenceForm};
 pub use error::MorphError;
 pub use generate::GenerateRequest;
+pub use names::{
+    FemaleEndingWarning, FemaleRule, FirstElement, FirstElementRule, NameRequest, NameResult,
+    NameRules, NameWarning, PartOrigin, SecondElement,
+};
 use rules::CompiledRule;
 pub use rules::{ContextAtom, JunctionRule, Quantifier, RuleAction, RuleMode, parse_context};
 pub use tables::{
@@ -166,6 +171,16 @@ impl Morphology {
     /// Analyses an inflected surface form into ranked candidate lemmas, classes, and slots.
     pub fn analyse(&self, req: &AnalyseRequest<'_>) -> Result<Vec<Analysis>, MorphError> {
         analyse::analyse_form(self, req)
+    }
+
+    /// Joins two name elements into a dithematic name and generates its full paradigm.
+    pub fn compound_name(&self, req: &NameRequest<'_>) -> Result<NameResult, MorphError> {
+        names::compound_name(self, req)
+    }
+
+    /// Returns the compiled name-compounding rule tables for `language`.
+    pub fn name_rules(&self, language: &str) -> Result<&NameRules, MorphError> {
+        self.find_language(language).map(|lang| &lang.name_rules)
     }
 
     /// Compares a generated paradigm against Wiktionary reference forms slot by slot after NFC.
