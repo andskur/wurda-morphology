@@ -5,6 +5,13 @@ All notable changes to `wurda-morphology` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- Data-driven dithematic Proto-Germanic name compounding (`compound_name`), rule tables (`data/gem-pro/names.toml`), and authoring validation against `schemas/names.schema.json`.
+- Support for minor-0 table packs alongside minor-1 packs with optional name rule tables.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
