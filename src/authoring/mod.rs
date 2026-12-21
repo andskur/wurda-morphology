@@ -17,6 +17,7 @@ const TAGS_SCHEMA: &str = include_str!("../../schemas/tags.schema.json");
 const TABLE_SCHEMA: &str = include_str!("../../schemas/paradigm-table.schema.json");
 const RULES_SCHEMA: &str = include_str!("../../schemas/rules.schema.json");
 const ACCEPTED_SCHEMA: &str = include_str!("../../schemas/accepted.schema.json");
+const NAMES_SCHEMA: &str = include_str!("../../schemas/names.schema.json");
 
 /// Error returned during authoring schema validation or table pack compilation.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -72,6 +73,11 @@ pub fn validate_accepted_toml(file: &str, toml_str: &str) -> Result<(), Authorin
     validate_toml_with_schema(file, toml_str, ACCEPTED_SCHEMA)
 }
 
+/// Validates a `names.toml` string against `schemas/names.schema.json`.
+pub fn validate_names_toml(file: &str, toml_str: &str) -> Result<(), AuthoringError> {
+    validate_toml_with_schema(file, toml_str, NAMES_SCHEMA)
+}
+
 fn validate_toml_with_schema(
     file: &str,
     toml_str: &str,
@@ -110,6 +116,9 @@ pub fn compile_language_strings(
         }
         validate_rules_toml(lang.rules_file.0, lang.rules_file.1)?;
         validate_accepted_toml(lang.accepted_file.0, lang.accepted_file.1)?;
+        if let Some((names_file, names_src)) = lang.names_file {
+            validate_names_toml(names_file, names_src)?;
+        }
     }
     compile_sources(version, tags_file, tags_src, languages)
         .map_err(|err| AuthoringError::new(err.file, err.field, err.message))

@@ -131,6 +131,7 @@ fn all_twenty_one_noun_classes_load_from_builtin_and_runtime_pack() {
             )]),
             rules: morph.rules("gem-pro").expect("rules").to_vec(),
             accepted: morph.accepted("gem-pro").expect("accepted").to_vec(),
+            name_rules: Default::default(),
         }],
     };
     let bytes = encode_table_pack("2026.12.6", &payload).expect("encode");

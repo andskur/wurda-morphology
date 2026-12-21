@@ -8,6 +8,152 @@ use unicode_normalization::is_nfc;
 use crate::rules::{JunctionRule, validate_rule_classes};
 use crate::tags::{Gender, PartOfSpeech, Slot, TagSet};
 
+/// Rule describing how to derive a guessed first-element compounding form from a class stem.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct FirstElementRule {
+    /// Stable rule identifier (for example `gem.name.first.a`).
+    pub id: String,
+    /// Inflection class IDs matched by this rule.
+    pub classes: Vec<String>,
+    /// Optional suffix stripped from the derived class stem before appending `append`.
+    pub strip_stem_suffix: Option<String>,
+    /// Suffix appended to the stem to produce the primary guessed compounding form.
+    pub append: String,
+    /// Optional suffix stripped from the derived class stem for the variant form.
+    pub variant_strip_stem_suffix: Option<String>,
+    /// Optional suffix appended for the variant compounding form (for example `ja`-stem `i`).
+    pub variant_append: Option<String>,
+    /// Marks rules with weak empirical support (such as `n`-stems).
+    pub weak_evidence: bool,
+    /// Number of attested elements matching this rule in the reference extract.
+    pub supporting_count: u32,
+    /// Total attested elements evaluated for this rule group.
+    pub total_count: u32,
+    /// Supporting element examples printed in warnings.
+    pub examples: Vec<String>,
+    /// Counter-example elements printed in warnings.
+    pub counter_examples: Vec<String>,
+    /// Optional explanatory note printed in warnings.
+    pub note: Option<String>,
+    /// Linguistic source citations for this rule.
+    pub sources: Vec<String>,
+}
+
+/// Optional ending-specific warning emitted by a female gender-switch rule.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct FemaleEndingWarning {
+    /// Ending lemma without leading hyphen (for example `munduz`).
+    pub ending: String,
+    /// Warning message explaining the attested gap or caveat.
+    pub message: String,
+}
+
+/// Rule describing how to derive a feminine second-element ending from a masculine ending.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct FemaleRule {
+    /// Stable rule identifier (for example `gem.name.female.a`).
+    pub id: String,
+    /// Source masculine nominative ending (for example `az`).
+    pub source_ending: String,
+    /// Source masculine inflection class IDs matched by this rule.
+    pub source_classes: Vec<String>,
+    /// Target feminine nominative ending (for example `ō`).
+    pub target_ending: String,
+    /// Target feminine inflection class ID (for example `noun.o.f`).
+    pub target_class: String,
+    /// Optional explanatory note printed in warnings.
+    pub note: Option<String>,
+    /// Optional ending-specific warnings (for example `munduz` Rosseland gap).
+    pub warning_for_endings: Vec<FemaleEndingWarning>,
+    /// Linguistic source citations for this rule.
+    pub sources: Vec<String>,
+}
+
+/// Compiled name-compounding rule tables for a single language.
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct NameRules {
+    /// Rules for guessing first-element compounding forms when unattested.
+    pub first_element_rules: Vec<FirstElementRule>,
+    /// Rules for deriving feminine second-element endings from masculine ones.
+    pub female_rules: Vec<FemaleRule>,
+}
+
+impl NameRules {
+    /// Validates rule table entries, returning `(field_path, detail)` on error.
+    pub fn validate(&self, prefix: &str) -> Result<(), (String, String)> {
+        let mut seen_first = BTreeSet::new();
+        for (i, rule) in self.first_element_rules.iter().enumerate() {
+            let rp = format!("{prefix}.first_element_rules[{i}]");
+            if rule.id.is_empty() || !is_nfc(&rule.id) {
+                return Err((format!("{rp}.id"), "rule id must be non-empty NFC".into()));
+            }
+            if !seen_first.insert(rule.id.as_str()) {
+                return Err((format!("{rp}.id"), format!("duplicate rule '{}'", rule.id)));
+            }
+            if rule.classes.is_empty() {
+                return Err((
+                    format!("{rp}.classes"),
+                    "rule must list at least one class".into(),
+                ));
+            }
+            if rule.append.is_empty() || !is_nfc(&rule.append) {
+                return Err((
+                    format!("{rp}.append"),
+                    "append must be non-empty NFC".into(),
+                ));
+            }
+            if rule.sources.is_empty() {
+                return Err((
+                    format!("{rp}.sources"),
+                    "rule must list at least one source".into(),
+                ));
+            }
+            if rule.supporting_count > rule.total_count {
+                return Err((
+                    format!("{rp}.supporting_count"),
+                    "supporting_count must not exceed total_count".into(),
+                ));
+            }
+        }
+
+        let mut seen_female = BTreeSet::new();
+        for (i, rule) in self.female_rules.iter().enumerate() {
+            let rp = format!("{prefix}.female_rules[{i}]");
+            if rule.id.is_empty() || !is_nfc(&rule.id) {
+                return Err((format!("{rp}.id"), "rule id must be non-empty NFC".into()));
+            }
+            if !seen_female.insert(rule.id.as_str()) {
+                return Err((format!("{rp}.id"), format!("duplicate rule '{}'", rule.id)));
+            }
+            if rule.source_ending.is_empty() || rule.target_ending.is_empty() {
+                return Err((
+                    format!("{rp}.source_ending"),
+                    "source_ending and target_ending must be non-empty".into(),
+                ));
+            }
+            if rule.source_classes.is_empty() {
+                return Err((
+                    format!("{rp}.source_classes"),
+                    "female rule must list at least one source_class".into(),
+                ));
+            }
+            if rule.target_class.is_empty() {
+                return Err((
+                    format!("{rp}.target_class"),
+                    "target_class must be non-empty".into(),
+                ));
+            }
+            if rule.sources.is_empty() {
+                return Err((
+                    format!("{rp}.sources"),
+                    "rule must list at least one source".into(),
+                ));
+            }
+        }
+        Ok(())
+    }
+}
+
 /// Summary metadata for a language present in a table pack.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct LanguageInfo {
@@ -112,6 +258,9 @@ pub struct LanguageTable {
     pub rules: Vec<JunctionRule>,
     /// Accepted Wiktionary comparison differences for this language.
     pub accepted: Vec<AcceptedDifference>,
+    /// Data-driven name-compounding rule tables for this language.
+    #[serde(default)]
+    pub name_rules: NameRules,
 }
 
 /// Root payload stored inside a `WURDATP\0` table pack.
@@ -245,6 +394,7 @@ fn validate_language_table(
             ));
         }
     }
+    lang.name_rules.validate(&format!("{prefix}.name_rules"))?;
     Ok(())
 }
 

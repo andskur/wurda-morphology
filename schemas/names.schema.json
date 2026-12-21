@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wurda.dev/schemas/names.schema.json",
+  "title": "Wurda Morphology Name Compounding Rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "language", "first_element_rule", "female_rule"],
+  "properties": {
+    "format_version": { "const": 1 },
+    "language": { "type": "string", "minLength": 1 },
+    "first_element_rule": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "classes",
+          "append",
+          "weak_evidence",
+          "supporting_count",
+          "total_count",
+          "examples",
+          "counter_examples",
+          "sources"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "classes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "strip_stem_suffix": { "type": "string" },
+          "append": { "type": "string", "minLength": 1 },
+          "variant_strip_stem_suffix": { "type": "string" },
+          "variant_append": { "type": "string", "minLength": 1 },
+          "weak_evidence": { "type": "boolean" },
+          "supporting_count": { "type": "integer", "minimum": 0 },
+          "total_count": { "type": "integer", "minimum": 0 },
+          "examples": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "counter_examples": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "note": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "female_rule": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source_ending",
+          "source_classes",
+          "target_ending",
+          "target_class",
+          "sources"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "source_ending": { "type": "string", "minLength": 1 },
+          "source_classes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "target_ending": { "type": "string", "minLength": 1 },
+          "target_class": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" },
+          "warning_for_endings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ending", "message"],
+              "properties": {
+                "ending": { "type": "string", "minLength": 1 },
+                "message": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

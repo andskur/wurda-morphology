@@ -24,6 +24,8 @@ pub struct OwnedLanguageDir {
     pub rules: (String, String),
     /// Loaded `(relative_path, toml_source)` for `accepted.toml`.
     pub accepted: (String, String),
+    /// Optional loaded `(relative_path, toml_source)` for `names.toml`.
+    pub names: Option<(String, String)>,
 }
 
 /// Loaded raw TOML strings from a `data/` root directory.
@@ -50,6 +52,7 @@ impl DataDirContents {
                 tables: tables.as_slice(),
                 rules_file: (lang.rules.0.as_str(), lang.rules.1.as_str()),
                 accepted_file: (lang.accepted.0.as_str(), lang.accepted.1.as_str()),
+                names_file: lang.names.as_ref().map(|(f, s)| (f.as_str(), s.as_str())),
             })
             .collect()
     }
@@ -107,11 +110,21 @@ pub fn read_data_dir(data_dir: &Path) -> Result<DataDirContents, CompileError> {
         let accepted_rel = format!("{lang}/accepted.toml");
         let accepted_src = fs::read_to_string(dir.join("accepted.toml"))
             .map_err(|err| CompileError::new(&accepted_rel, "io", err.to_string()))?;
+        let names_path = dir.join("names.toml");
+        let names = if names_path.exists() {
+            let names_rel = format!("{lang}/names.toml");
+            let names_src = fs::read_to_string(&names_path)
+                .map_err(|err| CompileError::new(&names_rel, "io", err.to_string()))?;
+            Some((names_rel, names_src))
+        } else {
+            None
+        };
         languages.push(OwnedLanguageDir {
             language: lang,
             tables,
             rules: (rules_rel, rules_src),
             accepted: (accepted_rel, accepted_src),
+            names,
         });
     }
 
