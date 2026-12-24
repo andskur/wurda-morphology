@@ -114,13 +114,18 @@ fn all_seventeen_verb_classes_load_from_builtin_and_runtime_pack() {
         .collect();
     assert_eq!(verb_classes.len(), 17);
 
-    let full_slots: Vec<String> = runtime
+    let all_verb_slots: Vec<String> = runtime
         .tags()
         .slot_order
         .get(&PartOfSpeech::Verb)
         .expect("VERB slot_order")
         .iter()
         .map(ToString::to_string)
+        .collect();
+    assert_eq!(all_verb_slots.len(), 82);
+    let full_slots: Vec<String> = all_verb_slots
+        .into_iter()
+        .filter(|s| !s.contains("Voice=Mid") && !s.contains("Mood=Imp|Number=Plur|Person=1"))
         .collect();
     assert_eq!(full_slots.len(), 51);
 

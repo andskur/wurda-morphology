@@ -28,6 +28,7 @@
             "type": "string",
             "enum": [
               "Case",
+              "Definite",
               "Degree",
               "Gender",
               "Mood",

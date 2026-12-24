@@ -49,8 +49,9 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert_eq!(morph.table_pack_version(), "2026.12.7");
 
     let langs = morph.languages();
-    assert_eq!(langs.len(), 1);
+    assert_eq!(langs.len(), 2);
     assert_eq!(langs[0].id, "gem-pro");
+    assert_eq!(langs[1].id, "non");
 
     let classes = morph.classes("gem-pro").expect("gem-pro classes");
     assert_eq!(classes.len(), 47);
@@ -76,6 +77,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
         a_neut.slots[0].endings,
         vec![Ending {
             text: "ą".to_string(),
+            runic_text: None,
             source: None
         }]
     );
@@ -85,10 +87,12 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
         vec![
             Ending {
                 text: "as".to_string(),
+                runic_text: None,
                 source: None
             },
             Ending {
                 text: "is".to_string(),
+                runic_text: None,
                 source: None
             },
         ]
@@ -98,6 +102,7 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
         a_neut.slots[11].endings,
         vec![Ending {
             text: "amiz".to_string(),
+            runic_text: None,
             source: None,
         }]
     );
@@ -185,6 +190,7 @@ fn slot_parsing_and_override_postcard_roundtrip() {
                 slot,
                 forms: vec![Form {
                     text: "ik".to_string(),
+                    runic_text: None,
                     origin: Origin::Override,
                     rules: Vec::new(),
                 }],
@@ -319,6 +325,7 @@ fn runtime_loader_rejects_corrupt_and_invalid_table_packs() {
             slot: Slot::parse("Case=Nom|Number=Dual").expect("slot"),
             endings: vec![Ending {
                 text: "ō".to_string(),
+                runic_text: None,
                 source: None,
             }],
         }],
