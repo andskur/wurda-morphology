@@ -67,7 +67,7 @@ Skipped entries outside single-template comparison:
 - Matched generated `adj.a` form: `1,009`
 - Unmatched: `408`
 
-Unmatched adjective forms fall into well-known stem-rule subclasses that are supplied via Wiktionary/curated overrides rather than bare `adj.a`:
+Unmatched adjective forms fall into well-known stem-rule subclasses that are not yet generated from bare `adj.a` (known gap pending curated/Wiktionary overrides in `wurda-lexicon-builder`):
 - Neuter singular `-t` assimilation after `-ð`/`-d`/`-g` (`harðr -> hart`, `kaldr -> kalt`, `gildr -> gilt`, `argr -> art`, `margr -> mart`, `miðr -> mitt`, `vindr -> vint`).
 - `ja`-stem adjectives inserting `-j-` before `a`/`u` (`miðr -> miðja`).
 - Vowel syncope in disyllabic adjectives (`gamall -> gamla`, `heilagr -> helga`) and doubled `-n`/`-l`/`-r` assimilation.
@@ -76,9 +76,9 @@ Unmatched adjective forms fall into well-known stem-rule subclasses that are sup
 
 Every remaining mismatch group below is left visible rather than silenced in `accepted.toml`.
 
-1. **Irregular and umlauted noun stems (`noun.c1.m`, `noun.c2.m`, `noun.r.m`, `noun.r.f`)**: 42 entries (`maðr`, `fótr`, `bróðir`, `dóttir`, etc.) are declared `full_override` and carry their complete paradigms from Wiktionary / curated lexicon overrides.
-2. **Feminine consonant stems (`noun.c.f`, 27 diff)**: root-vowel i-umlaut in Nom/Acc plural and sometimes Gen singular (`bók -> bǿkr`, `hnot -> hnetr`, `nótt -> nætr`, `rót -> rœtr`, `lús -> lýss`), plus hiatus contraction on vowel-final monosyllables (`á`, `ló`, `tá`, `kýr`). The lexicon builder supplies per-entry overrides from Wiktionary's stem arguments (`1`, `2`, `3`).
-3. **Masculine `u`-stems (`noun.u.m`, 65 diff, 6 gen_err)**: require three distinct stems (unumlauted `a` in Gen Sg `vallar`/`fjarðar`, i-umlaut in Dat Sg and Nom Pl `bǿgi`/`þræði`/`syni`, u-umlaut in Nom/Acc Sg and Acc Pl `vǫllr`/`fjǫrðr`). The builder uses Wiktionary's explicit forms/overrides.
+1. **Irregular and umlauted noun stems (`noun.c1.m`, `noun.c2.m`, `noun.r.m`, `noun.r.f`)**: 42 entries (`maðr`, `fótr`, `bróðir`, `dóttir`, etc.) are declared `full_override` and require complete per-entry paradigms from curated lexicon overrides or future Wiktionary override import. Until `wurda-lexicon-builder` supplies those overrides, these classes cannot generate forms on their own.
+2. **Feminine consonant stems (`noun.c.f`, 27 diff)**: root-vowel i-umlaut in Nom/Acc plural and sometimes Gen singular (`bók -> bǿkr`, `hnot -> hnetr`, `nótt -> nætr`, `rót -> rœtr`, `lús -> lýss`), plus hiatus contraction on vowel-final monosyllables (`á`, `ló`, `tá`, `kýr`). **Known gap**: `wurda-lexicon-builder` does not yet emit per-entry overrides from Wiktionary's stem arguments (`1`, `2`, `3`); this is tracked for follow-up work in the lexicon builder.
+3. **Masculine `u`-stems (`noun.u.m`, 65 diff, 6 gen_err)**: require three distinct stems (unumlauted `a` in Gen Sg `vallar`/`fjarðar`, i-umlaut in Dat Sg and Nom Pl `bǿgi`/`þræði`/`syni`, u-umlaut in Nom/Acc Sg and Acc Pl `vǫllr`/`fjǫrðr`). **Known gap**: `wurda-lexicon-builder` does not yet emit per-entry overrides from Wiktionary's stem arguments or explicit forms; this is tracked for follow-up work in the lexicon builder.
 4. **Masculine `nd`-stems (`noun.nd.m`, 15 diff)**: `non.i-umlaut-*` handles Nom/Acc Pl (`gangendr`, `bǿndr`), leaving Dat Pl `-ǫndum`/`-undum` (`gǫngundum`, `búǫndum`, `dómǫndum`, `fǫrundum`) because `a -> ǫ`/`u` occurs inside the `-and-` suffix rather than across the root junction.
 5. **Vowel-final stems and optional `-u` dative in `noun.o.f`, `noun.o2.f`, `noun.i.f`**:
    - Monosyllabic vowel-final stems contract the attached article (`á + ina -> ána`, `ló + ina -> lóna`, `kví + ina -> kvína`, `spá + ina -> spána`).
@@ -88,16 +88,16 @@ Every remaining mismatch group below is left visible rather than silenced in `ac
    - `non.nn-na-gen-pl` handles `nn+na -> nna` (`kvinna`, `brenna`, `kanna`). Remaining Gen Pl diffs are single-`n` stems (`sina/sinna`, `duna/dunna`, `opna`) where Wiktionary varies between `-a` and `-na`, plus `jon`-stems after velars (`fylgja -> fylgna`, `kirkja -> kirkna`).
    - `kona` has suppletive Gen Pl `kvenna`.
 7. **Syncope and stem-vowel alternations in `noun.a-ll.m` (21 diff) and `noun.a-nn.m` (6 diff)**:
-   - `non.syncope-il*` and `non.syncope-in*` fix regular `-ill` and `-inn` disyllables while preserving Acc Def Sg `-ilinn`/`-ininn`. Remaining diffs are `-ull`/`-unn`/`-ann` (`jǫtunn -> jǫtni`, `aptann -> aptni`) and `ketill` (`katli`/`kǫtlum`), which are overridden from Wiktionary's stem arguments.
+   - `non.syncope-il*` and `non.syncope-in*` fix regular `-ill` and `-inn` disyllables while preserving Acc Def Sg `-ilinn`/`-ininn`. Remaining diffs are `-ull`/`-unn`/`-ann` (`jǫtunn -> jǫtni`, `aptann -> aptni`) and `ketill` (`katli`/`kǫtlum`). **Known gap**: per-entry overrides from Wiktionary's stem arguments are not yet implemented in `wurda-lexicon-builder`.
 8. **Masculine `a`-stem / `i`-stem / `wa`-stem variants**:
    - `noun.a.m` (76 diff): vowel-final Dat Sg optional `-i` (`mó`/`mói`, `há`/`hái`), root i-umlaut in Dat Sg (`dagr -> degi`), and syncope.
    - `noun.i1.m` / `noun.i2.m` / `noun.i3.m`: velar stems with `-j-` before `a`/`u` (`drengr -> drengja`, `drykkr -> drykkjar`), `sauðr`/`tírr` Gen Sg `-ar`/`-s` doublets, and `vinr`/`alr`/`valr` unassimilated Nom Sg.
    - `noun.wa.m` (8 diff) / `noun.wa.n` (2 diff): `-v-` retention in `sjóvar`/`snjóvar`/`sævar`/`frævum`/`hrævum`.
 9. **Polysyllabic unstressed `a` before `u`**: `non.u-umlaut-a` currently rounds short `a` before `@C* + @C* u` (needed for `lǫndum`, `ǫrmum`, `sǫgu`, `kǫllum`). In polysyllabic loans/derivatives such as `keisari` (`keisarum`) and `skipan` (`skipunum`), Wiktionary keeps `a` or raises to `u` rather than `ǫ`.
 10. **Strong verbs (`verb.st`, 131 diff) and short weak class 1 verbs (`verb.wk.1.short`, 86 diff)**:
-    - Keeping `PrincipalParts` at 4 stems (wire-compatible with existing crates) means past subjunctive i-umlaut (`bæra`, `ræka`, `flytta`, `berða`, `legða`, `spyrða`, `vekða`, `venda`) and present indicative singular i-umlaut (`ek`, `fer`, `gel`, `bek`) are not derived automatically from the 4 stems alone. Wiktionary's `1i`/`3i` forms are applied as per-entry overrides in the lexicon builder.
+    - Keeping `PrincipalParts` at 4 stems (wire-compatible with existing crates) means past subjunctive i-umlaut (`bæra`, `ræka`, `flytta`, `berða`, `legða`, `spyrða`, `vekða`, `venda`) and present indicative singular i-umlaut (`ek`, `fer`, `gel`, `bek`) are not derived automatically from the 4 stems alone. **Known gap**: `wurda-lexicon-builder` does not yet emit per-entry overrides from Wiktionary's `1i`/`3i` template arguments; this is tracked for follow-up work in the lexicon builder.
     - 1sg past indicative mediopassive (`bǫ́rumk`, `tǫldumk`) already uses `past_plur` directly.
-    - Dental assimilation in 2sg past (`eta -> ázt`, `geta -> gazt`, `meta -> mazt`) is supplied from Wiktionary's `2t`/`2s` forms.
+    - Dental assimilation in 2sg past (`eta -> ázt`, `geta -> gazt`, `meta -> mazt`) is also a **known gap**: `wurda-lexicon-builder` does not yet emit per-entry overrides from Wiktionary's `2t`/`2s` template arguments.
 11. **Long weak class 1 verbs (`verb.wk.1.long`, 96 diff)**:
     - 41 of 96 diffs are palatal/velar verbs (`byggja`, `fylgja`, `hringja`) that retain `-j-` before `a`/`u`.
     - Remaining diffs include `hitta` (`hittzk` vs `hitzk`) and `gera` (`gørða` vs `gerða`).
