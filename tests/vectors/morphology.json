@@ -5126,7 +5126,7 @@
     },
     {
       "id": "unknown-language",
-      "language": "non",
+      "language": "xx-unknown",
       "lemma": "swerdą",
       "class": "noun.a.n",
       "expected_code": "unknown_language"
@@ -5994,7 +5994,7 @@
     },
     {
       "id": "unknown-language",
-      "language": "non",
+      "language": "xx-unknown",
       "form": "swerdamaz",
       "max": 10,
       "expected_code": "unknown_language"

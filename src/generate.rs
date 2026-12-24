@@ -214,6 +214,7 @@ fn normalize_and_check_overrides(raw: &[Override]) -> Result<Vec<NormalizedOverr
                         }
                         norm_forms.push(Form {
                             text,
+                            runic_text: f.runic_text.as_ref().map(|rt| rt.nfc().collect()),
                             origin: Origin::Override,
                             rules: f.rules.clone(),
                         });
@@ -362,6 +363,8 @@ fn select_stem<'a>(derived: &'a DerivedStems, slot: &Slot) -> &'a str {
             } else if slot_has(slot, Feature::Mood, Value::Ind)
                 && slot_has(slot, Feature::Number, Value::Sing)
                 && slot_has(slot, Feature::Tense, Value::Past)
+                && !(slot_has(slot, Feature::Voice, Value::Mid)
+                    && slot_has(slot, Feature::Person, Value::First))
             {
                 past_sing
             } else {
@@ -401,15 +404,33 @@ fn build_base_rows(
         let mut forms: Vec<Form> = Vec::with_capacity(class_slot.endings.len());
         for ending in &class_slot.endings {
             let joined = format!("{stem}+{}", ending.text);
-            for (text, rules) in apply_rules_forward(
+            let runic_results = ending.runic_text.as_ref().map(|rt| {
+                let r_joined = format!("{stem}+{rt}");
+                apply_rules_forward(
+                    class_rule_indices,
+                    &compiled.rules,
+                    &lang.rule_classes,
+                    &r_joined,
+                )
+            });
+            for (idx, (text, rules)) in apply_rules_forward(
                 class_rule_indices,
                 &compiled.rules,
                 &lang.rule_classes,
                 &joined,
-            ) {
+            )
+            .into_iter()
+            .enumerate()
+            {
                 if !forms.iter().any(|existing| existing.text == text) {
+                    let runic_text = runic_results
+                        .as_ref()
+                        .and_then(|rr| rr.get(idx).or_else(|| rr.first()))
+                        .map(|(rt, _)| rt.clone())
+                        .filter(|rt| rt != &text);
                     forms.push(Form {
                         text,
+                        runic_text,
                         origin: Origin::Generated,
                         rules,
                     });
@@ -524,6 +545,7 @@ fn apply_all_overrides(
                     if !replacement.iter().any(|existing| existing.text == text) {
                         replacement.push(Form {
                             text,
+                            runic_text: None,
                             origin: Origin::Override,
                             rules: Vec::new(),
                         });
@@ -536,6 +558,7 @@ fn apply_all_overrides(
                 if !row.forms.iter().any(|existing| existing.text == form) {
                     row.forms.push(Form {
                         text: form,
+                        runic_text: None,
                         origin: Origin::Override,
                         rules: Vec::new(),
                     });

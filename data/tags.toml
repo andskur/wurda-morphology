@@ -41,6 +41,18 @@ id = "Ins"
 wiktionary = ["instrumental"]
 
 [[feature]]
+id = "Definite"
+local = false
+
+[[feature.value]]
+id = "Ind"
+wiktionary = ["indefinite"]
+
+[[feature.value]]
+id = "Def"
+wiktionary = ["definite"]
+
+[[feature]]
 id = "Degree"
 local = false
 
@@ -174,6 +186,10 @@ id = "Act"
 wiktionary = ["active"]
 
 [[feature.value]]
+id = "Mid"
+wiktionary = ["mediopassive", "reflexive"]
+
+[[feature.value]]
 id = "Pass"
 wiktionary = ["passive"]
 
@@ -191,6 +207,22 @@ NOUN = [
   "Case=Dat|Number=Plur",
   "Case=Ins|Number=Sing",
   "Case=Ins|Number=Plur",
+  "Case=Nom|Definite=Ind|Number=Sing",
+  "Case=Nom|Definite=Def|Number=Sing",
+  "Case=Acc|Definite=Ind|Number=Sing",
+  "Case=Acc|Definite=Def|Number=Sing",
+  "Case=Gen|Definite=Ind|Number=Sing",
+  "Case=Gen|Definite=Def|Number=Sing",
+  "Case=Dat|Definite=Ind|Number=Sing",
+  "Case=Dat|Definite=Def|Number=Sing",
+  "Case=Nom|Definite=Ind|Number=Plur",
+  "Case=Nom|Definite=Def|Number=Plur",
+  "Case=Acc|Definite=Ind|Number=Plur",
+  "Case=Acc|Definite=Def|Number=Plur",
+  "Case=Gen|Definite=Ind|Number=Plur",
+  "Case=Gen|Definite=Def|Number=Plur",
+  "Case=Dat|Definite=Ind|Number=Plur",
+  "Case=Dat|Definite=Def|Number=Plur",
 ]
 
 ADJ = [
@@ -310,6 +342,37 @@ VERB = [
   "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass",
   "Tense=Pres|VerbForm=Part",
   "Tense=Past|VerbForm=Part",
+  "Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act",
+  "VerbForm=Inf|Voice=Mid",
+  "Tense=Pres|VerbForm=Part|Voice=Mid",
+  "Tense=Past|VerbForm=Part|Voice=Mid",
+  "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid",
+  "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid",
 ]
 
 # Canonical PRON slot order covering ungendered personal pronouns (Case|Number),

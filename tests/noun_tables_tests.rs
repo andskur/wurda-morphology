@@ -691,6 +691,7 @@ fn noun_irreg_accepts_full_override_and_rejects_missing_stems() {
                         slot: nom_sg.clone(),
                         forms: vec![Form {
                             text: "watōr".to_string(),
+                            runic_text: None,
                             origin: Origin::Override,
                             rules: vec![],
                         }],
@@ -699,6 +700,7 @@ fn noun_irreg_accepts_full_override_and_rejects_missing_stems() {
                         slot: gen_sg.clone(),
                         forms: vec![Form {
                             text: "watiniz".to_string(),
+                            runic_text: None,
                             origin: Origin::Override,
                             rules: vec![],
                         }],
@@ -724,6 +726,7 @@ fn noun_irreg_accepts_full_override_and_rejects_missing_stems() {
                     slot: nom_sg,
                     forms: vec![Form {
                         text: "mann-".to_string(),
+                        runic_text: None,
                         origin: Origin::Override,
                         rules: vec![],
                     }],

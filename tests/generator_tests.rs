@@ -31,11 +31,13 @@ fn generated_forms_record_origin_and_junction_rule_traces() {
         vec![
             Form {
                 text: "swerdas".to_string(),
+                runic_text: None,
                 origin: Origin::Generated,
                 rules: Vec::new(),
             },
             Form {
                 text: "swirdis".to_string(),
+                runic_text: None,
                 origin: Origin::Generated,
                 rules: vec!["gem.raise-e".to_string()],
             },
@@ -216,11 +218,13 @@ fn overrides_forms_add_defective_and_full_work_and_keep_order() {
         vec![
             Form {
                 text: "winjǫ̂".to_string(),
+                runic_text: None,
                 origin: Origin::Override,
                 rules: Vec::new(),
             },
             Form {
                 text: "winijǫ̂".to_string(),
+                runic_text: None,
                 origin: Origin::Override,
                 rules: Vec::new(),
             },
@@ -259,6 +263,7 @@ fn overrides_forms_add_defective_and_full_work_and_keep_order() {
                             slot: dat_slot.clone(),
                             forms: vec![Form {
                                 text: "siz".to_string(),
+                                runic_text: None,
                                 origin: Origin::Generated, // normalized to Override
                                 rules: Vec::new(),
                             }],
@@ -271,6 +276,7 @@ fn overrides_forms_add_defective_and_full_work_and_keep_order() {
                             slot: acc_slot.clone(),
                             forms: vec![Form {
                                 text: "sek".to_string(),
+                                runic_text: None,
                                 origin: Origin::Override,
                                 rules: Vec::new(),
                             }],
@@ -351,6 +357,7 @@ fn variant_mode_and_full_context_grammar_execute_deterministically() {
                 slot: slot_nom,
                 endings: vec![Ending {
                     text: "az".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },
@@ -358,6 +365,7 @@ fn variant_mode_and_full_context_grammar_execute_deterministically() {
                 slot: slot_gen,
                 endings: vec![Ending {
                     text: "į̄".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },
@@ -440,7 +448,7 @@ fn nfd_inputs_normalize_to_nfc_and_errors_return_spec_codes() {
     // 1. unknown_language
     let err = morph
         .generate(&GenerateRequest {
-            language: "non",
+            language: "xx-unknown",
             lemma: "dagr",
             class: "noun.a.m",
             gender: None,
@@ -646,7 +654,7 @@ fn nfd_inputs_normalize_to_nfc_and_errors_return_spec_codes() {
     // and unexpected stems on non-PP classes fail cleanly.
     let err = morph
         .generate(&GenerateRequest {
-            language: "non",
+            language: "xx-unknown",
             lemma: "dagaz",
             class: "noun.a.m",
             gender: None,
@@ -744,6 +752,7 @@ fn full_override_requires_override_full_and_applies_full_before_slot_overrides()
                 slot: acc_slot.clone(),
                 forms: vec![Form {
                     text: "sek".to_string(),
+                    runic_text: None,
                     origin: Origin::Override,
                     rules: Vec::new(),
                 }],
@@ -934,6 +943,7 @@ fn non_overlapping_multi_match_quantifiers_and_combining_mark_boundaries() {
                 slot: slot_nom,
                 endings: vec![Ending {
                     text: "az".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },
@@ -941,6 +951,7 @@ fn non_overlapping_multi_match_quantifiers_and_combining_mark_boundaries() {
                 slot: slot_acc,
                 endings: vec![Ending {
                     text: "ǫ".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },
@@ -948,6 +959,7 @@ fn non_overlapping_multi_match_quantifiers_and_combining_mark_boundaries() {
                 slot: slot_gen,
                 endings: vec![Ending {
                     text: "ǫ̂".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },
@@ -955,6 +967,7 @@ fn non_overlapping_multi_match_quantifiers_and_combining_mark_boundaries() {
                 slot: slot_dat,
                 endings: vec![Ending {
                     text: "į̄z".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },
@@ -962,6 +975,7 @@ fn non_overlapping_multi_match_quantifiers_and_combining_mark_boundaries() {
                 slot: slot_ins,
                 endings: vec![Ending {
                     text: "įz".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },
@@ -1123,6 +1137,7 @@ fn match_pattern_respects_combining_mark_boundaries() {
                 slot: slot_nom,
                 endings: vec![Ending {
                     text: "ǫ".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },
@@ -1130,6 +1145,7 @@ fn match_pattern_respects_combining_mark_boundaries() {
                 slot: slot_acc,
                 endings: vec![Ending {
                     text: "ǫ̂".to_string(),
+                    runic_text: None,
                     source: None,
                 }],
             },

@@ -396,7 +396,7 @@ fn analyser_respects_stem_filter_caps_normalization_undo_depth_and_errors() {
     // Errors: unknown_language and input_too_long.
     let err = morph
         .analyse(&AnalyseRequest {
-            language: "non",
+            language: "xx-unknown",
             form: "dagaz",
             max: 10,
         })
