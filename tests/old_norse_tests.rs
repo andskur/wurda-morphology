@@ -540,3 +540,486 @@ fn old_norse_adjectives_and_analyser_roundtrip() {
         "expected sverð noun.a.n in {analyses:?}"
     );
 }
+
+#[test]
+fn old_norse_i_umlaut_unrounding_j_v_and_ing() {
+    let morph = Morphology::builtin();
+
+    // u-stems: vǫllr (vallar, velli, vellir) and fjǫrðr (fjarðar, firði, firðir)
+    let vollr = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "vǫllr",
+            class: "noun.u.m",
+            gender: Some(Gender::Masc),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("vǫllr");
+    assert_eq!(
+        slot_forms(&vollr, "Case=Gen|Definite=Ind|Number=Sing"),
+        vec!["vallar"]
+    );
+    assert_eq!(
+        slot_forms(&vollr, "Case=Dat|Definite=Ind|Number=Sing"),
+        vec!["velli"]
+    );
+    assert_eq!(
+        slot_forms(&vollr, "Case=Nom|Definite=Ind|Number=Plur"),
+        vec!["vellir"]
+    );
+    assert_eq!(
+        slot_runic(&vollr, "Case=Nom|Definite=Ind|Number=Plur"),
+        vec![Some("velliʀ".to_string())]
+    );
+
+    let fjordr = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "fjǫrðr",
+            class: "noun.u.m",
+            gender: Some(Gender::Masc),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("fjǫrðr");
+    assert_eq!(
+        slot_forms(&fjordr, "Case=Gen|Definite=Ind|Number=Sing"),
+        vec!["fjarðar"]
+    );
+    assert_eq!(
+        slot_forms(&fjordr, "Case=Dat|Definite=Ind|Number=Sing"),
+        vec!["firði"]
+    );
+    assert_eq!(
+        slot_forms(&fjordr, "Case=Nom|Definite=Ind|Number=Plur"),
+        vec!["firðir"]
+    );
+
+    // Root nouns: hǫnd (handar, hendr) and bók (bǿkr)
+    let hond = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "hǫnd",
+            class: "noun.c.f",
+            gender: Some(Gender::Fem),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("hǫnd");
+    assert_eq!(
+        slot_forms(&hond, "Case=Gen|Definite=Ind|Number=Sing"),
+        vec!["handar"]
+    );
+    assert_eq!(
+        slot_forms(&hond, "Case=Nom|Definite=Ind|Number=Plur"),
+        vec!["hendr"]
+    );
+    assert_eq!(
+        slot_runic(&hond, "Case=Nom|Definite=Ind|Number=Plur"),
+        vec![Some("hendʀ".to_string())]
+    );
+
+    let bok = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "bók",
+            class: "noun.c.f",
+            gender: Some(Gender::Fem),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("bók");
+    assert_eq!(
+        slot_forms(&bok, "Case=Nom|Definite=Ind|Number=Plur"),
+        vec!["bǿkr"]
+    );
+
+    // -ing / -ung feminine nouns: Dat Sg -u / -unni (Barnes §3.1.7.4(3) p. 45)
+    let drottning = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "dróttning",
+            class: "noun.o-ing.f",
+            gender: Some(Gender::Fem),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("dróttning");
+    assert_eq!(
+        slot_forms(&drottning, "Case=Dat|Definite=Ind|Number=Sing"),
+        vec!["dróttningu"]
+    );
+    assert_eq!(
+        slot_forms(&drottning, "Case=Dat|Definite=Def|Number=Sing"),
+        vec!["dróttningunni"]
+    );
+
+    // -an feminine i-stems: unstressed a -> u before n + u (Barnes §3.1.7.1 p. 41)
+    let skipan = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "skipan",
+            class: "noun.i-an.f",
+            gender: Some(Gender::Fem),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("skipan");
+    assert_eq!(
+        slot_forms(&skipan, "Case=Dat|Definite=Ind|Number=Plur"),
+        vec!["skipunum"]
+    );
+    assert_eq!(
+        slot_forms(&skipan, "Case=Dat|Definite=Def|Number=Plur"),
+        vec!["skipununum"]
+    );
+    let sannan = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "sannan",
+            class: "noun.i-an.f",
+            gender: Some(Gender::Fem),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("sannan");
+    assert_eq!(
+        slot_forms(&sannan, "Case=Dat|Definite=Ind|Number=Plur"),
+        vec!["sǫnnunum"]
+    );
+    assert_eq!(
+        slot_forms(&sannan, "Case=Dat|Definite=Def|Number=Plur"),
+        vec!["sǫnnununum"]
+    );
+
+    // verb.wk.1.long dd+zk -> zk (þýða -> þýzk)
+    let thyda = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "þýða",
+            class: "verb.wk.1.long",
+            gender: None,
+            stems: Some(&PrincipalParts {
+                present: "þýð".to_string(),
+                past_sing: "þýdd".to_string(),
+                past_plur: "þýdd".to_string(),
+                past_participle: "þýdd".to_string(),
+            }),
+            overrides: &[],
+        })
+        .expect("þýða");
+    assert_eq!(
+        slot_forms(&thyda, "Tense=Past|VerbForm=Part|Voice=Mid"),
+        vec!["þýzk"]
+    );
+
+    // wa-stems: vowel-final keeps v (frævum), consonant-final drops v (hǫggum)
+    let frae = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "fræ",
+            class: "noun.wa.n",
+            gender: Some(Gender::Neut),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("fræ");
+    assert_eq!(
+        slot_forms(&frae, "Case=Dat|Definite=Ind|Number=Plur"),
+        vec!["frævum"]
+    );
+    let hogg = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "hǫgg",
+            class: "noun.wa.n",
+            gender: Some(Gender::Neut),
+            stems: None,
+            overrides: &[],
+        })
+        .expect("hǫgg");
+    assert_eq!(
+        slot_forms(&hogg, "Case=Dat|Definite=Ind|Number=Plur"),
+        vec!["hǫggum"]
+    );
+
+    // verb.wk.1.long.j (beygja) and verb.wk.1.long.v (søkkva)
+    let beygja = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "beygja",
+            class: "verb.wk.1.long.j",
+            gender: None,
+            stems: Some(&PrincipalParts {
+                present: "beyg".to_string(),
+                past_sing: "beygð".to_string(),
+                past_plur: "beygð".to_string(),
+                past_participle: "beygð".to_string(),
+            }),
+            overrides: &[],
+        })
+        .expect("beygja");
+    assert_eq!(
+        slot_forms(
+            &beygja,
+            "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act"
+        ),
+        vec!["beygja"]
+    );
+
+    let sokkva = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "søkkva",
+            class: "verb.wk.1.long.v",
+            gender: None,
+            stems: Some(&PrincipalParts {
+                present: "søkk".to_string(),
+                past_sing: "søkkt".to_string(),
+                past_plur: "søkkt".to_string(),
+                past_participle: "søkkt".to_string(),
+            }),
+            overrides: &[],
+        })
+        .expect("søkkva");
+    assert_eq!(
+        slot_forms(
+            &sokkva,
+            "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act"
+        ),
+        vec!["søkkvi"]
+    );
+    assert_eq!(
+        slot_forms(
+            &sokkva,
+            "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act"
+        ),
+        vec!["søkkum"]
+    );
+
+    // Past subjunctive i-umlaut (bera -> bæra, flytja -> flytta, berja -> berða)
+    let bera = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "bera",
+            class: "verb.st",
+            gender: None,
+            stems: Some(&PrincipalParts {
+                present: "ber".to_string(),
+                past_sing: "bar".to_string(),
+                past_plur: "bǫ́r".to_string(),
+                past_participle: "bor".to_string(),
+            }),
+            overrides: &[],
+        })
+        .expect("bera");
+    assert_eq!(
+        slot_forms(
+            &bera,
+            "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act"
+        ),
+        vec!["bæra"]
+    );
+    assert_eq!(
+        slot_forms(
+            &bera,
+            "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid"
+        ),
+        vec!["bærumk"]
+    );
+
+    let flytja = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "flytja",
+            class: "verb.wk.1.short",
+            gender: None,
+            stems: Some(&PrincipalParts {
+                present: "flyt".to_string(),
+                past_sing: "flutt".to_string(),
+                past_plur: "flutt".to_string(),
+                past_participle: "flutt".to_string(),
+            }),
+            overrides: &[],
+        })
+        .expect("flytja");
+    assert_eq!(
+        slot_forms(
+            &flytja,
+            "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act"
+        ),
+        vec!["flytta"]
+    );
+
+    let berja = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "berja",
+            class: "verb.wk.1.short",
+            gender: None,
+            stems: Some(&PrincipalParts {
+                present: "ber".to_string(),
+                past_sing: "barð".to_string(),
+                past_plur: "barð".to_string(),
+                past_participle: "barð".to_string(),
+            }),
+            overrides: &[],
+        })
+        .expect("berja");
+    assert_eq!(
+        slot_forms(
+            &berja,
+            "Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act"
+        ),
+        vec!["berða"]
+    );
+}
+
+#[test]
+fn old_norse_adjective_dental_assimilation_and_subclasses() {
+    let morph = Morphology::builtin();
+
+    for (lemma, class, expected_neut) in [
+        ("kaldr", "adj.a", "kalt"),
+        ("harðr", "adj.a", "hart"),
+        ("dauðr", "adj.a", "dautt"),
+        ("góðr", "adj.a", "gótt"),
+        ("baugnafaðr", "adj.a", "baugnafat"),
+        ("blár", "adj.a", "blátt"),
+    ] {
+        let p = morph
+            .generate(&GenerateRequest {
+                language: "non",
+                lemma,
+                class,
+                gender: None,
+                stems: None,
+                overrides: &[],
+            })
+            .unwrap_or_else(|e| panic!("{lemma}: {e}"));
+        assert_eq!(
+            slot_forms(&p, "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong"),
+            vec![expected_neut],
+            "unexpected neuter for {lemma}"
+        );
+    }
+
+    let gamall = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "gamall",
+            class: "adj.al",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("gamall");
+    assert_eq!(
+        slot_forms(&gamall, "Case=Nom|Gender=Fem|Number=Sing|Strength=Strong"),
+        vec!["gǫmul"]
+    );
+    assert_eq!(
+        slot_forms(&gamall, "Case=Acc|Gender=Fem|Number=Sing|Strength=Strong"),
+        vec!["gamla"]
+    );
+    assert_eq!(
+        slot_forms(&gamall, "Case=Dat|Gender=Masc|Number=Sing|Strength=Strong"),
+        vec!["gǫmlum"]
+    );
+
+    let opinn = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "opinn",
+            class: "adj.in",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("opinn");
+    assert_eq!(
+        slot_forms(&opinn, "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong"),
+        vec!["opit"]
+    );
+    assert_eq!(
+        slot_forms(&opinn, "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong"),
+        vec!["opinn"]
+    );
+    assert_eq!(
+        slot_forms(&opinn, "Case=Acc|Gender=Fem|Number=Sing|Strength=Strong"),
+        vec!["opna"]
+    );
+
+    let audigr = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "auðigr",
+            class: "adj.ig",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("auðigr");
+    assert_eq!(
+        slot_forms(&audigr, "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong"),
+        vec!["auðgan"]
+    );
+    assert_eq!(
+        slot_forms(&audigr, "Case=Dat|Gender=Fem|Number=Sing|Strength=Strong"),
+        vec!["auðigri"]
+    );
+
+    let blodugr = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "blóðugr",
+            class: "adj.ug",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("blóðugr");
+    assert_eq!(
+        slot_forms(&blodugr, "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong"),
+        vec!["blóðgan"]
+    );
+    assert_eq!(
+        slot_forms(&blodugr, "Case=Nom|Gender=Neut|Number=Sing|Strength=Strong"),
+        vec!["blóðugt"]
+    );
+
+    let midr = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "miðr",
+            class: "adj.ja",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("miðr");
+    assert_eq!(
+        slot_forms(&midr, "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong"),
+        vec!["miðjan"]
+    );
+
+    let folr = morph
+        .generate(&GenerateRequest {
+            language: "non",
+            lemma: "fǫlr",
+            class: "adj.wa",
+            gender: None,
+            stems: None,
+            overrides: &[],
+        })
+        .expect("fǫlr");
+    assert_eq!(
+        slot_forms(&folr, "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong"),
+        vec!["fǫlvan"]
+    );
+    assert_eq!(
+        slot_forms(&folr, "Case=Nom|Gender=Masc|Number=Plur|Strength=Strong"),
+        vec!["fǫlvir"]
+    );
+}
