@@ -33,6 +33,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         gen_errors: usize,
         skipped_defect: usize,
         skipped_override: usize,
+        cells_compared: usize,
+        cells_matched: usize,
         diff_by_kind: BTreeMap<DifferenceKind, usize>,
         slot_diffs: BTreeMap<String, usize>,
         examples: Vec<String>,
@@ -45,8 +47,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut adj_form_of_matched = 0usize;
     let mut adj_form_of_unmatched = 0usize;
     let mut adj_lemmas: BTreeSet<String> = BTreeSet::new();
+    let mut adj_cell_stats: BTreeMap<String, (usize, usize, Vec<String>)> = BTreeMap::new();
+    let mut adj_form_of_by_type: BTreeMap<String, (usize, usize, Vec<String>)> = BTreeMap::new();
     let mut adj_form_of_examples: Vec<String> = Vec::new();
     let mut adj_form_of_pending: Vec<(String, String, Vec<String>)> = Vec::new();
+    type AdjCellEntry = (String, Vec<(String, Vec<String>)>);
+    let mut adj_with_cells: Vec<AdjCellEntry> = Vec::new();
 
     for line in jsonl.lines() {
         if line.trim().is_empty() {
@@ -68,7 +74,49 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .is_some_and(|ts| ts.iter().any(|x| x == "form-of"))
             });
             if !is_form_of {
-                adj_lemmas.insert(lemma);
+                adj_lemmas.insert(lemma.clone());
+                if let Some(itpls) = e["inflection_templates"].as_array() {
+                    let mut cells: Vec<(String, Vec<String>)> = Vec::new();
+                    for t in itpls {
+                        if t["name"].as_str() != Some("non-decl-cell") {
+                            continue;
+                        }
+                        let Some(args) = t["args"].as_object() else {
+                            continue;
+                        };
+                        let mode = args.get("3").and_then(Value::as_str).unwrap_or("");
+                        let cell_key = args.get("2").and_then(Value::as_str).unwrap_or("");
+                        let raw_val = args
+                            .get("1")
+                            .and_then(Value::as_str)
+                            .unwrap_or("")
+                            .nfc()
+                            .collect::<String>();
+                        let forms: Vec<String> = raw_val
+                            .split(',')
+                            .map(str::trim)
+                            .filter(|s| {
+                                !matches!(*s, "" | "-" | "\u{2014}" | "\u{2013}" | "?")
+                                    && !s.contains('{')
+                            })
+                            .map(str::to_string)
+                            .collect();
+                        if forms.is_empty() {
+                            continue;
+                        }
+                        let strength = match mode {
+                            "str" => "Strong",
+                            "wk" => "Weak",
+                            _ => continue,
+                        };
+                        for slot in expand_adj_cell_key(cell_key, strength) {
+                            cells.push((slot, forms.clone()));
+                        }
+                    }
+                    if !cells.is_empty() {
+                        adj_with_cells.push((lemma, cells));
+                    }
+                }
             } else {
                 adj_form_of_records += 1;
                 for s in senses {
@@ -153,7 +201,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
                 "non-decl-m-wa" => ("noun.wa.m", Some(Gender::Masc), false),
                 "non-decl-n-wa" => ("noun.wa.n", Some(Gender::Neut), false),
-                "non-decl-f-o" => ("noun.o.f", Some(Gender::Fem), false),
+                "non-decl-f-o" => {
+                    if lemma.ends_with("ing") || lemma.ends_with("ung") {
+                        ("noun.o-ing.f", Some(Gender::Fem), false)
+                    } else {
+                        ("noun.o.f", Some(Gender::Fem), false)
+                    }
+                }
                 "non-decl-f-o2" => ("noun.o2.f", Some(Gender::Fem), false),
                 "non-decl-f-jo" => {
                     if lemma.ends_with('r') {
@@ -166,7 +220,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "non-decl-m-i1" => ("noun.i1.m", Some(Gender::Masc), false),
                 "non-decl-m-i2" => ("noun.i2.m", Some(Gender::Masc), false),
                 "non-decl-m-i3" => ("noun.i3.m", Some(Gender::Masc), false),
-                "non-decl-f-i" => ("noun.i.f", Some(Gender::Fem), false),
+                "non-decl-f-i" => {
+                    if lemma.ends_with("an") {
+                        ("noun.i-an.f", Some(Gender::Fem), false)
+                    } else {
+                        ("noun.i.f", Some(Gender::Fem), false)
+                    }
+                }
                 "non-decl-m-u" => ("noun.u.m", Some(Gender::Masc), false),
                 "non-decl-m-an" => ("noun.an.m", Some(Gender::Masc), false),
                 "non-decl-n-an" => ("noun.an.n", Some(Gender::Neut), false),
@@ -220,6 +280,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
             };
             let diffs = morph.compare(&paradigm, &reference);
+            let ref_slots: BTreeSet<_> = reference.iter().map(|r| &r.slot).collect();
+            let compared_diff_slots: BTreeSet<_> = diffs
+                .iter()
+                .filter(|d| ref_slots.contains(&d.slot))
+                .map(|d| &d.slot)
+                .collect();
+            st.cells_compared += ref_slots.len();
+            st.cells_matched += ref_slots.len() - compared_diff_slots.len();
             if diffs.is_empty() {
                 st.exact += 1;
             } else {
@@ -265,8 +333,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                             .or_default() += 1;
                         continue;
                     };
+                    let cls = if get_arg("1j").is_some() && lemma.ends_with("ja") {
+                        "verb.wk.1.long.j"
+                    } else if get_arg("1v").is_some() && lemma.ends_with("va") {
+                        "verb.wk.1.long.v"
+                    } else {
+                        "verb.wk.1.long"
+                    };
                     (
-                        "verb.wk.1.long",
+                        cls,
                         Some(PrincipalParts {
                             present: s1,
                             past_sing: s2.clone(),
@@ -350,6 +425,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
             };
             let diffs = morph.compare(&paradigm, &reference);
+            let ref_slots: BTreeSet<_> = reference.iter().map(|r| &r.slot).collect();
+            let compared_diff_slots: BTreeSet<_> = diffs
+                .iter()
+                .filter(|d| ref_slots.contains(&d.slot))
+                .map(|d| &d.slot)
+                .collect();
+            st.cells_compared += ref_slots.len();
+            st.cells_matched += ref_slots.len() - compared_diff_slots.len();
             if diffs.is_empty() {
                 st.exact += 1;
             } else {
@@ -369,18 +452,65 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
-    // Audit adjective form-of records against adj.a for regular -r adjectives.
+    // Audit adjective form-of records against the appropriate adjective class.
     let mut adj_checked = 0usize;
     let mut adj_skipped_non_r = 0usize;
+    let long_vowels = ['á', 'é', 'í', 'ó', 'ú', 'ý', 'æ', 'ǿ', 'œ'];
+    let all_vowels = [
+        'a', 'á', 'e', 'é', 'i', 'í', 'o', 'ó', 'u', 'ú', 'y', 'ý', 'æ', 'ǽ', 'ø', 'ǿ', 'œ', 'ǫ',
+    ];
+    let has_vowel = |s: &str| s.chars().any(|c| all_vowels.contains(&c));
+    let classify_adj = |base: &str| -> Option<(&'static str, &'static str)> {
+        if let Some(stem) = base.strip_suffix("inn")
+            && has_vowel(stem)
+        {
+            Some(("adj.in", "adj.in (-inn)"))
+        } else if let Some(stem) = base.strip_suffix("all")
+            && has_vowel(stem)
+        {
+            Some(("adj.al", "adj.al (-all)"))
+        } else if let Some(stem) = base.strip_suffix("aðr")
+            && has_vowel(stem)
+        {
+            Some(("adj.ad", "adj.ad (-aðr)"))
+        } else if base.ends_with("ligr") {
+            Some(("adj.a", "adj.a (-ligr)"))
+        } else if let Some(stem) = base.strip_suffix("igr")
+            && has_vowel(stem)
+        {
+            Some(("adj.ig", "adj.ig (-igr)"))
+        } else if let Some(stem) = base.strip_suffix("ugr")
+            && has_vowel(stem)
+        {
+            Some(("adj.ug", "adj.ug (-ugr)"))
+        } else if base.ends_with("ðr") || base.ends_with("dr") || base.ends_with("tr") {
+            Some(("adj.a", "adj.a (-ðr/-dr/-tr)"))
+        } else if let Some(stem) = base.strip_suffix('r')
+            && stem
+                .chars()
+                .last()
+                .is_some_and(|c| long_vowels.contains(&c))
+        {
+            Some(("adj.a", "adj.a (long vowel)"))
+        } else if base.ends_with('r') {
+            Some(("adj.a", "adj.a (plain)"))
+        } else {
+            None
+        }
+    };
     for (form, base, _tags) in &adj_form_of_pending {
-        if !base.ends_with('r') || !adj_lemmas.contains(base) {
+        if !adj_lemmas.contains(base) {
             adj_skipped_non_r += 1;
             continue;
         }
+        let Some((class_id, bucket)) = classify_adj(base) else {
+            adj_skipped_non_r += 1;
+            continue;
+        };
         if let Ok(paradigm) = morph.generate(&GenerateRequest {
             language: "non",
             lemma: base,
-            class: "adj.a",
+            class: class_id,
             gender: None,
             stems: None,
             overrides: &[],
@@ -391,13 +521,60 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .iter()
                 .flat_map(|r| &r.forms)
                 .any(|f| f.text == *form);
+            let entry = adj_form_of_by_type.entry(bucket.to_string()).or_default();
+            entry.0 += 1;
             if found {
                 adj_form_of_matched += 1;
+                entry.1 += 1;
             } else {
                 adj_form_of_unmatched += 1;
+                if entry.2.len() < 8 {
+                    entry.2.push(format!("{form} -> {base}"));
+                }
                 if adj_form_of_examples.len() < 15 {
                     adj_form_of_examples.push(format!("{form} -> {base}"));
                 }
+            }
+        }
+    }
+
+    // Audit adjective non-decl-cell tables (exact slot comparison).
+    for (base, cells) in &adj_with_cells {
+        let Some((class_id, bucket)) = classify_adj(base) else {
+            continue;
+        };
+        let Ok(paradigm) = morph.generate(&GenerateRequest {
+            language: "non",
+            lemma: base,
+            class: class_id,
+            gender: None,
+            stems: None,
+            overrides: &[],
+        }) else {
+            continue;
+        };
+        let gen_map: BTreeMap<String, BTreeSet<String>> = paradigm
+            .rows
+            .iter()
+            .map(|r| {
+                (
+                    r.slot.to_string(),
+                    r.forms.iter().map(|f| f.text.clone()).collect(),
+                )
+            })
+            .collect();
+        let entry = adj_cell_stats.entry(bucket.to_string()).or_default();
+        for (slot, wforms) in cells {
+            entry.0 += 1;
+            if let Some(gset) = gen_map.get(slot)
+                && wforms.iter().any(|wf| gset.contains(wf))
+            {
+                entry.1 += 1;
+            } else if entry.2.len() < 8 {
+                entry.2.push(format!(
+                    "{base} [{slot}]: gen={:?} wikt={wforms:?}",
+                    gen_map.get(slot)
+                ));
             }
         }
     }
@@ -406,19 +583,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("- Total lines: {total_lines}");
     println!("- Table pack version: {}", morph.table_pack_version());
     println!("\n## By Class\n");
-    println!("| Class | Total | Exact | Diff | GenErr | Defect | Override | SlotDiffs |");
-    println!("|---|---:|---:|---:|---:|---:|---:|---:|");
+    println!(
+        "| Class | Total | Exact | Diff | GenErr | Defect | Override | SlotDiffs | CellsMatch | CellsTotal | CellPct |"
+    );
+    println!("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
     for (cls, st) in &stats {
         let total_sd: usize = st.diff_by_kind.values().sum();
+        let pct = if st.cells_compared > 0 {
+            format!(
+                "{:.2}%",
+                100.0 * (st.cells_matched as f64) / (st.cells_compared as f64)
+            )
+        } else {
+            "-".to_string()
+        };
         println!(
-            "| `{cls}` | {} | {} | {} | {} | {} | {} | {} |",
+            "| `{cls}` | {} | {} | {} | {} | {} | {} | {} | {} | {} | {pct} |",
             st.total,
             st.exact,
             st.diff_entries,
             st.gen_errors,
             st.skipped_defect,
             st.skipped_override,
-            total_sd
+            total_sd,
+            st.cells_matched,
+            st.cells_compared
         );
     }
 
@@ -445,12 +634,44 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("## Adjective Form-Of Audit");
     println!("- Form-of records: {adj_form_of_records}");
     println!(
-        "- Form-of pairs checked vs `adj.a` (-r lemma in extract): {adj_checked} (skipped non-r/missing lemma: {adj_skipped_non_r})"
+        "- Form-of pairs checked across adjective classes: {adj_checked} (skipped non-r/missing lemma: {adj_skipped_non_r})"
     );
     println!("- Matched generated form: {adj_form_of_matched}");
     println!("- Unmatched: {adj_form_of_unmatched}");
-    for ex in &adj_form_of_examples {
-        println!("  - {ex}");
+    println!("\n| Type | Matched | Total | Pct |");
+    println!("|---|---:|---:|---:|");
+    for (bucket, (total, matched, _)) in &adj_form_of_by_type {
+        let pct = if *total > 0 {
+            100.0 * (*matched as f64) / (*total as f64)
+        } else {
+            0.0
+        };
+        println!("| `{bucket}` | {matched} | {total} | {pct:.2}% |");
+    }
+    for (bucket, (_, _, exs)) in &adj_form_of_by_type {
+        if !exs.is_empty() {
+            println!("  - `{bucket}` misses: {}", exs.join(", "));
+        }
+    }
+
+    println!("\n## Adjective Table (`non-decl-cell`) Audit");
+    println!("\n| Type | Matched | Total | Pct |");
+    println!("|---|---:|---:|---:|");
+    for (bucket, (total, matched, _)) in &adj_cell_stats {
+        let pct = if *total > 0 {
+            100.0 * (*matched as f64) / (*total as f64)
+        } else {
+            0.0
+        };
+        println!("| `{bucket}` | {matched} | {total} | {pct:.2}% |");
+    }
+    for (bucket, (_, _, exs)) in &adj_cell_stats {
+        if !exs.is_empty() {
+            println!("  - `{bucket}` misses:");
+            for e in exs {
+                println!("    - {e}");
+            }
+        }
     }
 
     println!("\n## Skipped");
@@ -458,6 +679,53 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("- {v:4} {k}");
     }
     Ok(())
+}
+
+#[cfg(feature = "authoring")]
+fn expand_adj_cell_key(key: &str, strength: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    match key {
+        "gp" => {
+            for g in ["Masc", "Fem", "Neut"] {
+                out.push(format!(
+                    "Case=Gen|Gender={g}|Number=Plur|Strength={strength}"
+                ));
+            }
+        }
+        "dp" => {
+            for g in ["Masc", "Fem", "Neut"] {
+                out.push(format!(
+                    "Case=Dat|Gender={g}|Number=Plur|Strength={strength}"
+                ));
+            }
+        }
+        other if other.len() == 3 => {
+            let mut cs = other.chars();
+            let case = match cs.next() {
+                Some('n') => "Nom",
+                Some('a') => "Acc",
+                Some('d') => "Dat",
+                Some('g') => "Gen",
+                _ => return out,
+            };
+            let num = match cs.next() {
+                Some('s') => "Sing",
+                Some('p') => "Plur",
+                _ => return out,
+            };
+            let gender = match cs.next() {
+                Some('m') => "Masc",
+                Some('f') => "Fem",
+                Some('n') => "Neut",
+                _ => return out,
+            };
+            out.push(format!(
+                "Case={case}|Gender={gender}|Number={num}|Strength={strength}"
+            ));
+        }
+        _ => {}
+    }
+    out
 }
 
 #[cfg(feature = "authoring")]

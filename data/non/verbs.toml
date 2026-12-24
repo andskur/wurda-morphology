@@ -151,7 +151,7 @@ id = "verb.wk.1.long"
 pos = "VERB"
 lemma_ending = "a"
 stem = { principal_parts = 4 }
-rules = ["non.u-umlaut-a", "non.dental-sk-d", "non.dental-sk-eth", "non.dental-sk-t", "non.dental-zk-d", "non.dental-zk-eth", "non.dental-zk-t"]
+rules = ["non.u-umlaut-a", "non.dental-sk-d", "non.dental-sk-eth", "non.dental-sk-t", "non.dental-zk-dd", "non.dental-zk-d", "non.dental-zk-eth", "non.dental-zk-t"]
 source = "wiktionary:non-conj-weak1-long"
 
 [class.slots]
@@ -217,11 +217,170 @@ source = "wiktionary:non-conj-weak1-long"
 "Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
 
 [[class]]
-id = "verb.wk.1.short"
+id = "verb.wk.1.long.j"
 pos = "VERB"
 lemma_ending = "ja"
 stem = { principal_parts = 4 }
 rules = ["non.u-umlaut-a", "non.dental-sk-d", "non.dental-sk-eth", "non.dental-sk-t", "non.dental-zk-d", "non.dental-zk-eth", "non.dental-zk-t"]
+source = "barnes-nion-1"
+
+[class.slots]
+"VerbForm=Inf" = ["ja"]
+"Tense=Pres|VerbForm=Part" = ["jandi"]
+"Tense=Past|VerbForm=Part" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-az" }]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [{ text = "ir", runic_text = "iʀ", source = "barnes-nion-1" }]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = [{ text = "ir", runic_text = "iʀ", source = "barnes-nion-1" }]
+"Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["jum"]
+"Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ið"]
+"Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ja"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ja"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [{ text = "ir", runic_text = "iʀ", source = "barnes-nion-1" }]
+"Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["im"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ið"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["", "i"]
+"Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["jum"]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ið"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["a"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ir"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["um"]
+"Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["uð"]
+"Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["u"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["a"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ir"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["im"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ið"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
+"VerbForm=Inf|Voice=Mid" = ["jask"]
+"Tense=Pres|VerbForm=Part|Voice=Mid" = ["jandisk"]
+"Tense=Past|VerbForm=Part|Voice=Mid" = ["zk"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["jumk"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["jumsk"]
+"Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["izk"]
+"Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["jask"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["jumk"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["imsk"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["izk"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["sk", "isk"]
+"Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["jumsk"]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["izk"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umk"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umsk"]
+"Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["uzk"]
+"Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["usk"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umk"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["imsk"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["izk"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+
+[[class]]
+id = "verb.wk.1.long.v"
+pos = "VERB"
+lemma_ending = "va"
+stem = { principal_parts = 4 }
+rules = ["non.u-umlaut-a", "non.dental-sk-d", "non.dental-sk-eth", "non.dental-sk-t", "non.dental-zk-d", "non.dental-zk-eth", "non.dental-zk-t"]
+source = "barnes-nion-1"
+
+[class.slots]
+"VerbForm=Inf" = ["va"]
+"Tense=Pres|VerbForm=Part" = ["vandi"]
+"Tense=Past|VerbForm=Part" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-az" }]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["vi"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [{ text = "vir", runic_text = "viʀ", source = "barnes-nion-1" }]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = [{ text = "vir", runic_text = "viʀ", source = "barnes-nion-1" }]
+"Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["um"]
+"Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["við"]
+"Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["va"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["va"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [{ text = "vir", runic_text = "viʀ", source = "barnes-nion-1" }]
+"Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["vi"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["vim"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["við"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["vi"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["", "vi"]
+"Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["um"]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["við"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["a"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ir"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["um"]
+"Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["uð"]
+"Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["u"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["a"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ir"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["im"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ið"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
+"VerbForm=Inf|Voice=Mid" = ["vask"]
+"Tense=Pres|VerbForm=Part|Voice=Mid" = ["vandisk"]
+"Tense=Past|VerbForm=Part|Voice=Mid" = ["zk"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["umk"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["visk"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["visk"]
+"Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["umsk"]
+"Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["vizk"]
+"Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["vask"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["umk"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["visk"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["visk"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["vimsk"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["vizk"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["visk"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["sk", "visk"]
+"Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["umsk"]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Mid" = ["vizk"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umk"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umsk"]
+"Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["uzk"]
+"Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["usk"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umk"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["imsk"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["izk"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+
+[[class]]
+id = "verb.wk.1.short"
+pos = "VERB"
+lemma_ending = "ja"
+stem = { principal_parts = 4 }
+rules = [
+  "non.i-umlaut-au",
+  "non.i-umlaut-a",
+  "non.i-umlaut-a-long",
+  "non.i-umlaut-o-ogonek-long",
+  "non.i-umlaut-o-ogonek",
+  "non.i-umlaut-o-short",
+  "non.i-umlaut-o-long",
+  "non.i-umlaut-u-short",
+  "non.i-umlaut-u-long",
+  "non.drop-ghost-i",
+  "non.u-umlaut-a",
+  "non.dental-sk-d",
+  "non.dental-sk-eth",
+  "non.dental-sk-t",
+  "non.dental-zk-dd",
+  "non.dental-zk-d",
+  "non.dental-zk-eth",
+  "non.dental-zk-t",
+]
 source = "wiktionary:non-conj-weak1-short"
 
 [class.slots]
@@ -249,12 +408,12 @@ source = "wiktionary:non-conj-weak1-short"
 "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["um"]
 "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["uð"]
 "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["u"]
-"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["a"]
-"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ir"]
-"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
-"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["im"]
-"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ið"]
-"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["~ia"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["~iir"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["~ii"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["~iim"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["~iið"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["~ii"]
 "VerbForm=Inf|Voice=Mid" = ["jask"]
 "Tense=Pres|VerbForm=Part|Voice=Mid" = ["jandisk"]
 "Tense=Past|VerbForm=Part|Voice=Mid" = ["zk"]
@@ -279,18 +438,34 @@ source = "wiktionary:non-conj-weak1-short"
 "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umsk"]
 "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["uzk"]
 "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["usk"]
-"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umk"]
-"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
-"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
-"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["imsk"]
-"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["izk"]
-"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iumk"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iisk"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iisk"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iimsk"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iizk"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iisk"]
 
 [[class]]
 id = "verb.st"
 pos = "VERB"
 stem = { principal_parts = 4 }
-rules = ["non.u-umlaut-a", "non.r-drop-sk", "non.dental-sk-d", "non.dental-sk-eth", "non.dental-sk-t"]
+rules = [
+  "non.i-umlaut-au",
+  "non.i-umlaut-a",
+  "non.i-umlaut-a-long",
+  "non.i-umlaut-o-ogonek-long",
+  "non.i-umlaut-o-ogonek",
+  "non.i-umlaut-o-short",
+  "non.i-umlaut-o-long",
+  "non.i-umlaut-u-short",
+  "non.i-umlaut-u-long",
+  "non.drop-ghost-i",
+  "non.u-umlaut-a",
+  "non.r-drop-sk",
+  "non.dental-sk-d",
+  "non.dental-sk-eth",
+  "non.dental-sk-t",
+]
 source = "wiktionary:non-conj-strong"
 
 [class.slots]
@@ -318,12 +493,12 @@ source = "wiktionary:non-conj-strong"
 "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["um"]
 "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["uð"]
 "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["u"]
-"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["a"]
-"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ir"]
-"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
-"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["im"]
-"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["ið"]
-"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["i"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["~ia"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["~iir"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["~ii"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["~iim"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["~iið"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["~ii"]
 "VerbForm=Inf|Voice=Mid" = ["ask"]
 "Tense=Pres|VerbForm=Part|Voice=Mid" = ["andisk"]
 "Tense=Past|VerbForm=Part|Voice=Mid" = ["izk"]
@@ -348,12 +523,12 @@ source = "wiktionary:non-conj-strong"
 "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umsk"]
 "Mood=Ind|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["uzk"]
 "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["usk"]
-"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["umk"]
-"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
-"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
-"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["imsk"]
-"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["izk"]
-"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["isk"]
+"Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iumk"]
+"Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iisk"]
+"Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iisk"]
+"Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iimsk"]
+"Mood=Sub|Number=Plur|Person=2|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iizk"]
+"Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid" = ["~iisk"]
 
 [[class]]
 id = "verb.pp"
