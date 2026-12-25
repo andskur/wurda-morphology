@@ -1,0 +1,140 @@
+format_version = 1
+language = "got"
+
+# Sound rules at the end of verb stems. Sections are those of W. Braune, A Gothic Grammar, translated
+# by G. H. Balg (1883), Project Gutenberg text 50336. The examples are forms that English Wiktionary
+# prints in its tables.
+[classes]
+V = ["a", "ā", "ē", "i", "ī", "ō", "u", "ū"]
+
+[[rule]]
+id = "got.t-ending-st"
+description = "A dental is s before the ending -t of the second person singular."
+match = "st+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = ["braune-1883 § 81", "wiktionary:got-conj-st"]
+examples = ["gast"]
+
+[[rule]]
+id = "got.t-ending-d"
+description = "A dental is s before the ending -t of the second person singular."
+match = "d+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = ["braune-1883 § 81", "wiktionary:got-conj-st"]
+examples = ["baust"]
+
+[[rule]]
+id = "got.t-ending-t"
+description = "A dental is s before the ending -t of the second person singular."
+match = "t+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = ["braune-1883 § 81", "wiktionary:got-conj-st"]
+examples = ["baist"]
+
+[[rule]]
+id = "got.t-ending-th"
+description = "A dental is s before the ending -t of the second person singular."
+match = "þ+t"
+left_context = ""
+right_context = "#"
+action = { replace = "st" }
+mode = "replace"
+sources = ["braune-1883 § 81", "wiktionary:got-conj-st"]
+examples = ["qast"]
+
+[[rule]]
+id = "got.t-ending-b"
+description = "A labial is f before the ending -t."
+match = "b+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ft" }
+mode = "replace"
+sources = ["braune-1883 § 81", "wiktionary:got-conj-st"]
+examples = ["gaft"]
+
+[[rule]]
+id = "got.t-ending-p"
+description = "A labial is f before the ending -t."
+match = "p+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ft" }
+mode = "replace"
+sources = ["braune-1883 § 81", "wiktionary:got-conj-st"]
+examples = ["skōft"]
+
+[[rule]]
+id = "got.t-ending-g"
+description = "A guttural is h before the ending -t."
+match = "g+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ht" }
+mode = "replace"
+sources = ["braune-1883 § 81", "wiktionary:got-conj-st"]
+examples = ["staiht"]
+
+[[rule]]
+id = "got.t-ending-k"
+description = "A guttural is h before the ending -t."
+match = "k+t"
+left_context = ""
+right_context = "#"
+action = { replace = "ht" }
+mode = "replace"
+sources = ["braune-1883 § 81", "wiktionary:got-conj-st"]
+examples = ["wōht"]
+
+[[rule]]
+id = "got.t-ending-nn"
+description = "A double consonant is single before another consonant."
+match = "nn+t"
+left_context = ""
+right_context = "#"
+action = { replace = "nt" }
+mode = "replace"
+sources = ["braune-1883 § 80", "wiktionary:got-conj-st"]
+examples = ["kant"]
+
+[[rule]]
+id = "got.final-b"
+description = "b after a vowel is f at the end of a word."
+match = "b+"
+left_context = "@V"
+right_context = "#"
+action = { replace = "f" }
+mode = "replace"
+sources = ["braune-1883 § 56", "wiktionary:got-conj-st"]
+examples = ["gaf", "gif"]
+
+[[rule]]
+id = "got.final-d"
+description = "d after a vowel is þ at the end of a word."
+match = "d+"
+left_context = "@V"
+right_context = "#"
+action = { replace = "þ" }
+mode = "replace"
+sources = ["braune-1883 § 74", "wiktionary:got-conj-st"]
+examples = ["baþ", "biuþ"]
+
+[[rule]]
+id = "got.ss-before-s"
+description = "The ending -s is dropped after ss."
+match = "ss+s"
+left_context = ""
+right_context = "#"
+action = { replace = "ss" }
+mode = "replace"
+sources = ["braune-1883 § 78 note 2", "wiktionary:got-conj-pp"]
+examples = ["miþwiss"]

@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Old English (`ang`) tables: 45 classes of nouns, adjectives, verbs and pronouns after the inflection templates of English Wiktionary.
 - Verb slots for the inflected infinitive (`Case=Dat|VerbForm=Inf`) and for finite forms without a person (`Mood=Ind|Number=Plur`, `Mood=Sub|Number=Sing`, `Mood=Sub|Number=Plur`).
+- Gothic (`got`) noun, adjective and verb tables with rules for the end of verb stems.
+- Slots for the first person singular of the present passive subjunctive and for adjectives with one declension.
 
 ## [0.2.0] - 2026-12-21
 
