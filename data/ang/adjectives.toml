@@ -10,7 +10,7 @@ language = "ang"
 id = "adj.a"
 pos = "ADJ"
 stem = { strip = "" }
-rules = []
+rules = ["ang.palatal-c-before-r", "ang.r-after-r", "ang.bb-before-r-n", "ang.cc-before-r-n", "ang.dd-before-r-n", "ang.ll-before-r-n", "ang.mm-before-r-n", "ang.nn-before-r-n", "ang.pp-before-r-n", "ang.ss-before-r-n", "ang.rr-before-r-n", "ang.tt-before-r-n"]
 source = "wiktionary:ang-adecl"
 
 [class.slots]
@@ -80,7 +80,7 @@ source = "wiktionary:ang-adecl"
 id = "adj.a-u"
 pos = "ADJ"
 stem = { strip = "" }
-rules = ["ang.ae-in-adjectives"]
+rules = ["ang.ae-in-adjectives", "ang.palatal-c-before-r", "ang.r-after-r", "ang.bb-before-r-n", "ang.cc-before-r-n", "ang.dd-before-r-n", "ang.ll-before-r-n", "ang.mm-before-r-n", "ang.nn-before-r-n", "ang.pp-before-r-n", "ang.ss-before-r-n", "ang.rr-before-r-n", "ang.tt-before-r-n"]
 source = "wiktionary:ang-adecl"
 
 [class.slots]
@@ -151,7 +151,7 @@ id = "adj.ja"
 pos = "ADJ"
 lemma_ending = "e"
 stem = { strip = "e" }
-rules = []
+rules = ["ang.palatal-c-before-r", "ang.r-after-r", "ang.bb-before-r-n", "ang.cc-before-r-n", "ang.dd-before-r-n", "ang.ll-before-r-n", "ang.mm-before-r-n", "ang.nn-before-r-n", "ang.pp-before-r-n", "ang.ss-before-r-n", "ang.rr-before-r-n", "ang.tt-before-r-n"]
 source = "wiktionary:ang-adecl"
 
 [class.slots]
@@ -222,7 +222,7 @@ id = "adj.ig"
 pos = "ADJ"
 lemma_ending = "iġ"
 stem = { strip = "iġ" }
-rules = []
+rules = ["ang.palatal-c-before-r", "ang.r-after-r", "ang.bb-before-r-n", "ang.cc-before-r-n", "ang.dd-before-r-n", "ang.ll-before-r-n", "ang.mm-before-r-n", "ang.nn-before-r-n", "ang.pp-before-r-n", "ang.ss-before-r-n", "ang.rr-before-r-n", "ang.tt-before-r-n"]
 source = "wiktionary:ang-adecl"
 
 [class.slots]

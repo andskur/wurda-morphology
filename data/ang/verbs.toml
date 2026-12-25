@@ -71,7 +71,7 @@ id = "verb.wk.1"
 pos = "VERB"
 lemma_ending = "an"
 stem = { strip = "an" }
-rules = ["ang.dental-voiceless", "ang.dental-ct", "ang.dental-after-dental-d", "ang.dental-after-dental-t", "ang.ss-before-dental", "ang.ll-before-dental", "ang.nn-before-dental", "ang.pp-before-dental"]
+rules = ["ang.dental-voiceless", "ang.dental-ct", "ang.dental-after-dental-d", "ang.dental-after-dental-t", "ang.ss-before-dental", "ang.ll-before-dental", "ang.nn-before-dental", "ang.rr-before-dental", "ang.pp-before-dental"]
 source = "wiktionary:ang-conj"
 
 [class.slots]

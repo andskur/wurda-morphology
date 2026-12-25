@@ -278,3 +278,12 @@ Earlier cross-engine and table-format decisions live in [wurda/docs/decisions.md
 - **Choice**: Option (2).
 - **Reason**: `jsonschema 0.66.1` has Draft 2020-12 built in (no `draft202012` feature flag needed) and keeping `default-features = false` keeps `resolve-http`, `resolve-file`, `tls-aws-lc-rs`, and `idna` disabled so validation stays local-only. Its transitive dependency `borrow-or-share` (via `referencing` -> `fluent-uri`) uses `MIT-0`, which is OSI-approved and more permissive than `MIT`.
 - **Spec section**: Repository CI / Dependabot configuration, Authoring schema validation
+
+## Old English classes
+
+- **Date**: 2026-12-25
+- **Question**: Which classes does Old English get, and what may the engine generate without a Wiktionary table?
+- **Options**: (1) One class per handbook subclass, with rules for i-mutation and syncope in strong verbs, or (2) the classes that the `ang-decl-noun`, `ang-adecl` and `ang-conj` templates name, with stems from the table where the vowel changes.
+- **Choice**: Option (2). Strong verbs have four principal parts, read from the Wiktionary table. Preterite-present, irregular and third-class weak verbs take their whole table from there.
+- **Reason**: Wiktionary writes most plural, subjunctive and inflected infinitive forms for all persons in one cell, so those slots have no person. The second and third person singular present of strong verbs have i-mutation and lose their vowel in West Saxon (`hilpþ`), while Anglian texts keep the full ending. The engine gives the full ending; packs show the forms of Wiktionary where a table exists. The second person singular past is not generated, because its stem is the one of the plural.
+- **Known differences**: Class 1 weak verbs with a doubled consonant (`fremman`, `settan`) have a single consonant in part of the table, which the engine does not model. Loss of the middle vowel (`enġel`, `enġlas`) is not modelled either. Neither is used for words without a Wiktionary table.

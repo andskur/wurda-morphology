@@ -318,3 +318,19 @@ fn inflected_forms_lead_back_to_the_word() {
         );
     }
 }
+
+#[test]
+fn adjective_endings_simplify_stem_consonants() {
+    const GEN: &str = "Case=Gen|Gender=Fem|Number=Sing|Strength=Strong";
+    const ACC: &str = "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong";
+    check(
+        "eall",
+        "adj.a",
+        None,
+        &[(GEN, &["ealre"]), (ACC, &["ealne"])],
+    );
+    check("ġewiss", "adj.a", None, &[(GEN, &["ġewisre"])]);
+    check("þynne", "adj.ja", None, &[(GEN, &["þynre"])]);
+    check("wælġīfre", "adj.ja", None, &[(GEN, &["wælġīfre"])]);
+    check("clǣnlīċ", "adj.a", None, &[(GEN, &["clǣnlīcre"])]);
+}
