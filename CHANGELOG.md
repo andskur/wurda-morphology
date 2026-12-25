@@ -5,6 +5,15 @@ All notable changes to `wurda-morphology` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-25
+
+### Added
+
+- Old Norse (`non`) inflection tables for nouns, adjectives, verbs, and pronouns, including attached definite article (`Definite=Def|Ind`), mediopassive (`Voice=Mid`) `-sk` forms, i-umlaut, unrounding, `-j-`/`-v-` subclasses, `-ing`/`-an` nouns, and adjective rules.
+- `runic_text` field on `Ending` and `Form` for supplying runic spelling input distinct from normalized display orthography.
+- Table pack v1.2 compatibility with existing minor-0 and minor-1 packs.
+- Old Norse comparison report and integration test suite.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added
