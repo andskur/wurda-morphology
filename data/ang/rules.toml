@@ -1,0 +1,142 @@
+format_version = 1
+language = "ang"
+
+# Letters of normalised Old English as English Wiktionary writes them: macrons for length, ċ and ġ
+# for the palatal sounds.
+[classes]
+C = ["b", "c", "ċ", "d", "f", "g", "ġ", "h", "l", "m", "n", "p", "r", "s", "t", "þ", "w", "x"]
+Back = ["a", "o", "u"]
+Vowel = ["a", "e", "o", "u"]
+Voiceless = ["p", "t", "c", "s", "x"]
+
+[[rule]]
+id = "ang.aeg-before-back-vowel"
+description = "æġ becomes ag before a back vowel in the ending."
+match = "æġ"
+left_context = ""
+right_context = "+ @Back"
+action = { replace = "ag" }
+mode = "replace"
+sources = ["wiktionary:ang-decl-noun-a-m"]
+examples = ["dagas", "daga", "dagum"]
+
+[[rule]]
+id = "ang.ae-before-back-vowel"
+description = "Short æ becomes a before one consonant and a back vowel in the ending."
+match = "æ"
+left_context = ""
+right_context = "@C + @Back"
+action = { replace = "a" }
+mode = "replace"
+sources = ["wiktionary:ang-decl-noun-a-n"]
+examples = ["fatu", "stafas", "baþum"]
+
+[[rule]]
+id = "ang.eg-before-back-vowel"
+description = "Palatal ġ after e becomes g before a back vowel in the ending."
+match = "eġ"
+left_context = ""
+right_context = "+ @Back"
+action = { replace = "eg" }
+mode = "replace"
+sources = ["wiktionary:ang-decl-noun-a-m"]
+examples = ["wegas", "wega"]
+
+[[rule]]
+id = "ang.ae-in-adjectives"
+description = "Short æ becomes a before one consonant and any vowel in the ending."
+match = "æ"
+left_context = ""
+right_context = "@C + @Vowel"
+action = { replace = "a" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["glade", "glades", "gladum"]
+
+[[rule]]
+id = "ang.dental-ct"
+description = "Palatal ċ is written c before the t of the past tense."
+match = "ċ+d"
+left_context = ""
+right_context = ""
+action = { replace = "c+t" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["bielcte"]
+
+[[rule]]
+id = "ang.dental-voiceless"
+description = "The d of the past tense becomes t after a voiceless consonant."
+match = "+d"
+left_context = "@Voiceless"
+right_context = ""
+action = { replace = "+t" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["cēpte", "līxte", "mētte"]
+
+[[rule]]
+id = "ang.dental-after-dental-d"
+description = "The past tense ending merges with the d of a stem in consonant plus d."
+match = "d+d"
+left_context = "@C"
+right_context = ""
+action = { replace = "d+" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["sende", "blende"]
+
+[[rule]]
+id = "ang.dental-after-dental-t"
+description = "The past tense ending merges with the t of a stem in consonant plus t."
+match = "t+t"
+left_context = "@C"
+right_context = ""
+action = { replace = "t+" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["lǣste"]
+
+[[rule]]
+id = "ang.ss-before-dental"
+description = "A doubled s is written once before the past tense ending."
+match = "ss"
+left_context = ""
+right_context = "+ t"
+action = { replace = "s" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["cyste"]
+
+[[rule]]
+id = "ang.ll-before-dental"
+description = "A doubled l is written once before the past tense ending."
+match = "ll"
+left_context = ""
+right_context = "+ d"
+action = { replace = "l" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["fylde"]
+
+[[rule]]
+id = "ang.nn-before-dental"
+description = "A doubled n is written once before the past tense ending."
+match = "nn"
+left_context = ""
+right_context = "+ d"
+action = { replace = "n" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["cende"]
+
+[[rule]]
+id = "ang.pp-before-dental"
+description = "A doubled p is written once before the past tense ending."
+match = "pp"
+left_context = ""
+right_context = "+ t"
+action = { replace = "p" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["clypte"]

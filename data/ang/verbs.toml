@@ -1,0 +1,308 @@
+format_version = 1
+language = "ang"
+
+# Old English verb tables, after the ang-conj template of the pinned English Wiktionary Old English
+# extract. The plural has one form for all persons, and so does the subjunctive in each number, so
+# those slots carry no person. "Case=Dat|VerbForm=Inf" is the inflected infinitive (tō singenne).
+# The strong classes leave out the second person singular of the past (þū sunge), which takes the
+# stem of the past plural; the lexicon stores it.
+
+# lufian
+[[class]]
+id = "verb.wk.2"
+pos = "VERB"
+lemma_ending = "ian"
+stem = { strip = "ian" }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["ian"]
+"Case=Dat|VerbForm=Inf" = ["ienne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["iġe"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ast"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["iaþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["iġe"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["iġen"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["a"]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["iaþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["ode"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["odest"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["ode"]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["odon"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["ode"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["oden"]
+"Tense=Pres|VerbForm=Part" = ["iende"]
+"Tense=Past|VerbForm=Part" = ["od"]
+
+# nerian
+[[class]]
+id = "verb.wk.1.r"
+pos = "VERB"
+lemma_ending = "rian"
+stem = { strip = "rian" }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["rian"]
+"Case=Dat|VerbForm=Inf" = ["rienne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["rie"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["rest"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["reþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["riaþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["rie"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["rien"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["re"]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["riaþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["rede"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["redest"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["rede"]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["redon"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["rede"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["reden"]
+"Tense=Pres|VerbForm=Part" = ["riende"]
+"Tense=Past|VerbForm=Part" = ["red"]
+
+# dēman, cēpan
+[[class]]
+id = "verb.wk.1"
+pos = "VERB"
+lemma_ending = "an"
+stem = { strip = "an" }
+rules = ["ang.dental-voiceless", "ang.dental-ct", "ang.dental-after-dental-d", "ang.dental-after-dental-t", "ang.ss-before-dental", "ang.ll-before-dental", "ang.nn-before-dental", "ang.pp-before-dental"]
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["an"]
+"Case=Dat|VerbForm=Inf" = ["enne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["de"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["dest"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["de"]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["don"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["de"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["den"]
+"Tense=Pres|VerbForm=Part" = ["ende"]
+"Tense=Past|VerbForm=Part" = ["ed"]
+
+# habban, libban, seċġan
+[[class]]
+id = "verb.wk.3"
+pos = "VERB"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:ang-conj"
+
+# rīdan: the four stems come from Wiktionary, never from a guess
+[[class]]
+id = "verb.st.1"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["an"]
+"Case=Dat|VerbForm=Inf" = ["enne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["on"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["en"]
+"Tense=Pres|VerbForm=Part" = ["ende"]
+"Tense=Past|VerbForm=Part" = ["en"]
+
+# bēodan: the four stems come from Wiktionary, never from a guess
+[[class]]
+id = "verb.st.2"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["an"]
+"Case=Dat|VerbForm=Inf" = ["enne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["on"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["en"]
+"Tense=Pres|VerbForm=Part" = ["ende"]
+"Tense=Past|VerbForm=Part" = ["en"]
+
+# singan: the four stems come from Wiktionary, never from a guess
+[[class]]
+id = "verb.st.3"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["an"]
+"Case=Dat|VerbForm=Inf" = ["enne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["on"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["en"]
+"Tense=Pres|VerbForm=Part" = ["ende"]
+"Tense=Past|VerbForm=Part" = ["en"]
+
+# beran: the four stems come from Wiktionary, never from a guess
+[[class]]
+id = "verb.st.4"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["an"]
+"Case=Dat|VerbForm=Inf" = ["enne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["on"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["en"]
+"Tense=Pres|VerbForm=Part" = ["ende"]
+"Tense=Past|VerbForm=Part" = ["en"]
+
+# sprecan: the four stems come from Wiktionary, never from a guess
+[[class]]
+id = "verb.st.5"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["an"]
+"Case=Dat|VerbForm=Inf" = ["enne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["on"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["en"]
+"Tense=Pres|VerbForm=Part" = ["ende"]
+"Tense=Past|VerbForm=Part" = ["en"]
+
+# faran: the four stems come from Wiktionary, never from a guess
+[[class]]
+id = "verb.st.6"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["an"]
+"Case=Dat|VerbForm=Inf" = ["enne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["on"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["en"]
+"Tense=Pres|VerbForm=Part" = ["ende"]
+"Tense=Past|VerbForm=Part" = ["en"]
+
+# healdan: the four stems come from Wiktionary, never from a guess
+[[class]]
+id = "verb.st.7"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = []
+source = "wiktionary:ang-conj"
+
+[class.slots]
+"VerbForm=Inf" = ["an"]
+"Case=Dat|VerbForm=Inf" = ["enne"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eþ"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["aþ"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["on"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["en"]
+"Tense=Pres|VerbForm=Part" = ["ende"]
+"Tense=Past|VerbForm=Part" = ["en"]
+
+# magan, witan: preterite-present verbs
+[[class]]
+id = "verb.pp"
+pos = "VERB"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:ang-conj"
+
+# bēon, dōn, gān, willan
+[[class]]
+id = "verb.irreg"
+pos = "VERB"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:ang-conj"
