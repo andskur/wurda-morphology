@@ -1,0 +1,6 @@
+format_version = 1
+language = "ofs"
+# Old Frisian endings join the stem without a sound change in Wiktionary's tables.
+rule = []
+
+[classes]

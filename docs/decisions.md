@@ -278,3 +278,14 @@ Earlier cross-engine and table-format decisions live in [wurda/docs/decisions.md
 - **Choice**: Option (2).
 - **Reason**: `jsonschema 0.66.1` has Draft 2020-12 built in (no `draft202012` feature flag needed) and keeping `default-features = false` keeps `resolve-http`, `resolve-file`, `tls-aws-lc-rs`, and `idna` disabled so validation stays local-only. Its transitive dependency `borrow-or-share` (via `referencing` -> `fluent-uri`) uses `MIT-0`, which is OSI-approved and more permissive than `MIT`.
 - **Spec section**: Repository CI / Dependabot configuration, Authoring schema validation
+
+## Old Frisian inflection tables
+
+- **Date**: 2026-12-25
+- **Question**: Which Old Frisian inflection classes does Morphology carry, and where do they come from?
+- **Options**: (1) Tables from a grammar, or (2) the noun and verb templates of English Wiktionary, checked against every table in the pinned extract.
+- **Choice**: Option (2), for 13 noun classes, two weak verb classes and one strong class with four principal parts.
+- **Reason**: Wiktionary leads for Old Frisian, and all 149 regular tables are generated exactly. Words with a second stem (*dei*, plural *degar*; *kiāsa*, *kiusth*) and irregular words have no class, and the lexicon stores their forms. Three things are left out on purpose:
+  - Adjectives have no class. The extract tags the plural cells of `ofs-adecl` as feminine singular, so the plural can't be read safely.
+  - The past participle with *e-* in front (*eāskad*) is not generated, because endings can't add a prefix.
+  - The extract drops a cell whose form repeats an earlier one with the same tags, so the weak classes have no imperative plural, and the past subjunctive plural lists only the form in *-e*.

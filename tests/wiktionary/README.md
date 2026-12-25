@@ -4,7 +4,9 @@
 
 `gem-pro-names.jsonl` contains the 72 verbatim Proto-Germanic given-name entries with two-element `compound`, `com`, or `af` etymologies sliced from the same pinned extract. `accepted-name-differences.toml` lists any accepted differences between generated paradigms and Wiktionary's declension tables.
 
+`ofs-tables.jsonl` contains the 149 regular Old Frisian noun and verb tables of the Wiktextract extract of 2026-12-25 (SHA-256 of the JSONL file `296ff8058a71bbd10a86d84b34eed8865d72a9722b95825b6dfc6a144572ebff`), with every cell under its Universal Dependencies slot. Verb cells are read by their position in the table, because Wiktextract does not tag mood.
+
 ## Attribution and License
 
-- **Source data**: English Wiktionary contributors via Wiktextract (`kaikki.org`), dump `2026-10-01`.
+- **Source data**: English Wiktionary contributors via Wiktextract (`kaikki.org`), dump `2026-10-01` (Old Frisian: extract of 2026-12-25).
 - **License**: Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`).

@@ -1,0 +1,90 @@
+format_version = 1
+language = "ofs"
+
+# Old Frisian verb tables, after the ofs-conj templates of the pinned English Wiktionary Old Frisian
+# extract. The plural has one form for all persons, and so does the subjunctive in each number, so
+# those slots carry no person. Strong verbs always take their four stems from Wiktionary. Verbs whose
+# second and third person singular have a stem of their own (kiāsa, kiusth) have no class.
+# Wiktionary also lists the past participle with e- in front (eāskad). The tables here give the form
+# without it, and the lexicon keeps both. The extract leaves out a cell whose form repeats an earlier
+# one, so the weak classes have no imperative plural.
+
+# hera
+[[class]]
+id = "verb.wk.1"
+pos = "VERB"
+lemma_ending = "a"
+stem = { strip = "a" }
+rules = []
+source = "wiktionary:ofs-conj-wk1"
+
+[class.slots]
+"VerbForm=Inf" = ["a"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["de"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est", "st"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["dest"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eth", "th"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["de"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ath"]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["den"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["de"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e", "en"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["de"]
+"Tense=Pres|VerbForm=Part" = ["ande"]
+"Tense=Past|VerbForm=Part" = ["ed"]
+
+# askia
+[[class]]
+id = "verb.wk.2"
+pos = "VERB"
+lemma_ending = "ia"
+stem = { strip = "ia" }
+rules = []
+source = "wiktionary:ofs-conj-wk2"
+
+[class.slots]
+"VerbForm=Inf" = ["ia"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ie"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = ["ade"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ast"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["adest"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ath"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = ["ade"]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["iath"]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["aden"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ie"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["ade"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ie", "ien"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["ade"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["a"]
+"Tense=Pres|VerbForm=Part" = ["ande"]
+"Tense=Past|VerbForm=Part" = ["ad"]
+
+# lūka: the four stems come from Wiktionary, never from a guess
+[[class]]
+id = "verb.st"
+pos = "VERB"
+stem = { principal_parts = 4 }
+rules = []
+source = "wiktionary:ofs-conj-st"
+
+[class.slots]
+"VerbForm=Inf" = ["a"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["est", "st"]
+"Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act" = ["est", "st"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eth", "th"]
+"Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["ath"]
+"Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["en"]
+"Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Sub|Number=Plur|Tense=Pres|VerbForm=Fin|Voice=Act" = ["e", "en"]
+"Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act" = ["e"]
+"Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = [""]
+"Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act" = ["eth"]
+"Tense=Pres|VerbForm=Part" = ["ande"]
+"Tense=Past|VerbForm=Part" = ["en"]

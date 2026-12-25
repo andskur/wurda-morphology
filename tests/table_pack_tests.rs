@@ -46,11 +46,11 @@ fn builtin_pack_loads_and_exposes_spec_tables() {
     assert!(!version().is_empty());
 
     let morph = Morphology::builtin();
-    assert_eq!(morph.table_pack_version(), "2026.12.9");
+    assert_eq!(morph.table_pack_version(), "2026.12.10");
 
     let langs = morph.languages();
     let ids: Vec<&str> = langs.iter().map(|l| l.id.as_str()).collect();
-    assert_eq!(ids, ["ang", "gem-pro", "non"]);
+    assert_eq!(ids, ["ang", "gem-pro", "non", "ofs"]);
 
     let classes = morph.classes("gem-pro").expect("gem-pro classes");
     assert_eq!(classes.len(), 47);
