@@ -1,0 +1,816 @@
+format_version = 1
+language = "got"
+
+# Gothic noun tables. Every ending is the one in the inflection table that English Wiktionary
+# (extract of 2026-10-30) prints for the template named in `source`.
+# Classes whose stem ends in b, d or z have their own table ending in -b, -d or -z, because the
+# headword shows only f, þ or s. "-0" classes have no -s in the nominative (Braune 1883, § 78).
+
+[[class]]
+id = "noun.a.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["is"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["ōs"]
+"Case=Acc|Number=Plur" = ["ans"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["am"]
+"Case=Voc|Number=Plur" = ["ōs"]
+
+[[class]]
+id = "noun.a-b.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "fs"
+stem = { strip = "fs" }
+source = "wiktionary:got-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["fs"]
+"Case=Acc|Number=Sing" = ["f"]
+"Case=Gen|Number=Sing" = ["bis"]
+"Case=Dat|Number=Sing" = ["ba"]
+"Case=Voc|Number=Sing" = ["f"]
+"Case=Nom|Number=Plur" = ["bōs"]
+"Case=Acc|Number=Plur" = ["bans"]
+"Case=Gen|Number=Plur" = ["bē"]
+"Case=Dat|Number=Plur" = ["bam"]
+"Case=Voc|Number=Plur" = ["bōs"]
+
+[[class]]
+id = "noun.a-d.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "þs"
+stem = { strip = "þs" }
+source = "wiktionary:got-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["þs"]
+"Case=Acc|Number=Sing" = ["þ"]
+"Case=Gen|Number=Sing" = ["dis"]
+"Case=Dat|Number=Sing" = ["da"]
+"Case=Voc|Number=Sing" = ["þ"]
+"Case=Nom|Number=Plur" = ["dōs"]
+"Case=Acc|Number=Plur" = ["dans"]
+"Case=Gen|Number=Plur" = ["dē"]
+"Case=Dat|Number=Plur" = ["dam"]
+"Case=Voc|Number=Plur" = ["dōs"]
+
+[[class]]
+id = "noun.a-0.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { strip = "" }
+source = "wiktionary:got-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["is"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["ōs"]
+"Case=Acc|Number=Plur" = ["ans"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["am"]
+"Case=Voc|Number=Plur" = ["ōs"]
+
+[[class]]
+id = "noun.ja.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "jis"
+stem = { strip = "jis" }
+source = "wiktionary:got-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["jis"]
+"Case=Acc|Number=Sing" = ["i"]
+"Case=Gen|Number=Sing" = ["jis"]
+"Case=Dat|Number=Sing" = ["ja"]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Nom|Number=Plur" = ["jōs"]
+"Case=Acc|Number=Plur" = ["jans"]
+"Case=Gen|Number=Plur" = ["jē"]
+"Case=Dat|Number=Plur" = ["jam"]
+"Case=Voc|Number=Plur" = ["jōs"]
+
+[[class]]
+id = "noun.ja-ei.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "eis"
+stem = { strip = "eis" }
+source = "wiktionary:got-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["eis"]
+"Case=Acc|Number=Sing" = ["i"]
+"Case=Gen|Number=Sing" = ["eis"]
+"Case=Dat|Number=Sing" = ["ja"]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Nom|Number=Plur" = ["jōs"]
+"Case=Acc|Number=Plur" = ["jans"]
+"Case=Gen|Number=Plur" = ["jē"]
+"Case=Dat|Number=Plur" = ["jam"]
+"Case=Voc|Number=Plur" = ["jōs"]
+
+[[class]]
+id = "noun.wa.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "us"
+stem = { strip = "us" }
+source = "wiktionary:got-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["us"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["wis"]
+"Case=Dat|Number=Sing" = ["wa"]
+"Case=Voc|Number=Sing" = ["u"]
+"Case=Nom|Number=Plur" = ["wōs"]
+"Case=Acc|Number=Plur" = ["wans"]
+"Case=Gen|Number=Plur" = ["wē"]
+"Case=Dat|Number=Plur" = ["wam"]
+"Case=Voc|Number=Plur" = ["wōs"]
+
+[[class]]
+id = "noun.a.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+source = "wiktionary:got-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["is"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Acc|Number=Plur" = ["a"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["am"]
+"Case=Voc|Number=Plur" = ["a"]
+
+[[class]]
+id = "noun.a-b.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "f"
+stem = { strip = "f" }
+source = "wiktionary:got-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["f"]
+"Case=Acc|Number=Sing" = ["f"]
+"Case=Gen|Number=Sing" = ["bis"]
+"Case=Dat|Number=Sing" = ["ba"]
+"Case=Voc|Number=Sing" = ["f"]
+"Case=Nom|Number=Plur" = ["ba"]
+"Case=Acc|Number=Plur" = ["ba"]
+"Case=Gen|Number=Plur" = ["bē"]
+"Case=Dat|Number=Plur" = ["bam"]
+"Case=Voc|Number=Plur" = ["ba"]
+
+[[class]]
+id = "noun.a-d.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "þ"
+stem = { strip = "þ" }
+source = "wiktionary:got-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["þ"]
+"Case=Acc|Number=Sing" = ["þ"]
+"Case=Gen|Number=Sing" = ["dis"]
+"Case=Dat|Number=Sing" = ["da"]
+"Case=Voc|Number=Sing" = ["þ"]
+"Case=Nom|Number=Plur" = ["da"]
+"Case=Acc|Number=Plur" = ["da"]
+"Case=Gen|Number=Plur" = ["dē"]
+"Case=Dat|Number=Plur" = ["dam"]
+"Case=Voc|Number=Plur" = ["da"]
+
+[[class]]
+id = "noun.a-z.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = ["s"]
+"Case=Gen|Number=Sing" = ["zis"]
+"Case=Dat|Number=Sing" = ["za"]
+"Case=Voc|Number=Sing" = ["s"]
+"Case=Nom|Number=Plur" = ["za"]
+"Case=Acc|Number=Plur" = ["za"]
+"Case=Gen|Number=Plur" = ["zē"]
+"Case=Dat|Number=Plur" = ["zam"]
+"Case=Voc|Number=Plur" = ["za"]
+
+[[class]]
+id = "noun.ja.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "i"
+stem = { strip = "i" }
+source = "wiktionary:got-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["i"]
+"Case=Acc|Number=Sing" = ["i"]
+"Case=Gen|Number=Sing" = ["jis"]
+"Case=Dat|Number=Sing" = ["ja"]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Nom|Number=Plur" = ["ja"]
+"Case=Acc|Number=Plur" = ["ja"]
+"Case=Gen|Number=Plur" = ["jē"]
+"Case=Dat|Number=Plur" = ["jam"]
+"Case=Voc|Number=Plur" = ["ja"]
+
+[[class]]
+id = "noun.ja-ei.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "i"
+stem = { strip = "i" }
+source = "wiktionary:got-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["i"]
+"Case=Acc|Number=Sing" = ["i"]
+"Case=Gen|Number=Sing" = ["eis"]
+"Case=Dat|Number=Sing" = ["ja"]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Nom|Number=Plur" = ["ja"]
+"Case=Acc|Number=Plur" = ["ja"]
+"Case=Gen|Number=Plur" = ["jē"]
+"Case=Dat|Number=Plur" = ["jam"]
+"Case=Voc|Number=Plur" = ["ja"]
+
+[[class]]
+id = "noun.ja-w.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "wi"
+stem = { strip = "wi" }
+source = "wiktionary:got-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["wi"]
+"Case=Acc|Number=Sing" = ["wi"]
+"Case=Gen|Number=Sing" = ["ujis"]
+"Case=Dat|Number=Sing" = ["uja"]
+"Case=Voc|Number=Sing" = ["wi"]
+"Case=Nom|Number=Plur" = ["uja"]
+"Case=Acc|Number=Plur" = ["uja"]
+"Case=Gen|Number=Plur" = ["ujē"]
+"Case=Dat|Number=Plur" = ["ujam"]
+"Case=Voc|Number=Plur" = ["uja"]
+
+[[class]]
+id = "noun.wa.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "u"
+stem = { strip = "u" }
+source = "wiktionary:got-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["wis"]
+"Case=Dat|Number=Sing" = ["wa"]
+"Case=Voc|Number=Sing" = ["u"]
+"Case=Nom|Number=Plur" = ["wa"]
+"Case=Acc|Number=Plur" = ["wa"]
+"Case=Gen|Number=Plur" = ["wē"]
+"Case=Dat|Number=Plur" = ["wam"]
+"Case=Voc|Number=Plur" = ["wa"]
+
+[[class]]
+id = "noun.o.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "a"
+stem = { strip = "a" }
+source = "wiktionary:got-decl-noun-o-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["a"]
+"Case=Acc|Number=Sing" = ["a"]
+"Case=Gen|Number=Sing" = ["ōs"]
+"Case=Dat|Number=Sing" = ["ai"]
+"Case=Voc|Number=Sing" = ["a"]
+"Case=Nom|Number=Plur" = ["ōs"]
+"Case=Acc|Number=Plur" = ["ōs"]
+"Case=Gen|Number=Plur" = ["ō"]
+"Case=Dat|Number=Plur" = ["ōm"]
+"Case=Voc|Number=Plur" = ["ōs"]
+
+[[class]]
+id = "noun.jo.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "i"
+stem = { strip = "i" }
+source = "wiktionary:got-decl-noun-o-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["i"]
+"Case=Acc|Number=Sing" = ["ja"]
+"Case=Gen|Number=Sing" = ["jōs"]
+"Case=Dat|Number=Sing" = ["jai"]
+"Case=Voc|Number=Sing" = ["i"]
+"Case=Nom|Number=Plur" = ["jōs"]
+"Case=Acc|Number=Plur" = ["jōs"]
+"Case=Gen|Number=Plur" = ["jō"]
+"Case=Dat|Number=Plur" = ["jōm"]
+"Case=Voc|Number=Plur" = ["jōs"]
+
+[[class]]
+id = "noun.jo-w.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "wi"
+stem = { strip = "wi" }
+source = "wiktionary:got-decl-noun-o-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["wi"]
+"Case=Acc|Number=Sing" = ["uja"]
+"Case=Gen|Number=Sing" = ["ujōs"]
+"Case=Dat|Number=Sing" = ["ujai"]
+"Case=Voc|Number=Sing" = ["wi"]
+"Case=Nom|Number=Plur" = ["ujōs"]
+"Case=Acc|Number=Plur" = ["ujōs"]
+"Case=Gen|Number=Plur" = ["ujō"]
+"Case=Dat|Number=Plur" = ["ujōm"]
+"Case=Voc|Number=Plur" = ["ujōs"]
+
+[[class]]
+id = "noun.i.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-i-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["is"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["eis"]
+"Case=Acc|Number=Plur" = ["ins"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["im"]
+"Case=Voc|Number=Plur" = ["eis"]
+
+[[class]]
+id = "noun.i-b.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "fs"
+stem = { strip = "fs" }
+source = "wiktionary:got-decl-noun-i-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["fs"]
+"Case=Acc|Number=Sing" = ["f"]
+"Case=Gen|Number=Sing" = ["bis"]
+"Case=Dat|Number=Sing" = ["ba"]
+"Case=Voc|Number=Sing" = ["f"]
+"Case=Nom|Number=Plur" = ["beis"]
+"Case=Acc|Number=Plur" = ["bins"]
+"Case=Gen|Number=Plur" = ["bē"]
+"Case=Dat|Number=Plur" = ["bim"]
+"Case=Voc|Number=Plur" = ["beis"]
+
+[[class]]
+id = "noun.i-d.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "þs"
+stem = { strip = "þs" }
+source = "wiktionary:got-decl-noun-i-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["þs"]
+"Case=Acc|Number=Sing" = ["þ"]
+"Case=Gen|Number=Sing" = ["dis"]
+"Case=Dat|Number=Sing" = ["da"]
+"Case=Voc|Number=Sing" = ["þ"]
+"Case=Nom|Number=Plur" = ["deis"]
+"Case=Acc|Number=Plur" = ["dins"]
+"Case=Gen|Number=Plur" = ["dē"]
+"Case=Dat|Number=Plur" = ["dim"]
+"Case=Voc|Number=Plur" = ["deis"]
+
+[[class]]
+id = "noun.i-0.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { strip = "" }
+source = "wiktionary:got-decl-noun-i-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["is"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["eis"]
+"Case=Acc|Number=Plur" = ["ins"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["im"]
+"Case=Voc|Number=Plur" = ["eis"]
+
+[[class]]
+id = "noun.i-w.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "us"
+stem = { strip = "us" }
+source = "wiktionary:got-decl-noun-i-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["us"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["wis"]
+"Case=Dat|Number=Sing" = ["wa"]
+"Case=Voc|Number=Sing" = ["u"]
+"Case=Nom|Number=Plur" = ["weis"]
+"Case=Acc|Number=Plur" = ["wins"]
+"Case=Gen|Number=Plur" = ["wē"]
+"Case=Dat|Number=Plur" = ["wim"]
+"Case=Voc|Number=Plur" = ["weis"]
+
+[[class]]
+id = "noun.i.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-i-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["ais"]
+"Case=Dat|Number=Sing" = ["ai"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["eis"]
+"Case=Acc|Number=Plur" = ["ins"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["im"]
+"Case=Voc|Number=Plur" = ["eis"]
+
+[[class]]
+id = "noun.i-d.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "þs"
+stem = { strip = "þs" }
+source = "wiktionary:got-decl-noun-i-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["þs"]
+"Case=Acc|Number=Sing" = ["þ"]
+"Case=Gen|Number=Sing" = ["dais"]
+"Case=Dat|Number=Sing" = ["dai"]
+"Case=Voc|Number=Sing" = ["þ"]
+"Case=Nom|Number=Plur" = ["deis"]
+"Case=Acc|Number=Plur" = ["dins"]
+"Case=Gen|Number=Plur" = ["dē"]
+"Case=Dat|Number=Plur" = ["dim"]
+"Case=Voc|Number=Plur" = ["deis"]
+
+[[class]]
+id = "noun.i-0.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+source = "wiktionary:got-decl-noun-i-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["ais"]
+"Case=Dat|Number=Sing" = ["ai"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["eis"]
+"Case=Acc|Number=Plur" = ["ins"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["im"]
+"Case=Voc|Number=Plur" = ["eis"]
+
+[[class]]
+id = "noun.i-eins.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-eins"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["ais"]
+"Case=Dat|Number=Sing" = ["ai"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["ōs"]
+"Case=Acc|Number=Plur" = ["ins"]
+"Case=Gen|Number=Plur" = ["ō"]
+"Case=Dat|Number=Plur" = ["im"]
+"Case=Voc|Number=Plur" = ["ōs"]
+
+[[class]]
+id = "noun.u.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "us"
+stem = { strip = "us" }
+source = "wiktionary:got-decl-noun-u-mf"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["us"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["aus"]
+"Case=Dat|Number=Sing" = ["au"]
+"Case=Voc|Number=Sing" = ["au"]
+"Case=Nom|Number=Plur" = ["jus"]
+"Case=Acc|Number=Plur" = ["uns"]
+"Case=Gen|Number=Plur" = ["iwē"]
+"Case=Dat|Number=Plur" = ["um"]
+"Case=Voc|Number=Plur" = ["jus"]
+
+[[class]]
+id = "noun.u.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "us"
+stem = { strip = "us" }
+source = "wiktionary:got-decl-noun-u-mf"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["us"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["aus"]
+"Case=Dat|Number=Sing" = ["au"]
+"Case=Voc|Number=Sing" = ["au"]
+"Case=Nom|Number=Plur" = ["jus"]
+"Case=Acc|Number=Plur" = ["uns"]
+"Case=Gen|Number=Plur" = ["iwē"]
+"Case=Dat|Number=Plur" = ["um"]
+"Case=Voc|Number=Plur" = ["jus"]
+
+[[class]]
+id = "noun.u.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "u"
+stem = { strip = "u" }
+source = "wiktionary:got-decl-noun-u-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["aus"]
+"Case=Dat|Number=Sing" = ["au"]
+"Case=Voc|Number=Sing" = ["u"]
+
+[[class]]
+id = "noun.an.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "a"
+stem = { strip = "a" }
+source = "wiktionary:got-decl-noun-an-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["a"]
+"Case=Acc|Number=Sing" = ["an"]
+"Case=Gen|Number=Sing" = ["ins"]
+"Case=Dat|Number=Sing" = ["in"]
+"Case=Voc|Number=Sing" = ["a"]
+"Case=Nom|Number=Plur" = ["ans"]
+"Case=Acc|Number=Plur" = ["ans"]
+"Case=Gen|Number=Plur" = ["anē"]
+"Case=Dat|Number=Plur" = ["am"]
+"Case=Voc|Number=Plur" = ["ans"]
+
+[[class]]
+id = "noun.an.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "a"
+stem = { strip = "a" }
+source = "wiktionary:got-decl-noun-an-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["a"]
+"Case=Acc|Number=Sing" = ["an"]
+"Case=Gen|Number=Sing" = ["ins"]
+"Case=Dat|Number=Sing" = ["in"]
+"Case=Voc|Number=Sing" = ["a"]
+"Case=Nom|Number=Plur" = ["ans"]
+"Case=Acc|Number=Plur" = ["ans"]
+"Case=Gen|Number=Plur" = ["anē"]
+"Case=Dat|Number=Plur" = ["am"]
+"Case=Voc|Number=Plur" = ["ans"]
+
+[[class]]
+id = "noun.an.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "ō"
+stem = { strip = "ō" }
+source = "wiktionary:got-decl-noun-an-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ō"]
+"Case=Acc|Number=Sing" = ["ō"]
+"Case=Gen|Number=Sing" = ["ins"]
+"Case=Dat|Number=Sing" = ["in"]
+"Case=Voc|Number=Sing" = ["ō"]
+"Case=Nom|Number=Plur" = ["ōna"]
+"Case=Acc|Number=Plur" = ["ōna"]
+"Case=Gen|Number=Plur" = ["anē"]
+"Case=Dat|Number=Plur" = ["am"]
+"Case=Voc|Number=Plur" = ["ōna"]
+
+[[class]]
+id = "noun.on.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+source = "wiktionary:got-decl-noun-on-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = ["n"]
+"Case=Gen|Number=Sing" = ["ns"]
+"Case=Dat|Number=Sing" = ["n"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["ns"]
+"Case=Acc|Number=Plur" = ["ns"]
+"Case=Gen|Number=Plur" = ["nō"]
+"Case=Dat|Number=Plur" = ["m"]
+"Case=Voc|Number=Plur" = ["ns"]
+
+[[class]]
+id = "noun.in.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+source = "wiktionary:got-decl-noun-in-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = ["n"]
+"Case=Gen|Number=Sing" = ["ns"]
+"Case=Dat|Number=Sing" = ["n"]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["ns"]
+"Case=Acc|Number=Plur" = ["ns"]
+"Case=Gen|Number=Plur" = ["nō"]
+"Case=Dat|Number=Plur" = ["m"]
+"Case=Voc|Number=Plur" = ["ns"]
+
+[[class]]
+id = "noun.c.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-cons-mf"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["s"]
+"Case=Dat|Number=Sing" = [""]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["s"]
+"Case=Acc|Number=Plur" = ["s"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["um"]
+"Case=Voc|Number=Plur" = ["s"]
+
+[[class]]
+id = "noun.c.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-cons-mf"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["s"]
+"Case=Dat|Number=Sing" = [""]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["s"]
+"Case=Acc|Number=Plur" = ["s"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["um"]
+"Case=Voc|Number=Plur" = ["s"]
+
+[[class]]
+id = "noun.c-i.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-cons-mf"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["s"]
+"Case=Dat|Number=Sing" = [""]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["s"]
+"Case=Acc|Number=Plur" = ["s"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["im"]
+"Case=Voc|Number=Plur" = ["s"]
+
+[[class]]
+id = "noun.nd.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "s"
+stem = { strip = "s" }
+source = "wiktionary:got-decl-noun-nd-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["s"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["is"]
+"Case=Dat|Number=Sing" = [""]
+"Case=Voc|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["s"]
+"Case=Acc|Number=Plur" = ["s"]
+"Case=Gen|Number=Plur" = ["ē"]
+"Case=Dat|Number=Plur" = ["am"]
+"Case=Voc|Number=Plur" = ["s"]
+
+[[class]]
+id = "noun.r.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "ar"
+stem = { strip = "ar" }
+source = "wiktionary:got-decl-noun-r-mf"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ar"]
+"Case=Acc|Number=Sing" = ["ar"]
+"Case=Gen|Number=Sing" = ["rs"]
+"Case=Dat|Number=Sing" = ["r"]
+"Case=Voc|Number=Sing" = ["ar"]
+"Case=Nom|Number=Plur" = ["rjus"]
+"Case=Acc|Number=Plur" = ["runs"]
+"Case=Gen|Number=Plur" = ["rē"]
+"Case=Dat|Number=Plur" = ["rum"]
+"Case=Voc|Number=Plur" = ["rjus"]
+
+[[class]]
+id = "noun.r.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "ar"
+stem = { strip = "ar" }
+source = "wiktionary:got-decl-noun-r-mf"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["ar"]
+"Case=Acc|Number=Sing" = ["ar"]
+"Case=Gen|Number=Sing" = ["rs"]
+"Case=Dat|Number=Sing" = ["r"]
+"Case=Voc|Number=Sing" = ["ar"]
+"Case=Nom|Number=Plur" = ["rjus"]
+"Case=Acc|Number=Plur" = ["runs"]
+"Case=Gen|Number=Plur" = ["rē"]
+"Case=Dat|Number=Plur" = ["rum"]
+"Case=Voc|Number=Plur" = ["rjus"]
