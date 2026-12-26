@@ -284,3 +284,14 @@ action = { replace = "r" }
 mode = "replace"
 sources = ["wiktionary:ang-conj"]
 examples = ["āċierde"]
+
+[[rule]]
+id = "ang.e-before-vowel"
+description = "The e at the end of a stem is dropped before a vowel in the ending."
+match = "e"
+left_context = ""
+right_context = "+ @Vowel"
+action = { replace = "" }
+mode = "replace"
+sources = ["wiktionary:ang-decl-noun-i-f"]
+examples = ["dena", "denum"]

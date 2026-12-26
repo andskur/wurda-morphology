@@ -258,7 +258,7 @@ id = "noun.i.f"
 pos = "NOUN"
 gender = "Fem"
 stem = { strip = "" }
-rules = []
+rules = ["ang.e-before-vowel"]
 source = "wiktionary:ang-decl-noun-i-f"
 
 [class.slots]

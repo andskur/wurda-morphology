@@ -54,6 +54,18 @@ const NOUN: [&str; 8] = [
 
 #[test]
 fn nouns_match_wiktionary() {
+    // https://en.wiktionary.org/wiki/dene
+    check(
+        "dene",
+        "noun.i.f",
+        None,
+        &[
+            ("Case=Acc|Number=Sing", &["dene"]),
+            ("Case=Nom|Number=Plur", &["dene", "dena"]),
+            ("Case=Gen|Number=Plur", &["dena"]),
+            ("Case=Dat|Number=Plur", &["denum"]),
+        ],
+    );
     let cases: [(&str, &str, [&[&str]; 8]); 9] = [
         (
             "stān",
