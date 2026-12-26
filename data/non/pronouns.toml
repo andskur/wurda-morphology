@@ -1,0 +1,19 @@
+format_version = 1
+language = "non"
+
+# Old Norse pronouns and demonstratives use full per-lemma overrides sourced from
+# Barnes (A New Introduction to Old Norse, Part I: Grammar, VSNR §3.4) and Wiktionary.
+
+[[class]]
+id = "pron.irreg"
+pos = "PRON"
+stem = { full_override = true }
+rules = []
+source = "barnes-nion-1"
+
+[[class]]
+id = "pron.dem"
+pos = "PRON"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:non-decl-pron-sjá"

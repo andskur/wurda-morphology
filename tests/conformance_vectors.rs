@@ -425,6 +425,7 @@ mod suite {
                                 .iter()
                                 .map(|text| Form {
                                     text: text.clone(),
+                                    runic_text: None,
                                     origin: Origin::Override,
                                     rules: Vec::new(),
                                 })
@@ -499,7 +500,13 @@ mod suite {
                 "verb.irreg",
                 None,
             ),
-            ("unknown-language", Some("non"), "swerdą", "noun.a.n", None),
+            (
+                "unknown-language",
+                Some("xx-unknown"),
+                "swerdą",
+                "noun.a.n",
+                None,
+            ),
             ("unknown-class", None, "swerdą", "noun.missing", None),
         ]
         .into_iter()
@@ -564,7 +571,7 @@ mod suite {
         let long_form = "a".repeat(49);
         [
             ("input-too-long", None, long_form.as_str(), 10),
-            ("unknown-language", Some("non"), "swerdamaz", 10),
+            ("unknown-language", Some("xx-unknown"), "swerdamaz", 10),
         ]
         .into_iter()
         .map(|(id, lang_override, form, max)| {

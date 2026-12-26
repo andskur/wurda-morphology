@@ -141,7 +141,12 @@ struct RawClass {
 #[serde(untagged)]
 enum RawEnding {
     Simple(String),
-    Sourced { text: String, source: String },
+    Sourced {
+        text: String,
+        #[serde(default)]
+        runic_text: Option<String>,
+        source: String,
+    },
 }
 
 #[derive(Deserialize)]
@@ -491,10 +496,16 @@ fn parse_table_file(
                 .map(|e| match e {
                     RawEnding::Simple(text) => Ending {
                         text: nfc(&text),
+                        runic_text: None,
                         source: None,
                     },
-                    RawEnding::Sourced { text, source } => Ending {
+                    RawEnding::Sourced {
+                        text,
+                        runic_text,
+                        source,
+                    } => Ending {
                         text: nfc(&text),
+                        runic_text: runic_text.map(|s| nfc(&s)),
                         source: Some(nfc(&source)),
                     },
                 })

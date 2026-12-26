@@ -110,6 +110,7 @@ fn assert_override_matches_fixture<'a>(
                 .iter()
                 .map(|text| Form {
                     text: (*text).to_string(),
+                    runic_text: None,
                     origin: Origin::Override,
                     rules: Vec::new(),
                 })

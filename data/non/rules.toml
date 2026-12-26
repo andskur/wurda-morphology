@@ -1,0 +1,586 @@
+format_version = 1
+language = "non"
+
+# Letter classes grounded in Barnes, A New Introduction to Old Norse, Part I: Grammar,
+# 3rd ed. (VSNR, 2008), and the pinned 2026-10-30 English Wiktionary Old Norse extract.
+[classes]
+C = ["b", "d", "ð", "f", "g", "h", "j", "k", "l", "m", "n", "p", "r", "s", "t", "v", "x", "z", "þ"]
+NLS = ["n", "l", "s"]
+Dental = ["d", "ð", "t"]
+V = ["a", "á", "e", "é", "i", "í", "o", "ó", "u", "ú", "y", "ý", "æ", "ǽ", "ø", "ǿ", "œ", "ǫ", "ǫ́"]
+VLong = ["á", "é", "í", "ó", "ú", "ý", "æ", "ǽ", "ǿ", "œ", "ǫ́"]
+
+# u-umlaut of short root vowel a -> ǫ before overt u in the next syllable
+# (Barnes NION Part I, 3rd ed., §3.1.7.1 pp. 39-41, §3.3.8.1 pp. 98-99;
+# Wiktionary non-decl-* and non-conj-*).
+[[rule]]
+id = "non.u-umlaut-a"
+description = "Round short a to ǫ before u in the following syllable across stem-ending junction."
+match = "a"
+left_context = ""
+right_context = "@C* + @C* u"
+action = { replace = "ǫ" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-n-a", "wiktionary:non-conj-weak2"]
+examples = ["lǫndum", "ǫrmum", "sǫgu", "kǫllum"]
+
+# u-umlaut triggered by a historical lost -u (marked internally as ~u in table endings).
+[[rule]]
+id = "non.u-umlaut-a-ghost"
+description = "Round short a to ǫ before historically lost final -u (internal ~u marker)."
+match = "a"
+left_context = ""
+right_context = "@C* + ~u"
+action = { replace = "ǫ" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-n-a"]
+examples = ["lǫnd", "bǫrn", "lǫg"]
+
+# Remove the internal ~u marker after u-umlaut has been evaluated.
+[[rule]]
+id = "non.drop-ghost-u"
+description = "Remove internal lost-u umlaut marker after applying non.u-umlaut-a-ghost."
+match = "~u"
+left_context = ""
+right_context = ""
+action = { replace = "" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-n-a"]
+examples = ["lǫnd", "sverð"]
+
+# Nominative singular -r assimilation after n, l, s (steinn, ketill, íss)
+# (Barnes NION Part I §3.1.2).
+[[rule]]
+id = "non.r-assim-n"
+description = "Assimilate nominative singular +r to n after stem-final n."
+match = "n+r"
+left_context = ""
+right_context = ""
+action = { replace = "nn" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["steinn"]
+
+[[rule]]
+id = "non.r-assim-n-yr"
+description = "Assimilate etymological nominative singular +ʀ to n after stem-final n."
+match = "n+ʀ"
+left_context = ""
+right_context = ""
+action = { replace = "nn" }
+mode = "replace"
+sources = ["barnes-nion-1", "gem-pro:*-az"]
+examples = ["steinn"]
+
+[[rule]]
+id = "non.r-assim-l"
+description = "Assimilate nominative singular +r to l after stem-final l."
+match = "l+r"
+left_context = ""
+right_context = ""
+action = { replace = "ll" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["ketill", "hóll"]
+
+[[rule]]
+id = "non.r-assim-l-yr"
+description = "Assimilate etymological nominative singular +ʀ to l after stem-final l."
+match = "l+ʀ"
+left_context = ""
+right_context = ""
+action = { replace = "ll" }
+mode = "replace"
+sources = ["barnes-nion-1", "gem-pro:*-az"]
+examples = ["ketill"]
+
+[[rule]]
+id = "non.r-assim-s"
+description = "Assimilate nominative singular +r to s after stem-final s."
+match = "s+r"
+left_context = ""
+right_context = ""
+action = { replace = "ss" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["íss"]
+
+[[rule]]
+id = "non.r-assim-s-yr"
+description = "Assimilate etymological nominative singular +ʀ to s after stem-final s."
+match = "s+ʀ"
+left_context = ""
+right_context = ""
+action = { replace = "ss" }
+mode = "replace"
+sources = ["barnes-nion-1", "gem-pro:*-az"]
+examples = ["íss"]
+
+[[rule]]
+id = "non.r-after-rr"
+description = "Avoid triple r when +r follows stem-final rr."
+match = "rr+r"
+left_context = ""
+right_context = ""
+action = { replace = "rr" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-ja"]
+examples = ["herr"]
+
+[[rule]]
+id = "non.r-after-rr-yr"
+description = "Avoid triple r when +ʀ follows stem-final rr."
+match = "rr+ʀ"
+left_context = ""
+right_context = ""
+action = { replace = "rr" }
+mode = "replace"
+sources = ["barnes-nion-1", "gem-pro:*-az"]
+examples = ["herr"]
+
+# Mediopassive -sk assimilation after dental consonants d, ð, t -> zk
+# (Barnes NION Part I §3.5.7; Wiktionary non-conj-*).
+[[rule]]
+id = "non.dental-sk-d"
+description = "Assimilate d+sk to zk in mediopassive verb forms."
+match = "d+sk"
+left_context = ""
+right_context = ""
+action = { replace = "zk" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-strong"]
+examples = ["tǫlduzk"]
+
+[[rule]]
+id = "non.dental-sk-eth"
+description = "Assimilate ð+sk to zk in mediopassive verb forms."
+match = "ð+sk"
+left_context = ""
+right_context = ""
+action = { replace = "zk" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-weak2"]
+examples = ["kǫlluðuzk"]
+
+[[rule]]
+id = "non.dental-sk-t"
+description = "Assimilate t+sk to zk in mediopassive verb forms."
+match = "t+sk"
+left_context = ""
+right_context = ""
+action = { replace = "zk" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-strong"]
+examples = ["barzk"]
+
+# Cluster simplification in -r+sk -> -sk and -d+ð/-ð+ð -> -dd/-ðð (Wiktionary non-conj-*).
+[[rule]]
+id = "non.r-drop-sk"
+description = "Drop final r before mediopassive -sk (for example ber+rsk -> bersk)."
+match = "r+rsk"
+left_context = ""
+right_context = ""
+action = { replace = "rsk" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-strong"]
+examples = ["bersk"]
+
+# Mediopassive past-participle -zk assimilation after dental consonants d, ð, t
+# (Barnes NION Part I §3.5.7; Wiktionary non-conj-weak1-*).
+[[rule]]
+id = "non.dental-zk-dd"
+description = "Assimilate dd+zk to zk in mediopassive past participles (for example þýða -> þýzk)."
+match = "dd+zk"
+left_context = ""
+right_context = ""
+action = { replace = "zk" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-weak1-long"]
+examples = ["þýzk"]
+
+[[rule]]
+id = "non.dental-zk-d"
+description = "Assimilate d+zk to zk in mediopassive past participles."
+match = "d+zk"
+left_context = ""
+right_context = ""
+action = { replace = "zk" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-weak1-long"]
+examples = ["dœmzk", "talzk"]
+
+[[rule]]
+id = "non.dental-zk-eth"
+description = "Assimilate ð+zk to zk in mediopassive past participles."
+match = "ð+zk"
+left_context = ""
+right_context = ""
+action = { replace = "zk" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-weak1-long"]
+examples = ["gerzk"]
+
+[[rule]]
+id = "non.dental-zk-t"
+description = "Assimilate t+zk to zk in mediopassive past participles."
+match = "t+zk"
+left_context = ""
+right_context = ""
+action = { replace = "zk" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-weak1-long"]
+examples = ["hellzk", "fluzk"]
+
+# Double-n stem simplification before genitive plural -na in weak feminine on-stems
+# (for example kvinn+na -> kvinna, brenn+na -> brenna).
+[[rule]]
+id = "non.nn-na-gen-pl"
+description = "Avoid triple n when genitive plural -na attaches to a stem ending in nn."
+match = "nn+na"
+left_context = ""
+right_context = ""
+action = { replace = "nna" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-f-on"]
+examples = ["kvinna", "brenna", "kanna"]
+
+# Data-driven i-umlaut triggered ONLY by classes/slots carrying the internal ~i marker
+# (Barnes NION Part I, 3rd ed., §3.1.7.2 pp. 41-44, §3.1.7.3 p. 44, §3.6.5.2 p. 142).
+# Order matters: breaking jǫ -> i and diphthong au -> ey precede single-vowel rules.
+[[rule]]
+id = "non.i-umlaut-jo"
+description = "Alternate broken jǫ to i before internal ~i umlaut marker (for example fjǫrðr -> firðir, skjǫldr -> skildir)."
+match = "jǫ"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "i" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-u"]
+examples = ["firði", "firðir", "skildi", "skildir", "hirti", "hirtir"]
+
+[[rule]]
+id = "non.i-umlaut-au"
+description = "Front diphthong au to ey before internal ~i umlaut marker."
+match = "au"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "ey" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["eyri", "heyrða"]
+
+[[rule]]
+id = "non.i-umlaut-a"
+description = "Front a to e before internal ~i umlaut marker."
+match = "a"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "e" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-nd", "wiktionary:non-conj-weak1-short"]
+examples = ["gangendr", "farendr", "telda", "legða"]
+
+[[rule]]
+id = "non.i-umlaut-a-long"
+description = "Front á to æ before internal ~i umlaut marker."
+match = "á"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "æ" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-f-c", "wiktionary:non-conj-strong"]
+examples = ["tær", "þræði", "sæta", "dræpa"]
+
+[[rule]]
+id = "non.i-umlaut-o-ogonek-long"
+description = "Front ǫ́ to æ before internal ~i umlaut marker (strong past subjunctive)."
+match = "ǫ́"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "æ" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-strong"]
+examples = ["bæra", "bæri", "bærumk"]
+
+[[rule]]
+id = "non.i-umlaut-o-ogonek"
+description = "Front ǫ to e before internal ~i umlaut marker (u-stems and root nouns)."
+match = "ǫ"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "e" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-u", "wiktionary:non-decl-f-c"]
+examples = ["velli", "vellir", "hendr", "strendr", "kettir"]
+
+[[rule]]
+id = "non.i-umlaut-o-short"
+description = "Front o to ø before internal ~i umlaut marker."
+match = "o"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "ø" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["hnøtr"]
+
+[[rule]]
+id = "non.i-umlaut-o-long"
+description = "Front ó to ǿ before internal ~i umlaut marker."
+match = "ó"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "ǿ" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-nd", "wiktionary:non-decl-f-c"]
+examples = ["bǿndr", "bǿkr", "bǿgi", "fǿra"]
+
+[[rule]]
+id = "non.i-umlaut-u-short"
+description = "Front u to y before internal ~i umlaut marker (strong and short weak 1 past subjunctive)."
+match = "u"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "y" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-conj-strong", "wiktionary:non-conj-weak1-short"]
+examples = ["flytta", "spyrða", "drykka", "fynda"]
+
+[[rule]]
+id = "non.i-umlaut-u-long"
+description = "Front ú to ý before internal ~i umlaut marker."
+match = "ú"
+left_context = ""
+right_context = "@C* + ~i"
+action = { replace = "ý" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-nd", "wiktionary:non-decl-f-c"]
+examples = ["býendr", "lýss", "brýnn"]
+
+[[rule]]
+id = "non.drop-ghost-i"
+description = "Remove internal ~i umlaut marker after i-umlaut evaluation."
+match = "~i"
+left_context = ""
+right_context = ""
+action = { replace = "" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-nd"]
+examples = ["bǿndr", "gangendr", "vellir", "bæra"]
+
+# Reverse u-umlaut for u-stems and feminine root nouns with root ǫ in the lemma
+# (Barnes NION Part I, 3rd ed., §3.1.7.1 pp. 40-41).
+[[rule]]
+id = "non.unround-o-ogonek"
+description = "Unround ǫ to a before historical unrounded ending (internal ~a marker)."
+match = "ǫ"
+left_context = ""
+right_context = "@C* + ~a"
+action = { replace = "a" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-u", "wiktionary:non-decl-f-c"]
+examples = ["vallar", "fjarðar", "handar", "strandar", "valla", "handa"]
+
+[[rule]]
+id = "non.drop-ghost-a"
+description = "Remove internal ~a unrounding marker after evaluation."
+match = "~a"
+left_context = ""
+right_context = ""
+action = { replace = "" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-u", "wiktionary:non-decl-f-c"]
+examples = ["vallar", "fjarðar", "handar"]
+
+# Drop v before u after a consonant in wa-stems (Barnes NION Part I, 3rd ed., §3.1.7.5(4) p. 46,
+# §3.6.9.1(1) p. 165; vowel-final sjóvum/sævum/frævum/hrævum retain v).
+[[rule]]
+id = "non.wa-drop-v-u"
+description = "Drop v before u in wa-stems after a consonant (keeping v after long vowels)."
+match = "+vu"
+left_context = "@C"
+right_context = ""
+action = { replace = "u" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-wa", "wiktionary:non-decl-n-wa"]
+examples = ["sǫngum", "ǫlum", "hǫggum", "sjóvum", "frævum"]
+
+# Adjective dental assimilation and long-vowel doubling before strong neut sg -t
+# (Barnes NION Part I, 3rd ed., §3.3.8.4(2) p. 101, §3.3.8.5(2)-(3) p. 102).
+[[rule]]
+id = "non.adj-unstressed-ad-u"
+description = "Reduce unstressed a to u before ð + u/~u in disyllabic -aðr adjectives (before root u-umlaut)."
+match = "a"
+left_context = "@V @C @C*"
+right_context = "ð + ~u"
+action = { replace = "u" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["elskuð", "kǫlluð"]
+
+[[rule]]
+id = "non.adj-unstressed-ad-u-overt"
+description = "Reduce unstressed a to u before ð + u in disyllabic -aðr adjectives (before root u-umlaut)."
+match = "a"
+left_context = "@V @C @C*"
+right_context = "ð + u"
+action = { replace = "u" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["elskuðum", "elskuðu", "kǫlluðum"]
+
+[[rule]]
+id = "non.adj-unstressed-ad-t"
+description = "Simplify unstressed að+t to at in disyllabic/polysyllabic -aðr adjectives."
+match = "að+t"
+left_context = "@V @C @C*"
+right_context = ""
+action = { replace = "at" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["kallat", "elskat", "baugnafat"]
+
+[[rule]]
+id = "non.adj-dd-t"
+description = "Assimilate stem-final dd+t to tt in strong neuter singular adjectives."
+match = "dd+t"
+left_context = ""
+right_context = ""
+action = { replace = "tt" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["fallhatt"]
+
+[[rule]]
+id = "non.adj-c-dental-t-eth"
+description = "Assimilate post-consonantal ð+t to t in strong neuter singular adjectives."
+match = "ð+t"
+left_context = "@C"
+right_context = ""
+action = { replace = "t" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["hart"]
+
+[[rule]]
+id = "non.adj-c-dental-t-d"
+description = "Assimilate post-consonantal d+t to t in strong neuter singular adjectives."
+match = "d+t"
+left_context = "@C"
+right_context = ""
+action = { replace = "t" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["kalt", "gilt", "vant", "vint"]
+
+[[rule]]
+id = "non.adj-c-dental-t-t"
+description = "Simplify post-consonantal t+t to t in strong neuter singular adjectives."
+match = "t+t"
+left_context = "@C"
+right_context = ""
+action = { replace = "t" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["halt", "hent", "stutt", "flutt"]
+
+[[rule]]
+id = "non.adj-v-dental-t-eth"
+description = "Assimilate post-vocalic ð+t to tt in strong neuter singular adjectives."
+match = "ð+t"
+left_context = "@V"
+right_context = ""
+action = { replace = "tt" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["dautt", "rautt", "vítt", "satt", "gótt"]
+
+[[rule]]
+id = "non.adj-v-dental-t-d"
+description = "Assimilate post-vocalic d+t to tt in strong neuter singular adjectives."
+match = "d+t"
+left_context = "@V"
+right_context = ""
+action = { replace = "tt" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["vítt"]
+
+[[rule]]
+id = "non.adj-long-v-t"
+description = "Lengthen -t to -tt immediately after a long stressed vowel in strong neuter singular adjectives."
+match = "+t"
+left_context = "@VLong"
+right_context = ""
+action = { replace = "tt" }
+mode = "replace"
+sources = ["barnes-nion-1"]
+examples = ["grátt", "blátt", "nýtt", "hátt", "fátt"]
+
+# Second-syllable vowel syncope before case endings (not Acc Def Sg -inn) in disyllabic -ill and -inn nouns
+# (Barnes NION Part I §2.2.4; Wiktionary non-decl-m-a).
+[[rule]]
+id = "non.syncope-il"
+description = "Syncopate unstressed i before l + a/u case endings in disyllabic -ill nouns."
+match = "i+l"
+left_context = "@V @C @C*"
+right_context = "[au]"
+action = { replace = "l" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["lyklar", "lykla", "lyklum"]
+
+[[rule]]
+id = "non.syncope-il-dat"
+description = "Syncopate unstressed i before l + i/inum dative endings in disyllabic -ill nouns."
+match = "i+l"
+left_context = "@V @C @C*"
+right_context = "i #"
+action = { replace = "l" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["lykli", "engli", "spegli", "fífli"]
+
+[[rule]]
+id = "non.syncope-il-dat-def"
+description = "Syncopate unstressed i before l + inum definite dative ending in disyllabic -ill nouns."
+match = "i+l"
+left_context = "@V @C @C*"
+right_context = "inum #"
+action = { replace = "l" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["lyklinum", "englinum"]
+
+[[rule]]
+id = "non.syncope-in"
+description = "Syncopate unstressed i before n + a/u case endings in disyllabic -inn nouns."
+match = "i+n"
+left_context = "@V @C @C*"
+right_context = "[au]"
+action = { replace = "n" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["himnar", "himna", "himnum"]
+
+[[rule]]
+id = "non.syncope-in-dat"
+description = "Syncopate unstressed i before n + i dative ending in disyllabic -inn nouns."
+match = "i+n"
+left_context = "@V @C @C*"
+right_context = "i #"
+action = { replace = "n" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["himni", "arni", "dróttni"]
+
+[[rule]]
+id = "non.syncope-in-dat-def"
+description = "Syncopate unstressed i before n + inum definite dative ending in disyllabic -inn nouns."
+match = "i+n"
+left_context = "@V @C @C*"
+right_context = "inum #"
+action = { replace = "n" }
+mode = "replace"
+sources = ["barnes-nion-1", "wiktionary:non-decl-m-a"]
+examples = ["himninum", "dróttninum"]

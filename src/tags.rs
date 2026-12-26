@@ -10,6 +10,8 @@ use serde::{Deserialize, Serialize};
 pub enum Feature {
     /// Grammatical case.
     Case,
+    /// Definiteness (used for the Old Norse attached article).
+    Definite,
     /// Comparison degree.
     Degree,
     /// Grammatical gender.
@@ -35,6 +37,7 @@ impl Feature {
     pub fn parse(s: &str) -> Option<Self> {
         match s {
             "Case" => Some(Self::Case),
+            "Definite" => Some(Self::Definite),
             "Degree" => Some(Self::Degree),
             "Gender" => Some(Self::Gender),
             "Mood" => Some(Self::Mood),
@@ -52,6 +55,7 @@ impl Feature {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Case => "Case",
+            Self::Definite => "Definite",
             Self::Degree => "Degree",
             Self::Gender => "Gender",
             Self::Mood => "Mood",
@@ -129,6 +133,10 @@ pub enum Value {
     Dat,
     /// Instrumental case.
     Ins,
+    /// Indefinite form (no attached article).
+    IndDef,
+    /// Definite form (with attached article).
+    Def,
     /// Positive degree.
     Pos,
     /// Comparative degree.
@@ -175,6 +183,8 @@ pub enum Value {
     Part,
     /// Active voice.
     Act,
+    /// Middle / mediopassive (`-sk`) voice.
+    Mid,
     /// Passive voice.
     Pass,
 }
@@ -189,6 +199,8 @@ impl Value {
             (Feature::Case, "Gen") => Some(Self::Gen),
             (Feature::Case, "Dat") => Some(Self::Dat),
             (Feature::Case, "Ins") => Some(Self::Ins),
+            (Feature::Definite, "Ind") => Some(Self::IndDef),
+            (Feature::Definite, "Def") => Some(Self::Def),
             (Feature::Degree, "Pos") => Some(Self::Pos),
             (Feature::Degree, "Cmp") => Some(Self::Cmp),
             (Feature::Degree, "Sup") => Some(Self::Sup),
@@ -212,6 +224,7 @@ impl Value {
             (Feature::VerbForm, "Inf") => Some(Self::Inf),
             (Feature::VerbForm, "Part") => Some(Self::Part),
             (Feature::Voice, "Act") => Some(Self::Act),
+            (Feature::Voice, "Mid") => Some(Self::Mid),
             (Feature::Voice, "Pass") => Some(Self::Pass),
             _ => None,
         }
@@ -224,7 +237,8 @@ impl Value {
             (
                 Feature::Case,
                 Self::Nom | Self::Voc | Self::Acc | Self::Gen | Self::Dat | Self::Ins
-            ) | (Feature::Degree, Self::Pos | Self::Cmp | Self::Sup)
+            ) | (Feature::Definite, Self::IndDef | Self::Def)
+                | (Feature::Degree, Self::Pos | Self::Cmp | Self::Sup)
                 | (Feature::Gender, Self::Masc | Self::Fem | Self::Neut)
                 | (Feature::Mood, Self::Ind | Self::Sub | Self::Imp)
                 | (Feature::Number, Self::Sing | Self::Dual | Self::Plur)
@@ -232,7 +246,7 @@ impl Value {
                 | (Feature::Strength, Self::Strong | Self::Weak)
                 | (Feature::Tense, Self::Pres | Self::Past)
                 | (Feature::VerbForm, Self::Fin | Self::Inf | Self::Part)
-                | (Feature::Voice, Self::Act | Self::Pass)
+                | (Feature::Voice, Self::Act | Self::Mid | Self::Pass)
         )
     }
 
@@ -245,6 +259,8 @@ impl Value {
             Self::Gen => "Gen",
             Self::Dat => "Dat",
             Self::Ins => "Ins",
+            Self::IndDef => "Ind",
+            Self::Def => "Def",
             Self::Pos => "Pos",
             Self::Cmp => "Cmp",
             Self::Sup => "Sup",
@@ -268,6 +284,7 @@ impl Value {
             Self::Inf => "Inf",
             Self::Part => "Part",
             Self::Act => "Act",
+            Self::Mid => "Mid",
             Self::Pass => "Pass",
         }
     }

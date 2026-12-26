@@ -1,0 +1,532 @@
+format_version = 1
+language = "non"
+
+# Old Norse adjective tables grounded in Michael Barnes, A New Introduction to Old Norse,
+# Part I: Grammar, 3rd ed. (VSNR, 2008), §3.3.4-§3.3.9 (pp. 80-110), and the pinned
+# 2026-10-30 English Wiktionary Old Norse extract.
+
+[[class]]
+id = "adj.a"
+pos = "ADJ"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = [
+  "non.adj-unstressed-ad-u",
+  "non.adj-unstressed-ad-u-overt",
+  "non.adj-unstressed-ad-t",
+  "non.adj-dd-t",
+  "non.adj-c-dental-t-eth",
+  "non.adj-c-dental-t-d",
+  "non.adj-c-dental-t-t",
+  "non.adj-v-dental-t-eth",
+  "non.adj-v-dental-t-d",
+  "non.adj-long-v-t",
+  "non.u-umlaut-a",
+  "non.u-umlaut-a-ghost",
+  "non.drop-ghost-u",
+  "non.r-assim-n",
+  "non.r-assim-n-yr",
+  "non.r-assim-l",
+  "non.r-assim-l-yr",
+  "non.r-assim-s",
+  "non.r-assim-s-yr",
+]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-az" }]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["~u"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["t"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["an"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["a"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["t"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["s"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = [{ text = "rar", runic_text = "raʀ", source = "barnes-nion-1" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["s"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["um"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["ri"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["u"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Strong" = [{ text = "ir", runic_text = "iʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "ar", runic_text = "aʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Strong" = ["~u"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Strong" = ["a"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "ar", runic_text = "aʀ", source = "barnes-nion-1" }]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Strong" = ["~u"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Strong" = ["um"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Strong" = ["um"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Strong" = ["um"]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["i"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Weak" = ["a"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Weak" = ["a"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Weak" = ["a"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Weak" = ["u"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Weak" = ["a"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Weak" = ["a"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Weak" = ["u"]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Weak" = ["a"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Weak" = ["a"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Weak" = ["u"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Weak" = ["a"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Weak" = ["u"]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Weak" = ["u"]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Weak" = ["u"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Weak" = ["u"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Weak" = ["u"]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Weak" = ["u"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Weak" = ["u"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Weak" = ["u"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Weak" = ["u"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Weak" = ["um"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Weak" = ["um"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Weak" = ["um"]
+"Degree=Cmp" = ["ari"]
+"Degree=Sup" = ["astr"]
+
+# Disyllabic adjectives in -inn (Barnes NION Part I, 3rd ed., §3.3.9(7) p. 106: kominn, opinn, heiðinn).
+[[class]]
+id = "adj.in"
+pos = "ADJ"
+lemma_ending = "inn"
+stem = { strip = "inn" }
+rules = ["non.u-umlaut-a", "non.u-umlaut-a-ghost", "non.drop-ghost-u"]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = ["inn"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["in"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["it"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["inn"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["na"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["it"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["ins"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = [{ text = "innar", runic_text = "innaʀ", source = "barnes-nion-1" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["ins"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["num"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["inni"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["nu"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Strong" = [{ text = "nir", runic_text = "niʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "nar", runic_text = "naʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Strong" = ["in"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Strong" = ["na"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "nar", runic_text = "naʀ", source = "barnes-nion-1" }]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Strong" = ["in"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Strong" = ["inna"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Strong" = ["inna"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Strong" = ["inna"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Strong" = ["num"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Strong" = ["num"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Strong" = ["num"]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["ni"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Weak" = ["na"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Weak" = ["na"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Weak" = ["na"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Weak" = ["nu"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Weak" = ["na"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Weak" = ["na"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Weak" = ["nu"]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Weak" = ["na"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Weak" = ["na"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Weak" = ["nu"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Weak" = ["na"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Weak" = ["nu"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Weak" = ["num"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Weak" = ["num"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Weak" = ["num"]
+"Degree=Cmp" = ["nari"]
+"Degree=Sup" = ["nastr"]
+
+# Disyllabic adjectives in -all (Barnes NION Part I, 3rd ed., §3.3.9(8) p. 106, §3.3.9(14) p. 108: gamall, atall, spurall).
+[[class]]
+id = "adj.al"
+pos = "ADJ"
+lemma_ending = "all"
+stem = { strip = "all" }
+rules = ["non.u-umlaut-a", "non.u-umlaut-a-ghost", "non.drop-ghost-u"]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = ["all"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["ul~u"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["alt"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["lan"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["la"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["alt"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["als"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = [{ text = "allar", runic_text = "allaʀ", source = "barnes-nion-1" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["als"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["lum"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["alli"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["lu"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Strong" = [{ text = "lir", runic_text = "liʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "lar", runic_text = "laʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Strong" = ["ul~u"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Strong" = ["la"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "lar", runic_text = "laʀ", source = "barnes-nion-1" }]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Strong" = ["ul~u"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Strong" = ["alla"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Strong" = ["alla"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Strong" = ["alla"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Strong" = ["lum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Strong" = ["lum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Strong" = ["lum"]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["li"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Weak" = ["la"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Weak" = ["la"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Weak" = ["la"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Weak" = ["lu"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Weak" = ["la"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Weak" = ["la"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Weak" = ["lu"]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Weak" = ["la"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Weak" = ["la"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Weak" = ["lu"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Weak" = ["la"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Weak" = ["lu"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Weak" = ["lum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Weak" = ["lum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Weak" = ["lum"]
+"Degree=Cmp" = ["lari"]
+"Degree=Sup" = ["lastr"]
+
+# Disyllabic/polysyllabic adjectives in -aðr (Barnes NION Part I, 3rd ed., §3.3.9(11) p. 107, §3.3.9(16) p. 109).
+[[class]]
+id = "adj.ad"
+pos = "ADJ"
+lemma_ending = "aðr"
+stem = { strip = "aðr" }
+rules = ["non.u-umlaut-a", "non.u-umlaut-a-ghost", "non.drop-ghost-u"]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = [{ text = "aðr", runic_text = "aðʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["uð"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["at"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["aðan"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["aða"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["at"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["aðs"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = [{ text = "aðrar", runic_text = "aðraʀ", source = "barnes-nion-1" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["aðs"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["uðum"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["aðri"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["uðu"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Strong" = [{ text = "aðir", runic_text = "aðiʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "aðar", runic_text = "aðaʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Strong" = ["uð"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Strong" = ["aða"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "aðar", runic_text = "aðaʀ", source = "barnes-nion-1" }]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Strong" = ["uð"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Strong" = ["aðra"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Strong" = ["aðra"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Strong" = ["aðra"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Strong" = ["uðum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Strong" = ["uðum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Strong" = ["uðum"]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["aði"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Weak" = ["aða"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Weak" = ["aða"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Weak" = ["aða"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Weak" = ["uðu"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Weak" = ["aða"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Weak" = ["aða"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Weak" = ["uðu"]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Weak" = ["aða"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Weak" = ["aða"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Weak" = ["uðu"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Weak" = ["aða"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Weak" = ["uðu"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Weak" = ["uðum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Weak" = ["uðum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Weak" = ["uðum"]
+"Degree=Cmp" = ["aðari"]
+"Degree=Sup" = ["aðastr"]
+
+# Disyllabic adjectives in -igr (excluding -ligr; Barnes NION Part I, 3rd ed., §3.3.9(10) p. 107).
+[[class]]
+id = "adj.ig"
+pos = "ADJ"
+lemma_ending = "igr"
+stem = { strip = "igr" }
+rules = ["non.u-umlaut-a", "non.u-umlaut-a-ghost", "non.drop-ghost-u"]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = [{ text = "igr", runic_text = "igʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["ig"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["igt"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["gan"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["ga"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["igt"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["igs"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = [{ text = "igrar", runic_text = "igraʀ", source = "barnes-nion-1" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["igs"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["gum"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["igri"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["gu"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Strong" = [{ text = "gir", runic_text = "giʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "gar", runic_text = "gaʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Strong" = ["ig"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Strong" = ["ga"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "gar", runic_text = "gaʀ", source = "barnes-nion-1" }]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Strong" = ["ig"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Strong" = ["igra"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Strong" = ["igra"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Strong" = ["igra"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Strong" = ["gum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Strong" = ["gum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Strong" = ["gum"]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["gi"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Weak" = ["gu"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Weak" = ["gu"]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Weak" = ["gu"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Weak" = ["gum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Weak" = ["gum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Weak" = ["gum"]
+"Degree=Cmp" = ["igri"]
+"Degree=Sup" = ["gastr"]
+
+# Disyllabic adjectives in -ugr (Barnes NION Part I, 3rd ed., §3.3.8.5(1) p. 102).
+[[class]]
+id = "adj.ug"
+pos = "ADJ"
+lemma_ending = "ugr"
+stem = { strip = "ugr" }
+rules = ["non.u-umlaut-a", "non.u-umlaut-a-ghost", "non.drop-ghost-u"]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = [{ text = "ugr", runic_text = "ugʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["ug"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["ugt"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["gan"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["ga"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["ugt"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["ugs"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = [{ text = "ugrar", runic_text = "ugraʀ", source = "barnes-nion-1" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["ugs"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["gum"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["ugri"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["gu"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Strong" = [{ text = "gir", runic_text = "giʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "gar", runic_text = "gaʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Strong" = ["ug"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Strong" = ["ga"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "gar", runic_text = "gaʀ", source = "barnes-nion-1" }]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Strong" = ["ug"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Strong" = ["ugra"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Strong" = ["ugra"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Strong" = ["ugra"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Strong" = ["gum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Strong" = ["gum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Strong" = ["gum"]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["gi"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Weak" = ["gu"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Weak" = ["gu"]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Weak" = ["gu"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Weak" = ["ga"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Weak" = ["gu"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Weak" = ["gum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Weak" = ["gum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Weak" = ["gum"]
+"Degree=Cmp" = ["ugri"]
+"Degree=Sup" = ["gastr"]
+
+# ja-stem adjectives inserting -j- before endings beginning with a or u
+# (Barnes NION Part I, 3rd ed., §3.3.8.5(5) p. 103: nýr, miðr).
+[[class]]
+id = "adj.ja"
+pos = "ADJ"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = [
+  "non.adj-c-dental-t-eth",
+  "non.adj-c-dental-t-d",
+  "non.adj-c-dental-t-t",
+  "non.adj-v-dental-t-eth",
+  "non.adj-v-dental-t-d",
+  "non.adj-long-v-t",
+  "non.u-umlaut-a",
+  "non.u-umlaut-a-ghost",
+  "non.drop-ghost-u",
+]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-az" }]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["~u"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["t"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["jan"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["ja"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["t"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["s"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = [{ text = "rar", runic_text = "raʀ", source = "barnes-nion-1" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["s"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["jum"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["ri"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["ju"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Strong" = [{ text = "ir", runic_text = "iʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "jar", runic_text = "jaʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Strong" = ["~u"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Strong" = ["ja"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "jar", runic_text = "jaʀ", source = "barnes-nion-1" }]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Strong" = ["~u"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Strong" = ["jum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Strong" = ["jum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Strong" = ["jum"]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["i"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Weak" = ["ja"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Weak" = ["ja"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Weak" = ["ja"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Weak" = ["ju"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Weak" = ["ja"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Weak" = ["ja"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Weak" = ["ju"]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Weak" = ["ja"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Weak" = ["ja"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Weak" = ["ju"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Weak" = ["ja"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Weak" = ["ju"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Weak" = ["jum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Weak" = ["jum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Weak" = ["jum"]
+"Degree=Cmp" = ["jari"]
+"Degree=Sup" = ["jastr"]
+
+# wa-stem adjectives inserting -v- before endings beginning with a or i
+# (Barnes NION Part I, 3rd ed., §3.3.8.5(5) p. 103, §3.3.9(6) p. 106: fǫlr, døkkr).
+[[class]]
+id = "adj.wa"
+pos = "ADJ"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = ["non.wa-drop-v-u", "non.u-umlaut-a", "non.u-umlaut-a-ghost", "non.drop-ghost-u"]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Strong" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-az" }]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Strong" = ["~u"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Strong" = ["t"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Strong" = ["van"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Strong" = ["va"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Strong" = ["t"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Strong" = ["s"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Strong" = [{ text = "rar", runic_text = "raʀ", source = "barnes-nion-1" }]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Strong" = ["s"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Strong" = ["vum"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Strong" = ["ri"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Strong" = ["vu"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Strong" = [{ text = "vir", runic_text = "viʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "var", runic_text = "vaʀ", source = "barnes-nion-1" }]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Strong" = ["~u"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Strong" = ["va"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Strong" = [{ text = "var", runic_text = "vaʀ", source = "barnes-nion-1" }]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Strong" = ["~u"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Strong" = ["ra"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Strong" = ["vum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Strong" = ["vum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Strong" = ["vum"]
+"Case=Nom|Gender=Masc|Number=Sing|Strength=Weak" = ["vi"]
+"Case=Nom|Gender=Fem|Number=Sing|Strength=Weak" = ["va"]
+"Case=Nom|Gender=Neut|Number=Sing|Strength=Weak" = ["va"]
+"Case=Acc|Gender=Masc|Number=Sing|Strength=Weak" = ["va"]
+"Case=Acc|Gender=Fem|Number=Sing|Strength=Weak" = ["vu"]
+"Case=Acc|Gender=Neut|Number=Sing|Strength=Weak" = ["va"]
+"Case=Gen|Gender=Masc|Number=Sing|Strength=Weak" = ["va"]
+"Case=Gen|Gender=Fem|Number=Sing|Strength=Weak" = ["vu"]
+"Case=Gen|Gender=Neut|Number=Sing|Strength=Weak" = ["va"]
+"Case=Dat|Gender=Masc|Number=Sing|Strength=Weak" = ["va"]
+"Case=Dat|Gender=Fem|Number=Sing|Strength=Weak" = ["vu"]
+"Case=Dat|Gender=Neut|Number=Sing|Strength=Weak" = ["va"]
+"Case=Nom|Gender=Masc|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Nom|Gender=Fem|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Nom|Gender=Neut|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Acc|Gender=Masc|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Acc|Gender=Fem|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Acc|Gender=Neut|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Gen|Gender=Masc|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Gen|Gender=Fem|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Gen|Gender=Neut|Number=Plur|Strength=Weak" = ["vu"]
+"Case=Dat|Gender=Masc|Number=Plur|Strength=Weak" = ["vum"]
+"Case=Dat|Gender=Fem|Number=Plur|Strength=Weak" = ["vum"]
+"Case=Dat|Gender=Neut|Number=Plur|Strength=Weak" = ["vum"]
+"Degree=Cmp" = ["vari"]
+"Degree=Sup" = ["vastr"]
+
+[[class]]
+id = "adj.irreg"
+pos = "ADJ"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:non-decl-adj-base"

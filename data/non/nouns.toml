@@ -1,0 +1,871 @@
+format_version = 1
+language = "non"
+
+# Old Norse noun paradigm tables grounded in Barnes (A New Introduction to Old Norse, Part I: Grammar,
+# VSNR) and the pinned 2026-10-30 English Wiktionary Old Norse extract.
+# Display forms always use normalised r; runic_text carries etymological ʀ where Proto-Germanic *-z
+# is continued (for example ulfʀ, konungʀ, rúnaʀ).
+
+[[class]]
+id = "noun.a.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = ["non.u-umlaut-a", "non.r-assim-n", "non.r-assim-n-yr", "non.r-assim-l", "non.r-assim-l-yr", "non.r-assim-s", "non.r-assim-s-yr", "non.r-after-rr", "non.r-after-rr-yr"]
+source = "wiktionary:non-decl-m-a"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-az" }]
+"Case=Nom|Definite=Def|Number=Sing" = [{ text = "rinn", runic_text = "ʀinn", source = "gem-pro:*-az" }]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["inn"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["s"]
+"Case=Gen|Definite=Def|Number=Sing" = ["sins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["i"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "arnir", runic_text = "aʀniʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["a"]
+"Case=Acc|Definite=Def|Number=Plur" = ["ana"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.a-nn.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "nn"
+stem = { strip = "nn" }
+rules = ["non.u-umlaut-a", "non.syncope-in", "non.syncope-in-dat", "non.syncope-in-dat-def"]
+source = "wiktionary:non-decl-m-a"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["nn"]
+"Case=Nom|Definite=Def|Number=Sing" = ["nninn"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["n"]
+"Case=Acc|Definite=Def|Number=Sing" = ["ninn"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["ns"]
+"Case=Gen|Definite=Def|Number=Sing" = ["nsins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["ni"]
+"Case=Dat|Definite=Def|Number=Sing" = ["ninum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "nar", runic_text = "naʀ", source = "gem-pro:*-ōz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "narnir", runic_text = "naʀniʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["na"]
+"Case=Acc|Definite=Def|Number=Plur" = ["nana"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["na"]
+"Case=Gen|Definite=Def|Number=Plur" = ["nanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["num"]
+"Case=Dat|Definite=Def|Number=Plur" = ["nunum"]
+
+[[class]]
+id = "noun.a-ll.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "ll"
+stem = { strip = "ll" }
+rules = ["non.u-umlaut-a", "non.syncope-il", "non.syncope-il-dat", "non.syncope-il-dat-def"]
+source = "wiktionary:non-decl-m-a"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["ll"]
+"Case=Nom|Definite=Def|Number=Sing" = ["llinn"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["l"]
+"Case=Acc|Definite=Def|Number=Sing" = ["linn"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["ls"]
+"Case=Gen|Definite=Def|Number=Sing" = ["lsins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["li"]
+"Case=Dat|Definite=Def|Number=Sing" = ["linum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "lar", runic_text = "laʀ", source = "gem-pro:*-ōz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "larnir", runic_text = "laʀniʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["la"]
+"Case=Acc|Definite=Def|Number=Plur" = ["lana"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["la"]
+"Case=Gen|Definite=Def|Number=Plur" = ["lanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["lum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["lunum"]
+
+[[class]]
+id = "noun.a-ss.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "ss"
+stem = { strip = "ss" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-m-a"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["ss"]
+"Case=Nom|Definite=Def|Number=Sing" = ["ssinn"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["s"]
+"Case=Acc|Definite=Def|Number=Sing" = ["sinn"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["ss"]
+"Case=Gen|Definite=Def|Number=Sing" = ["ssins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["si"]
+"Case=Dat|Definite=Def|Number=Sing" = ["sinum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "sar", runic_text = "saʀ", source = "gem-pro:*-ōz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "sarnir", runic_text = "saʀniʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["sa"]
+"Case=Acc|Definite=Def|Number=Plur" = ["sana"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["sa"]
+"Case=Gen|Definite=Def|Number=Plur" = ["sanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["sum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["sunum"]
+
+[[class]]
+id = "noun.a.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+rules = ["non.u-umlaut-a", "non.u-umlaut-a-ghost", "non.drop-ghost-u"]
+source = "wiktionary:non-decl-n-a"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["it"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["it"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["s"]
+"Case=Gen|Definite=Def|Number=Sing" = ["sins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["i"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inu"]
+"Case=Nom|Definite=Ind|Number=Plur" = ["~u"]
+"Case=Nom|Definite=Def|Number=Plur" = ["~uin"]
+"Case=Acc|Definite=Ind|Number=Plur" = ["~u"]
+"Case=Acc|Definite=Def|Number=Plur" = ["~uin"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.ja.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "ir"
+stem = { strip = "ir" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-m-ja"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [{ text = "ir", runic_text = "iʀ", source = "gem-pro:*-az" }]
+"Case=Nom|Definite=Def|Number=Sing" = [{ text = "irinn", runic_text = "iʀinn", source = "gem-pro:*-az" }]
+"Case=Acc|Definite=Ind|Number=Sing" = ["i"]
+"Case=Acc|Definite=Def|Number=Sing" = ["inn"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["is"]
+"Case=Gen|Definite=Def|Number=Sing" = ["isins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["i"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "arnir", runic_text = "aʀniʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["a"]
+"Case=Acc|Definite=Def|Number=Plur" = ["ana"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.ja.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "i"
+stem = { strip = "i" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-n-ja"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["i"]
+"Case=Nom|Definite=Def|Number=Sing" = ["it"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["i"]
+"Case=Acc|Definite=Def|Number=Sing" = ["it"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["is"]
+"Case=Gen|Definite=Def|Number=Sing" = ["isins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["i"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inu"]
+"Case=Nom|Definite=Ind|Number=Plur" = ["i"]
+"Case=Nom|Definite=Def|Number=Plur" = ["in"]
+"Case=Acc|Definite=Ind|Number=Plur" = ["i"]
+"Case=Acc|Definite=Def|Number=Plur" = ["in"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.ja-short.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-n-ja"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["it"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["it"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["s"]
+"Case=Gen|Definite=Def|Number=Sing" = ["sins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["i"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inu"]
+"Case=Nom|Definite=Ind|Number=Plur" = [""]
+"Case=Nom|Definite=Def|Number=Plur" = ["in"]
+"Case=Acc|Definite=Ind|Number=Plur" = [""]
+"Case=Acc|Definite=Def|Number=Plur" = ["in"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["ja"]
+"Case=Gen|Definite=Def|Number=Plur" = ["janna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["jum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["junum"]
+
+[[class]]
+id = "noun.wa.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = ["non.wa-drop-v-u", "non.u-umlaut-a"]
+source = "wiktionary:non-decl-m-wa"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-az" }]
+"Case=Nom|Definite=Def|Number=Sing" = [{ text = "rinn", runic_text = "ʀinn", source = "gem-pro:*-az" }]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["inn"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["s"]
+"Case=Gen|Definite=Def|Number=Sing" = ["sins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["vi"]
+"Case=Dat|Definite=Def|Number=Sing" = ["vinum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "var", runic_text = "vaʀ", source = "gem-pro:*-ōz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "varnir", runic_text = "vaʀniʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["va"]
+"Case=Acc|Definite=Def|Number=Plur" = ["vana"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["va"]
+"Case=Gen|Definite=Def|Number=Plur" = ["vanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["vum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["vunum"]
+
+[[class]]
+id = "noun.wa.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+rules = ["non.wa-drop-v-u", "non.u-umlaut-a"]
+source = "wiktionary:non-decl-n-wa"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["it"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["it"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["s"]
+"Case=Gen|Definite=Def|Number=Sing" = ["sins"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["vi"]
+"Case=Dat|Definite=Def|Number=Sing" = ["vinu"]
+"Case=Nom|Definite=Ind|Number=Plur" = [""]
+"Case=Nom|Definite=Def|Number=Plur" = ["in"]
+"Case=Acc|Definite=Ind|Number=Plur" = [""]
+"Case=Acc|Definite=Def|Number=Plur" = ["in"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["va"]
+"Case=Gen|Definite=Def|Number=Plur" = ["vanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["vum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["vunum"]
+
+[[class]]
+id = "noun.o.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-f-o"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["in"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "arinnar", runic_text = "aʀinnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = [""]
+"Case=Dat|Definite=Def|Number=Sing" = ["inni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ôz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "arnar", runic_text = "aʀnaʀ", source = "gem-pro:*-ôz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "arnar", runic_text = "aʀnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.o-ing.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = ["non.u-umlaut-a"]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["in"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "arinnar", runic_text = "aʀinnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = ["u"]
+"Case=Dat|Definite=Def|Number=Sing" = ["unni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ôz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "arnar", runic_text = "aʀnaʀ", source = "gem-pro:*-ôz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "arnar", runic_text = "aʀnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.o2.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-f-o2"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["in"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "arinnar", runic_text = "aʀinnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = [""]
+"Case=Dat|Definite=Def|Number=Sing" = ["inni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ôz" }, { text = "ir", runic_text = "iʀ", source = "wiktionary:non-decl-f-o2" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "arnar", runic_text = "aʀnaʀ", source = "gem-pro:*-ôz" }, { text = "irnar", runic_text = "iʀnaʀ", source = "wiktionary:non-decl-f-o2" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }, { text = "ir", runic_text = "iʀ", source = "wiktionary:non-decl-f-o2" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "arnar", runic_text = "aʀnaʀ", source = "gem-pro:*-ōz" }, { text = "irnar", runic_text = "iʀnaʀ", source = "wiktionary:non-decl-f-o2" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.jo.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-f-jo"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-ī" }]
+"Case=Nom|Definite=Def|Number=Sing" = [{ text = "rin", runic_text = "ʀin", source = "gem-pro:*-ī" }]
+"Case=Acc|Definite=Ind|Number=Sing" = ["i"]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "arinnar", runic_text = "aʀinnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = ["i"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ôz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "arnar", runic_text = "aʀnaʀ", source = "gem-pro:*-ôz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "arnar", runic_text = "aʀnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.jo-short.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-f-jo"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["in"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "jar", runic_text = "jaʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "jarinnar", runic_text = "jaʀinnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = ["", "ju"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inni", "junni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "jar", runic_text = "jaʀ", source = "gem-pro:*-ôz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "jarnar", runic_text = "jaʀnaʀ", source = "gem-pro:*-ôz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "jar", runic_text = "jaʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "jarnar", runic_text = "jaʀnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["ja"]
+"Case=Gen|Definite=Def|Number=Plur" = ["janna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["jum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["junum"]
+
+[[class]]
+id = "noun.wo.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-f-wo"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["in"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "var", runic_text = "vaʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "varinnar", runic_text = "vaʀinnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = ["", "u"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inni", "unni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "var", runic_text = "vaʀ", source = "gem-pro:*-ôz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "varnar", runic_text = "vaʀnaʀ", source = "gem-pro:*-ôz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "var", runic_text = "vaʀ", source = "gem-pro:*-ōz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "varnar", runic_text = "vaʀnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["va"]
+"Case=Gen|Definite=Def|Number=Plur" = ["vanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.i1.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = ["non.u-umlaut-a", "non.r-assim-n", "non.r-assim-n-yr", "non.r-assim-l", "non.r-assim-l-yr", "non.r-assim-s", "non.r-assim-s-yr"]
+source = "wiktionary:non-decl-m-i1"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-iz" }]
+"Case=Nom|Definite=Def|Number=Sing" = [{ text = "rinn", runic_text = "ʀinn", source = "gem-pro:*-iz" }]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["inn"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["s"]
+"Case=Gen|Definite=Def|Number=Sing" = ["sins"]
+"Case=Dat|Definite=Ind|Number=Sing" = [""]
+"Case=Dat|Definite=Def|Number=Sing" = ["inum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ir", runic_text = "iʀ", source = "gem-pro:*-īz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "irnir", runic_text = "iʀniʀ", source = "gem-pro:*-īz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["i"]
+"Case=Acc|Definite=Def|Number=Plur" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.i2.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = ["non.u-umlaut-a", "non.r-assim-n", "non.r-assim-n-yr", "non.r-assim-l", "non.r-assim-l-yr", "non.r-assim-s", "non.r-assim-s-yr"]
+source = "wiktionary:non-decl-m-i2"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-iz" }]
+"Case=Nom|Definite=Def|Number=Sing" = [{ text = "rinn", runic_text = "ʀinn", source = "gem-pro:*-iz" }]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["inn"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-īz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "arins", runic_text = "aʀins", source = "gem-pro:*-īz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = [""]
+"Case=Dat|Definite=Def|Number=Sing" = ["inum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ir", runic_text = "iʀ", source = "gem-pro:*-īz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "irnir", runic_text = "iʀniʀ", source = "gem-pro:*-īz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["i"]
+"Case=Acc|Definite=Def|Number=Plur" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.i3.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-m-i3"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-iz" }]
+"Case=Nom|Definite=Def|Number=Sing" = [{ text = "rinn", runic_text = "ʀinn", source = "gem-pro:*-iz" }]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["inn"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "jar", runic_text = "jaʀ", source = "gem-pro:*-īz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "jarins", runic_text = "jaʀins", source = "gem-pro:*-īz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = [""]
+"Case=Dat|Definite=Def|Number=Sing" = ["inum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ir", runic_text = "iʀ", source = "gem-pro:*-īz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "irnir", runic_text = "iʀniʀ", source = "gem-pro:*-īz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["i"]
+"Case=Acc|Definite=Def|Number=Plur" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["ja"]
+"Case=Gen|Definite=Def|Number=Plur" = ["janna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["jum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["junum"]
+
+[[class]]
+id = "noun.i.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-f-i"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["in"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-īz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "arinnar", runic_text = "aʀinnaʀ", source = "gem-pro:*-īz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = [""]
+"Case=Dat|Definite=Def|Number=Sing" = ["inni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ir", runic_text = "iʀ", source = "gem-pro:*-īz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "irnar", runic_text = "iʀnaʀ", source = "gem-pro:*-īz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "ir", runic_text = "iʀ", source = "gem-pro:*-īz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "irnar", runic_text = "iʀnaʀ", source = "gem-pro:*-īz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.i-an.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "an"
+stem = { strip = "an" }
+rules = ["non.u-umlaut-a"]
+source = "barnes-nion-1"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["an"]
+"Case=Nom|Definite=Def|Number=Sing" = ["anin"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["an"]
+"Case=Acc|Definite=Def|Number=Sing" = ["anina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "anar", runic_text = "anaʀ", source = "gem-pro:*-īz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "anarinnar", runic_text = "anaʀinnaʀ", source = "gem-pro:*-īz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = ["an"]
+"Case=Dat|Definite=Def|Number=Sing" = ["aninni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "anir", runic_text = "aniʀ", source = "gem-pro:*-īz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "anirnar", runic_text = "aniʀnaʀ", source = "gem-pro:*-īz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "anir", runic_text = "aniʀ", source = "gem-pro:*-īz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "anirnar", runic_text = "aniʀnaʀ", source = "gem-pro:*-īz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["ana"]
+"Case=Gen|Definite=Def|Number=Plur" = ["ananna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["unum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["ununum"]
+
+[[class]]
+id = "noun.u.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "r"
+stem = { strip = "r" }
+rules = [
+  "non.i-umlaut-jo",
+  "non.i-umlaut-a",
+  "non.i-umlaut-a-long",
+  "non.i-umlaut-o-ogonek-long",
+  "non.i-umlaut-o-ogonek",
+  "non.i-umlaut-o-short",
+  "non.i-umlaut-o-long",
+  "non.i-umlaut-u-short",
+  "non.i-umlaut-u-long",
+  "non.drop-ghost-i",
+  "non.unround-o-ogonek",
+  "non.drop-ghost-a",
+  "non.u-umlaut-a",
+]
+source = "wiktionary:non-decl-m-u"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [{ text = "r", runic_text = "ʀ", source = "gem-pro:*-uz" }]
+"Case=Nom|Definite=Def|Number=Sing" = [{ text = "rinn", runic_text = "ʀinn", source = "gem-pro:*-uz" }]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["inn"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "~aar", runic_text = "~aaʀ", source = "gem-pro:*-auz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "~aarins", runic_text = "~aaʀins", source = "gem-pro:*-auz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = ["~ii"]
+"Case=Dat|Definite=Def|Number=Sing" = ["~iinum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "~iir", runic_text = "~iiʀ", source = "gem-pro:*-iwiz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "~iirnir", runic_text = "~iiʀniʀ", source = "gem-pro:*-iwiz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["u"]
+"Case=Acc|Definite=Def|Number=Plur" = ["una"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["~aa"]
+"Case=Gen|Definite=Def|Number=Plur" = ["~aanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.an.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "i"
+stem = { strip = "i" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-m-an"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["i"]
+"Case=Nom|Definite=Def|Number=Sing" = ["inn"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["a"]
+"Case=Acc|Definite=Def|Number=Sing" = ["ann"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["a"]
+"Case=Gen|Definite=Def|Number=Sing" = ["ans"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["a"]
+"Case=Dat|Definite=Def|Number=Sing" = ["anum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ar", runic_text = "aʀ", source = "gem-pro:*-aniz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "arnir", runic_text = "aʀniʀ", source = "gem-pro:*-aniz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = ["a"]
+"Case=Acc|Definite=Def|Number=Plur" = ["ana"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["a"]
+"Case=Gen|Definite=Def|Number=Plur" = ["anna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.an.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "a"
+stem = { strip = "a" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-n-an"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["a"]
+"Case=Nom|Definite=Def|Number=Sing" = ["at"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["a"]
+"Case=Acc|Definite=Def|Number=Sing" = ["at"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["a"]
+"Case=Gen|Definite=Def|Number=Sing" = ["ans"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["a"]
+"Case=Dat|Definite=Def|Number=Sing" = ["anu"]
+"Case=Nom|Definite=Ind|Number=Plur" = ["u"]
+"Case=Nom|Definite=Def|Number=Plur" = ["un"]
+"Case=Acc|Definite=Ind|Number=Plur" = ["u"]
+"Case=Acc|Definite=Def|Number=Plur" = ["un"]
+"Case=Gen|Definite=Ind|Number=Plur" = ["na"]
+"Case=Gen|Definite=Def|Number=Plur" = ["nanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.on.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "a"
+stem = { strip = "a" }
+rules = ["non.u-umlaut-a", "non.nn-na-gen-pl"]
+source = "wiktionary:non-decl-f-on"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["a"]
+"Case=Nom|Definite=Def|Number=Sing" = ["an"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["u"]
+"Case=Acc|Definite=Def|Number=Sing" = ["una"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["u"]
+"Case=Gen|Definite=Def|Number=Sing" = ["unnar"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["u"]
+"Case=Dat|Definite=Def|Number=Sing" = ["unni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ur", runic_text = "uʀ", source = "gem-pro:*-ōniz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "urnar", runic_text = "uʀnaʀ", source = "gem-pro:*-ōniz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "ur", runic_text = "uʀ", source = "gem-pro:*-ōniz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "urnar", runic_text = "uʀnaʀ", source = "gem-pro:*-ōniz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["na"]
+"Case=Gen|Definite=Def|Number=Plur" = ["nanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.jon.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "ja"
+stem = { strip = "ja" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-f-jon"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["ja"]
+"Case=Nom|Definite=Def|Number=Sing" = ["jan"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["ju"]
+"Case=Acc|Definite=Def|Number=Sing" = ["juna"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["ju"]
+"Case=Gen|Definite=Def|Number=Sing" = ["junnar"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["ju"]
+"Case=Dat|Definite=Def|Number=Sing" = ["junni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "jur", runic_text = "juʀ", source = "gem-pro:*-ōniz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "jurnar", runic_text = "juʀnaʀ", source = "gem-pro:*-ōniz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "jur", runic_text = "juʀ", source = "gem-pro:*-ōniz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "jurnar", runic_text = "juʀnaʀ", source = "gem-pro:*-ōniz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["ja"]
+"Case=Gen|Definite=Def|Number=Plur" = ["janna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["jum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["junum"]
+
+[[class]]
+id = "noun.won.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "va"
+stem = { strip = "va" }
+rules = ["non.u-umlaut-a"]
+source = "wiktionary:non-decl-f-won"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["va"]
+"Case=Nom|Definite=Def|Number=Sing" = ["van"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["u"]
+"Case=Acc|Definite=Def|Number=Sing" = ["una"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["u"]
+"Case=Gen|Definite=Def|Number=Sing" = ["unnar"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["u"]
+"Case=Dat|Definite=Def|Number=Sing" = ["unni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "ur", runic_text = "uʀ", source = "gem-pro:*-ōniz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "urnar", runic_text = "uʀnaʀ", source = "gem-pro:*-ōniz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "ur", runic_text = "uʀ", source = "gem-pro:*-ōniz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "urnar", runic_text = "uʀnaʀ", source = "gem-pro:*-ōniz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["na"]
+"Case=Gen|Definite=Def|Number=Plur" = ["nanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.in.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "i"
+stem = { strip = "i" }
+rules = []
+source = "wiktionary:non-decl-f-in"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["i"]
+"Case=Nom|Definite=Def|Number=Sing" = ["in"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["i"]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["i"]
+"Case=Gen|Definite=Def|Number=Sing" = ["innar"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["i"]
+"Case=Dat|Definite=Def|Number=Sing" = ["inni"]
+
+[[class]]
+id = "noun.c.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = [
+  "non.i-umlaut-jo",
+  "non.i-umlaut-au",
+  "non.i-umlaut-a",
+  "non.i-umlaut-a-long",
+  "non.i-umlaut-o-ogonek-long",
+  "non.i-umlaut-o-ogonek",
+  "non.i-umlaut-o-short",
+  "non.i-umlaut-o-long",
+  "non.i-umlaut-u-short",
+  "non.i-umlaut-u-long",
+  "non.drop-ghost-i",
+  "non.r-assim-n",
+  "non.r-assim-n-yr",
+  "non.r-assim-s",
+  "non.r-assim-s-yr",
+  "non.unround-o-ogonek",
+  "non.drop-ghost-a",
+  "non.u-umlaut-a",
+]
+source = "wiktionary:non-decl-f-c"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = [""]
+"Case=Nom|Definite=Def|Number=Sing" = ["in"]
+"Case=Acc|Definite=Ind|Number=Sing" = [""]
+"Case=Acc|Definite=Def|Number=Sing" = ["ina"]
+"Case=Gen|Definite=Ind|Number=Sing" = [{ text = "~aar", runic_text = "~aaʀ", source = "gem-pro:*-ōz" }]
+"Case=Gen|Definite=Def|Number=Sing" = [{ text = "~aarinnar", runic_text = "~aaʀinnaʀ", source = "gem-pro:*-ōz" }]
+"Case=Dat|Definite=Ind|Number=Sing" = [""]
+"Case=Dat|Definite=Def|Number=Sing" = ["inni"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "~ir", runic_text = "~iʀ", source = "gem-pro:*-iz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "~irnar", runic_text = "~iʀnaʀ", source = "gem-pro:*-iz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "~ir", runic_text = "~iʀ", source = "gem-pro:*-iz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "~irnar", runic_text = "~iʀnaʀ", source = "gem-pro:*-iz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["~aa"]
+"Case=Gen|Definite=Def|Number=Plur" = ["~aanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["um"]
+"Case=Dat|Definite=Def|Number=Plur" = ["unum"]
+
+[[class]]
+id = "noun.c1.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:non-decl-m-c1"
+
+[[class]]
+id = "noun.c2.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:non-decl-m-c2"
+
+[[class]]
+id = "noun.nd.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "ndi"
+stem = { strip = "ndi" }
+rules = ["non.i-umlaut-a", "non.i-umlaut-o-long", "non.i-umlaut-u-long", "non.drop-ghost-i"]
+source = "wiktionary:non-decl-m-nd"
+
+[class.slots]
+"Case=Nom|Definite=Ind|Number=Sing" = ["ndi"]
+"Case=Nom|Definite=Def|Number=Sing" = ["ndinn"]
+"Case=Acc|Definite=Ind|Number=Sing" = ["nda"]
+"Case=Acc|Definite=Def|Number=Sing" = ["ndann"]
+"Case=Gen|Definite=Ind|Number=Sing" = ["nda"]
+"Case=Gen|Definite=Def|Number=Sing" = ["ndans"]
+"Case=Dat|Definite=Ind|Number=Sing" = ["nda"]
+"Case=Dat|Definite=Def|Number=Sing" = ["ndanum"]
+"Case=Nom|Definite=Ind|Number=Plur" = [{ text = "~indr", runic_text = "~indʀ", source = "gem-pro:*-iz" }]
+"Case=Nom|Definite=Def|Number=Plur" = [{ text = "~indrnir", runic_text = "~indʀniʀ", source = "gem-pro:*-iz" }]
+"Case=Acc|Definite=Ind|Number=Plur" = [{ text = "~indr", runic_text = "~indʀ", source = "gem-pro:*-iz" }]
+"Case=Acc|Definite=Def|Number=Plur" = [{ text = "~indrna", runic_text = "~indʀna", source = "gem-pro:*-iz" }]
+"Case=Gen|Definite=Ind|Number=Plur" = ["nda"]
+"Case=Gen|Definite=Def|Number=Plur" = ["ndanna"]
+"Case=Dat|Definite=Ind|Number=Plur" = ["ndum"]
+"Case=Dat|Definite=Def|Number=Plur" = ["ndunum"]
+
+[[class]]
+id = "noun.r.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:non-decl-m-r"
+
+[[class]]
+id = "noun.r.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:non-decl-f-r"
+
+[[class]]
+id = "noun.irreg"
+pos = "NOUN"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:non-decl"

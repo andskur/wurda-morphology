@@ -3,7 +3,7 @@
 //! Wire layout (little-endian integers, matching `WURDARP\0` and `WURDAPK\0`):
 //! - Bytes `0..8`: magic `b"WURDATP\0"`
 //! - Bytes `8..10`: `format_major` (`u16` LE, currently `1`)
-//! - Bytes `10..12`: `format_minor` (`u16` LE, currently `1`; `0` omits `name_rules`)
+//! - Bytes `10..12`: `format_minor` (`u16` LE, currently `2`; `0` omits `name_rules` and `runic_text`; `1` omits `runic_text`)
 //! - Bytes `12..14`: `content_version_len` (`u16` LE, > 0)
 //! - Bytes `14..14 + content_version_len`: `content_version` UTF-8 bytes
 //! - Next 32 bytes: SHA-256 digest of `payload`
@@ -19,14 +19,76 @@ use sha2::{Digest, Sha256};
 
 use crate::error::MorphError;
 use crate::rules::JunctionRule;
-use crate::tables::{AcceptedDifference, ClassInfo, LanguageTable, NameRules, TablePackPayload};
-use crate::tags::TagSet;
+use crate::tables::{
+    AcceptedDifference, ClassInfo, ClassSlot, Ending, LanguageTable, NameRules, StemRule,
+    TablePackPayload,
+};
+use crate::tags::{Gender, PartOfSpeech, Slot, TagSet};
+
+#[derive(Deserialize)]
+#[cfg_attr(test, derive(Serialize))]
+struct EndingV1_1 {
+    text: String,
+    source: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[cfg_attr(test, derive(Serialize))]
+struct ClassSlotV1_1 {
+    slot: Slot,
+    endings: Vec<EndingV1_1>,
+}
+
+#[derive(Deserialize)]
+#[cfg_attr(test, derive(Serialize))]
+struct ClassInfoV1_1 {
+    id: String,
+    pos: PartOfSpeech,
+    gender: Option<Gender>,
+    lemma_ending: Option<String>,
+    subclasses: Vec<String>,
+    stem: StemRule,
+    rules: Vec<String>,
+    source: String,
+    slots: Vec<ClassSlotV1_1>,
+}
+
+impl From<ClassInfoV1_1> for ClassInfo {
+    fn from(v: ClassInfoV1_1) -> Self {
+        Self {
+            id: v.id,
+            pos: v.pos,
+            gender: v.gender,
+            lemma_ending: v.lemma_ending,
+            subclasses: v.subclasses,
+            stem: v.stem,
+            rules: v.rules,
+            source: v.source,
+            slots: v
+                .slots
+                .into_iter()
+                .map(|cs| ClassSlot {
+                    slot: cs.slot,
+                    endings: cs
+                        .endings
+                        .into_iter()
+                        .map(|e| Ending {
+                            text: e.text,
+                            runic_text: None,
+                            source: e.source,
+                        })
+                        .collect(),
+                })
+                .collect(),
+        }
+    }
+}
 
 #[derive(Deserialize)]
 #[cfg_attr(test, derive(Serialize))]
 struct LanguageTableV1_0 {
     language: String,
-    classes: Vec<ClassInfo>,
+    classes: Vec<ClassInfoV1_1>,
     rule_classes: BTreeMap<String, Vec<String>>,
     rules: Vec<JunctionRule>,
     accepted: Vec<AcceptedDifference>,
@@ -50,11 +112,51 @@ impl From<TablePackPayloadV1_0> for TablePackPayload {
                 .into_iter()
                 .map(|l| LanguageTable {
                     language: l.language,
-                    classes: l.classes,
+                    classes: l.classes.into_iter().map(Into::into).collect(),
                     rule_classes: l.rule_classes,
                     rules: l.rules,
                     accepted: l.accepted,
                     name_rules: NameRules::default(),
+                })
+                .collect(),
+        }
+    }
+}
+
+#[derive(Deserialize)]
+#[cfg_attr(test, derive(Serialize))]
+struct LanguageTableV1_1 {
+    language: String,
+    classes: Vec<ClassInfoV1_1>,
+    rule_classes: BTreeMap<String, Vec<String>>,
+    rules: Vec<JunctionRule>,
+    accepted: Vec<AcceptedDifference>,
+    name_rules: NameRules,
+}
+
+#[derive(Deserialize)]
+#[cfg_attr(test, derive(Serialize))]
+struct TablePackPayloadV1_1 {
+    format_version: u16,
+    tags: TagSet,
+    languages: Vec<LanguageTableV1_1>,
+}
+
+impl From<TablePackPayloadV1_1> for TablePackPayload {
+    fn from(v1: TablePackPayloadV1_1) -> Self {
+        Self {
+            format_version: v1.format_version,
+            tags: v1.tags,
+            languages: v1
+                .languages
+                .into_iter()
+                .map(|l| LanguageTable {
+                    language: l.language,
+                    classes: l.classes.into_iter().map(Into::into).collect(),
+                    rule_classes: l.rule_classes,
+                    rules: l.rules,
+                    accepted: l.accepted,
+                    name_rules: l.name_rules,
                 })
                 .collect(),
         }
@@ -68,7 +170,7 @@ pub const MAGIC: &[u8; 8] = b"WURDATP\0";
 pub const FORMAT_MAJOR: u16 = 1;
 
 /// Current binary table pack minor format version.
-pub const FORMAT_MINOR: u16 = 1;
+pub const FORMAT_MINOR: u16 = 2;
 
 /// Maximum accepted payload size (16 MiB) to guard against malformed length headers.
 pub const MAX_PAYLOAD_LEN: usize = 16 * 1024 * 1024;
@@ -201,16 +303,24 @@ pub fn decode_table_pack(bytes: &[u8]) -> Result<(String, TablePackPayload), Mor
         });
     }
 
-    let payload: TablePackPayload = if minor == 0 {
-        let v0: TablePackPayloadV1_0 =
-            postcard::from_bytes(payload_bytes).map_err(|err| MorphError::TablePack {
-                detail: format!("postcard decode failure (v1.0): {err}"),
-            })?;
-        v0.into()
-    } else {
-        postcard::from_bytes(payload_bytes).map_err(|err| MorphError::TablePack {
+    let payload: TablePackPayload = match minor {
+        0 => {
+            let v0: TablePackPayloadV1_0 =
+                postcard::from_bytes(payload_bytes).map_err(|err| MorphError::TablePack {
+                    detail: format!("postcard decode failure (v1.0): {err}"),
+                })?;
+            v0.into()
+        }
+        1 => {
+            let v1: TablePackPayloadV1_1 =
+                postcard::from_bytes(payload_bytes).map_err(|err| MorphError::TablePack {
+                    detail: format!("postcard decode failure (v1.1): {err}"),
+                })?;
+            v1.into()
+        }
+        _ => postcard::from_bytes(payload_bytes).map_err(|err| MorphError::TablePack {
             detail: format!("postcard decode failure: {err}"),
-        })?
+        })?,
     };
     if let Err((field, msg)) = payload.validate() {
         return Err(MorphError::TablePack {
@@ -225,8 +335,39 @@ pub fn decode_table_pack(bytes: &[u8]) -> Result<(String, TablePackPayload), Mor
 mod tests {
     use super::*;
 
+    fn strip_runic(classes: &[ClassInfo]) -> Vec<ClassInfoV1_1> {
+        classes
+            .iter()
+            .map(|c| ClassInfoV1_1 {
+                id: c.id.clone(),
+                pos: c.pos,
+                gender: c.gender,
+                lemma_ending: c.lemma_ending.clone(),
+                subclasses: c.subclasses.clone(),
+                stem: c.stem.clone(),
+                rules: c.rules.clone(),
+                source: c.source.clone(),
+                slots: c
+                    .slots
+                    .iter()
+                    .map(|cs| ClassSlotV1_1 {
+                        slot: cs.slot.clone(),
+                        endings: cs
+                            .endings
+                            .iter()
+                            .map(|e| EndingV1_1 {
+                                text: e.text.clone(),
+                                source: e.source.clone(),
+                            })
+                            .collect(),
+                    })
+                    .collect(),
+            })
+            .collect()
+    }
+
     #[test]
-    fn decodes_minor_0_pack_with_empty_name_rules() {
+    fn decodes_minor_0_pack_with_empty_name_rules_and_no_runic_text() {
         let builtin = crate::Morphology::builtin();
         let (_, payload) = decode_table_pack(crate::BUILTIN_PACK).expect("decode builtin");
         let v0 = TablePackPayloadV1_0 {
@@ -237,7 +378,7 @@ mod tests {
                 .iter()
                 .map(|l| LanguageTableV1_0 {
                     language: l.language.clone(),
-                    classes: l.classes.clone(),
+                    classes: strip_runic(&l.classes),
                     rule_classes: l.rule_classes.clone(),
                     rules: l.rules.clone(),
                     accepted: l.accepted.clone(),
@@ -261,5 +402,64 @@ mod tests {
         let rules = loaded.name_rules("gem-pro").expect("name_rules");
         assert!(rules.first_element_rules.is_empty());
         assert!(rules.female_rules.is_empty());
+        let non_a = loaded.class("non", "noun.a.m").expect("non noun.a.m");
+        assert!(
+            non_a
+                .slots
+                .iter()
+                .flat_map(|s| &s.endings)
+                .all(|e| e.runic_text.is_none())
+        );
+    }
+
+    #[test]
+    fn decodes_minor_1_pack_with_name_rules_and_no_runic_text() {
+        let builtin = crate::Morphology::builtin();
+        let (_, payload) = decode_table_pack(crate::BUILTIN_PACK).expect("decode builtin");
+        let v1 = TablePackPayloadV1_1 {
+            format_version: payload.format_version,
+            tags: payload.tags.clone(),
+            languages: payload
+                .languages
+                .iter()
+                .map(|l| LanguageTableV1_1 {
+                    language: l.language.clone(),
+                    classes: strip_runic(&l.classes),
+                    rule_classes: l.rule_classes.clone(),
+                    rules: l.rules.clone(),
+                    accepted: l.accepted.clone(),
+                    name_rules: l.name_rules.clone(),
+                })
+                .collect(),
+        };
+        let encoded_payload = postcard::to_allocvec(&v1).expect("encode v1.1 payload");
+        let version = builtin.table_pack_version().as_bytes();
+        let digest: [u8; 32] = Sha256::digest(&encoded_payload).into();
+        let mut pack = Vec::new();
+        pack.extend_from_slice(MAGIC);
+        pack.extend_from_slice(&FORMAT_MAJOR.to_le_bytes());
+        pack.extend_from_slice(&1u16.to_le_bytes());
+        pack.extend_from_slice(&(version.len() as u16).to_le_bytes());
+        pack.extend_from_slice(version);
+        pack.extend_from_slice(&digest);
+        pack.extend_from_slice(&(encoded_payload.len() as u32).to_le_bytes());
+        pack.extend_from_slice(&encoded_payload);
+
+        let loaded = crate::Morphology::from_table_pack(&pack).expect("load v1.1 pack");
+        assert!(
+            !loaded
+                .name_rules("gem-pro")
+                .expect("name_rules")
+                .first_element_rules
+                .is_empty()
+        );
+        let non_a = loaded.class("non", "noun.a.m").expect("non noun.a.m");
+        assert!(
+            non_a
+                .slots
+                .iter()
+                .flat_map(|s| &s.endings)
+                .all(|e| e.runic_text.is_none())
+        );
     }
 }

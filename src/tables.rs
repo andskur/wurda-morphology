@@ -185,11 +185,14 @@ pub enum StemRule {
     FullOverride,
 }
 
-/// One slot ending with optional per-ending provenance source.
+/// One slot ending with optional per-ending provenance source and runic etymological form.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct Ending {
     /// Ending text appended to the stem (may be empty for zero-ending slots).
     pub text: String,
+    /// Optional etymological runic ending (for example `"ʀ"` where display text is `"r"`).
+    #[serde(default)]
+    pub runic_text: Option<String>,
     /// Optional source overriding the enclosing class `source` for this ending.
     pub source: Option<String>,
 }
@@ -443,10 +446,10 @@ pub fn validate_class(
 
     match &class.stem {
         StemRule::Strip { strip } => {
-            if strip.is_empty() || !is_nfc(strip) {
+            if !is_nfc(strip) {
                 return Err((
                     format!("{prefix}.stem.strip"),
-                    "strip ending must be non-empty and Unicode NFC".to_string(),
+                    "strip ending must be Unicode NFC".to_string(),
                 ));
             }
             if let Some(ending) = &class.lemma_ending
@@ -523,6 +526,14 @@ pub fn validate_class(
                     format!("ending '{}' must be Unicode NFC", ending.text),
                 ));
             }
+            if let Some(rt) = &ending.runic_text
+                && !is_nfc(rt)
+            {
+                return Err((
+                    format!("{prefix}.slots[{slot_name}][{ei}].runic_text"),
+                    format!("ending runic_text '{rt}' must be Unicode NFC"),
+                ));
+            }
             if let Some(src) = &ending.source
                 && src.is_empty()
             {
@@ -550,6 +561,9 @@ pub enum Origin {
 pub struct Form {
     /// Surface form text in Unicode NFC.
     pub text: String,
+    /// Optional etymological runic spelling (for example `"ulfʀ"` where `text` is `"ulfr"`).
+    #[serde(default)]
+    pub runic_text: Option<String>,
     /// Whether the form was generated from tables or overridden.
     pub origin: Origin,
     /// Junction rule IDs that modified this form.
