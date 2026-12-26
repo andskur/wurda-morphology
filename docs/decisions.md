@@ -295,6 +295,10 @@ Earlier cross-engine and table-format decisions live in [wurda/docs/decisions.md
 - **Options**: (1) one class per declension with rules that change b, d and z at the end of a word, or (2) a class of its own for each of these stems.
 - **Choice**: Option (2) for nouns and adjectives, option (1) for strong and preterite-present verbs.
 - **Reason**: A noun shows only *f*, *þ* or *s* in the headword (*hlaifs*, *hlaibis*), so a rule can't know the stem from the lemma. A strong verb has its stems in the lexicon, so the rules `got.final-b`, `got.final-d` and `got.t-ending-*` apply. Every ending is copied from the inflection tables of English Wiktionary and names its template. The rules cite sections 56, 74, 78, 80 and 81 of Braune's grammar (Balg's translation, 1883). `docs/comparison-report-got.md` lists every group of differences.
+- **Points where grammars or readers may expect something else**:
+  - `adj.ja-ei` has *-i* in the nominative singular feminine (*wilþi*), as Wiktionary prints it. The Gothic Bible supports it: 2 Corinthians 2:15 has *dauns sijum woþi*, and *dauns* is feminine.
+  - `verb.wk3` writes *ā* before a nasal (*habān*, *habām*), as Wiktionary's tables do. Its headwords have both *-ān* (*habān*) and *-an* (*slawan*), so the class takes both, and `analyse` can offer both for one form. The dictionary decides which one is a word.
+  - The vocative singular of the *u* stems is *-au*, as in Wiktionary's table. The text also has *-u* (*sunu Daweidis*, Luke 18:38), which the tables do not list yet.
 - **Spec section**: Stems and principal parts, Junction rules
 
 ## Old Frisian inflection tables
