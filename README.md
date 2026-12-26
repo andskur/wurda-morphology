@@ -1,6 +1,6 @@
 # wurda-morphology
 
-Pure-Rust inflection generator and reverse morphological analyser for old Germanic languages, starting with Proto-Germanic (`gem-pro`), part of the [Wurda](https://github.com/andskur/wurda) project. It generates full paradigms from declarative TOML tables and junction rules, and reverses inflected forms back to candidate lemmas and grammatical slots without runtime I/O, clocks, randomness, or `unsafe` code.
+Pure-Rust inflection generator and reverse morphological analyser for old Germanic languages (Proto-Germanic `gem-pro` and Old Norse `non`), part of the [Wurda](https://github.com/andskur/wurda) project. It generates full paradigms from declarative TOML tables and junction rules, and reverses inflected forms back to candidate lemmas and grammatical slots without runtime I/O, clocks, randomness, or `unsafe` code.
 
 ## Example
 
@@ -30,7 +30,7 @@ assert_eq!(candidates[0].slot.to_string(), "Case=Dat|Number=Plur");
 
 ## Status and Licence
 
-Status: v0.1, pre-release (46 Proto-Germanic inflection classes and 20 junction rules implemented; Wiktionary comparison differences are documented in [docs/comparison-report.md](docs/comparison-report.md)).
+Status: `0.3.0` published on crates.io and GitHub Releases (supports Proto-Germanic `gem-pro` and Old Norse `non` inflection tables, including definite articles, mediopassive `-sk` forms, and `runic_text`; Wiktionary comparison differences are documented in [docs/comparison-report.md](docs/comparison-report.md)).
 
 Licensed under the Mozilla Public License, version 2.0 (see [LICENSE](LICENSE)).
 
