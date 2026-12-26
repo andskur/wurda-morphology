@@ -201,6 +201,31 @@ fn nouns_match_wiktionary() {
 }
 
 #[test]
+fn wa_stems_have_a_plural() {
+    // https://en.wiktionary.org/wiki/bealu and https://en.wiktionary.org/wiki/bearu
+    for (lemma, class, forms) in [
+        (
+            "bealu",
+            "noun.wa.n",
+            [
+                "bealu", "bealu", "bealwes", "bealwe", "bealu", "bealu", "bealwa", "bealwum",
+            ],
+        ),
+        (
+            "bearu",
+            "noun.wa.m",
+            [
+                "bearu", "bearu", "bearwes", "bearwe", "bearwas", "bearwas", "bearwa", "bearwum",
+            ],
+        ),
+    ] {
+        for (slot, form) in NOUN.iter().zip(forms) {
+            check(lemma, class, None, &[(slot, &[form])]);
+        }
+    }
+}
+
+#[test]
 fn adjectives_match_wiktionary() {
     check(
         "gōd",

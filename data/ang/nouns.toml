@@ -117,6 +117,10 @@ source = "wiktionary:ang-decl-noun-wa-n"
 "Case=Acc|Number=Sing" = ["u"]
 "Case=Gen|Number=Sing" = ["wes"]
 "Case=Dat|Number=Sing" = ["we"]
+"Case=Nom|Number=Plur" = ["u"]
+"Case=Acc|Number=Plur" = ["u"]
+"Case=Gen|Number=Plur" = ["wa"]
+"Case=Dat|Number=Plur" = ["wum"]
 
 # horu
 [[class]]
@@ -133,6 +137,10 @@ source = "wiktionary:ang-decl-noun-wa-m"
 "Case=Acc|Number=Sing" = ["u"]
 "Case=Gen|Number=Sing" = ["wes"]
 "Case=Dat|Number=Sing" = ["we"]
+"Case=Nom|Number=Plur" = ["was"]
+"Case=Acc|Number=Plur" = ["was"]
+"Case=Gen|Number=Plur" = ["wa"]
+"Case=Dat|Number=Plur" = ["wum"]
 
 # lār, leornung
 [[class]]
