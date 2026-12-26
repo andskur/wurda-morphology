@@ -30,7 +30,7 @@ assert_eq!(candidates[0].slot.to_string(), "Case=Dat|Number=Plur");
 
 ## Status and Licence
 
-Status: `0.4.0` published on crates.io and GitHub Releases (supports Proto-Germanic `gem-pro` and Old Norse `non` inflection tables, including definite articles, mediopassive `-sk` forms, and `runic_text`, and Gothic `got` noun, adjective, and verb tables; Wiktionary comparison differences are documented in [docs/comparison-report.md](docs/comparison-report.md)).
+Status: `0.5.0`, not released yet; the last published version is `0.4.0` (supports Proto-Germanic `gem-pro` and Old Norse `non` inflection tables, including definite articles, mediopassive `-sk` forms, and `runic_text`, Gothic `got` noun, adjective, and verb tables, and Old English `ang` noun, adjective, verb, and pronoun tables; Wiktionary comparison differences are documented in [docs/comparison-report.md](docs/comparison-report.md)).
 
 Licensed under the Mozilla Public License, version 2.0 (see [LICENSE](LICENSE)).
 

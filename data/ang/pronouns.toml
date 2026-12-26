@@ -1,0 +1,12 @@
+format_version = 1
+language = "ang"
+
+# Old English pronouns, demonstratives and numerals with tables of their own keep every form as it
+# stands in Wiktionary.
+
+[[class]]
+id = "pron.irreg"
+pos = "PRON"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:ang-decl-ppron"
