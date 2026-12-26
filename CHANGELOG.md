@@ -10,7 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Gothic (`got`) noun, adjective and verb tables with rules for the end of verb stems.
-- Slots for the first person singular of the present passive subjunctive and for adjectives with one declension.
+- Slots for the first person singular of the present passive subjunctive, and 24 adjective slots without `Strength` for adjectives with one declension.
+
+### Changed
+
+- `languages()` stays sorted by code, so `got` stands before `non` and moves its position.
 
 ## [0.3.0] - 2026-12-25
 
