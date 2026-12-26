@@ -54,6 +54,18 @@ const NOUN: [&str; 8] = [
 
 #[test]
 fn nouns_match_wiktionary() {
+    // https://en.wiktionary.org/wiki/dene
+    check(
+        "dene",
+        "noun.i.f",
+        None,
+        &[
+            ("Case=Acc|Number=Sing", &["dene"]),
+            ("Case=Nom|Number=Plur", &["dene", "dena"]),
+            ("Case=Gen|Number=Plur", &["dena"]),
+            ("Case=Dat|Number=Plur", &["denum"]),
+        ],
+    );
     let cases: [(&str, &str, [&[&str]; 8]); 9] = [
         (
             "stān",
@@ -317,4 +329,20 @@ fn inflected_forms_lead_back_to_the_word() {
             "{form}: {hits:?}"
         );
     }
+}
+
+#[test]
+fn adjective_endings_simplify_stem_consonants() {
+    const GEN: &str = "Case=Gen|Gender=Fem|Number=Sing|Strength=Strong";
+    const ACC: &str = "Case=Acc|Gender=Masc|Number=Sing|Strength=Strong";
+    check(
+        "eall",
+        "adj.a",
+        None,
+        &[(GEN, &["ealre"]), (ACC, &["ealne"])],
+    );
+    check("ġewiss", "adj.a", None, &[(GEN, &["ġewisre"])]);
+    check("þynne", "adj.ja", None, &[(GEN, &["þynre"])]);
+    check("wælġīfre", "adj.ja", None, &[(GEN, &["wælġīfre"])]);
+    check("clǣnlīċ", "adj.a", None, &[(GEN, &["clǣnlīcre"])]);
 }

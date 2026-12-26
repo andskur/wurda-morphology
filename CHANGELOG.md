@@ -10,6 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Old Frisian (`ofs`) inflection tables: 13 noun and 3 verb classes, checked against 149 Wiktionary tables.
+- Old English (`ang`) tables: 45 classes of nouns, adjectives, verbs and pronouns after the inflection templates of English Wiktionary.
+- Verb slots for the inflected infinitive (`Case=Dat|VerbForm=Inf`) and for finite forms without a person (`Mood=Ind|Number=Plur`, `Mood=Sub|Number=Sing`, `Mood=Sub|Number=Plur`).
+
+## [0.4.0] - Unreleased
+
+### Added
+
+- Gothic (`got`) noun, adjective and verb tables with rules for the end of verb stems.
+- Slots for the first person singular of the present passive subjunctive and for adjectives with one declension.
+
+## [0.3.0] - 2026-12-25
+
+### Added
+
+- Old Norse (`non`) inflection tables for nouns, adjectives, verbs, and pronouns, including attached definite article (`Definite=Def|Ind`), mediopassive (`Voice=Mid`) `-sk` forms, i-umlaut, unrounding, `-j-`/`-v-` subclasses, `-ing`/`-an` nouns, and adjective rules.
+- `runic_text` field on `Ending` and `Form` for supplying runic spelling input distinct from normalized display orthography.
+- Table pack v1.2 compatibility with existing minor-0 and minor-1 packs.
+- Old Norse comparison report and integration test suite.
 
 ## [0.2.0] - 2026-12-21
 

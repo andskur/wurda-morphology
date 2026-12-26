@@ -8,6 +8,7 @@ C = ["b", "c", "ċ", "d", "f", "g", "ġ", "h", "l", "m", "n", "p", "r", "s", "t"
 Back = ["a", "o", "u"]
 Vowel = ["a", "e", "o", "u"]
 Voiceless = ["p", "t", "c", "s", "x"]
+RN = ["r", "n"]
 
 [[rule]]
 id = "ang.aeg-before-back-vowel"
@@ -140,3 +141,157 @@ action = { replace = "p" }
 mode = "replace"
 sources = ["wiktionary:ang-conj"]
 examples = ["clypte"]
+
+[[rule]]
+id = "ang.palatal-c-before-r"
+description = "Palatal ċ is written c before the r of an ending."
+match = "ċ+r"
+left_context = ""
+right_context = ""
+action = { replace = "c+r" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["clǣnlīcre", "sōþlīcra"]
+
+[[rule]]
+id = "ang.r-after-r"
+description = "The r of an ending merges with a stem in consonant plus r."
+match = "r+r"
+left_context = "@C"
+right_context = ""
+action = { replace = "r+" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["wælġīfre", "wintra"]
+
+[[rule]]
+id = "ang.bb-before-r-n"
+description = "A doubled b is written once before the r or n of an ending."
+match = "bb"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "b" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["ġesibne", "ġesibre"]
+
+[[rule]]
+id = "ang.cc-before-r-n"
+description = "A doubled c is written once before the r or n of an ending."
+match = "cc"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "c" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["þicne", "þicre"]
+
+[[rule]]
+id = "ang.dd-before-r-n"
+description = "A doubled d is written once before the r or n of an ending."
+match = "dd"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "d" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["midne", "midre"]
+
+[[rule]]
+id = "ang.ll-before-r-n"
+description = "A doubled l is written once before the r or n of an ending."
+match = "ll"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "l" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["ealne", "ealra", "dēagolfulre"]
+
+[[rule]]
+id = "ang.mm-before-r-n"
+description = "A doubled m is written once before the r or n of an ending."
+match = "mm"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "m" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["dimne", "grimre"]
+
+[[rule]]
+id = "ang.nn-before-r-n"
+description = "A doubled n is written once before the r or n of an ending."
+match = "nn"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "n" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["dunne", "dunre", "þynre"]
+
+[[rule]]
+id = "ang.pp-before-r-n"
+description = "A doubled p is written once before the r or n of an ending."
+match = "pp"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "p" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["ypre", "ypne"]
+
+[[rule]]
+id = "ang.ss-before-r-n"
+description = "A doubled s is written once before the r or n of an ending."
+match = "ss"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "s" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["ġewisne", "ġewisre"]
+
+[[rule]]
+id = "ang.tt-before-r-n"
+description = "A doubled t is written once before the r or n of an ending."
+match = "tt"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "t" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["nytne", "nytre"]
+
+[[rule]]
+id = "ang.rr-before-r-n"
+description = "A doubled r is written once before the r or n of an ending."
+match = "rr"
+left_context = ""
+right_context = "+ @RN"
+action = { replace = "r" }
+mode = "replace"
+sources = ["wiktionary:ang-adecl"]
+examples = ["ierne", "feorne"]
+
+[[rule]]
+id = "ang.rr-before-dental"
+description = "A doubled r is written once before the past tense ending."
+match = "rr"
+left_context = ""
+right_context = "+ d"
+action = { replace = "r" }
+mode = "replace"
+sources = ["wiktionary:ang-conj"]
+examples = ["āċierde"]
+
+[[rule]]
+id = "ang.e-before-vowel"
+description = "The e at the end of a stem is dropped before a vowel in the ending."
+match = "e"
+left_context = ""
+right_context = "+ @Vowel"
+action = { replace = "" }
+mode = "replace"
+sources = ["wiktionary:ang-decl-noun-i-f"]
+examples = ["dena", "denum"]
