@@ -171,7 +171,7 @@ fn assert_override_matches_fixture<'a>(
 #[test]
 fn pron_full_and_fifty_slot_order_load_from_builtin_and_runtime_pack() {
     let morph = Morphology::builtin();
-    assert_eq!(morph.table_pack_version(), "2026.12.10");
+    assert_eq!(morph.table_pack_version(), "2026.12.12");
 
     let pron_full = morph.class("gem-pro", "pron.full").expect("pron.full");
     assert_eq!(pron_full.pos, PartOfSpeech::Pron);

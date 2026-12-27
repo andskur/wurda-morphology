@@ -1,0 +1,523 @@
+format_version = 1
+language = "ang"
+
+# Old English noun tables, after the declension templates of the pinned English Wiktionary Old
+# English extract. Each class gives the regular endings; words that depart from them keep the forms
+# that Wiktionary lists, which are stored in the lexicon.
+
+# stān, dæġ
+[[class]]
+id = "noun.a.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { strip = "" }
+rules = ["ang.aeg-before-back-vowel", "ang.eg-before-back-vowel", "ang.ae-before-back-vowel"]
+source = "wiktionary:ang-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["as"]
+"Case=Acc|Number=Plur" = ["as"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# word: no plural ending after a heavy syllable
+[[class]]
+id = "noun.a.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ang-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = [""]
+"Case=Acc|Number=Plur" = [""]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# sċip, fæt: plural -u after a light syllable
+[[class]]
+id = "noun.a-u.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+rules = ["ang.aeg-before-back-vowel", "ang.eg-before-back-vowel", "ang.ae-before-back-vowel"]
+source = "wiktionary:ang-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["u"]
+"Case=Acc|Number=Plur" = ["u"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# bæcere
+[[class]]
+id = "noun.ja.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ang-decl-noun-ja-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["as"]
+"Case=Acc|Number=Plur" = ["as"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# rīċe
+[[class]]
+id = "noun.ja.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ang-decl-noun-ja-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["u"]
+"Case=Acc|Number=Plur" = ["u"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# melu
+[[class]]
+id = "noun.wa.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "u"
+stem = { strip = "u" }
+rules = []
+source = "wiktionary:ang-decl-noun-wa-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["wes"]
+"Case=Dat|Number=Sing" = ["we"]
+"Case=Nom|Number=Plur" = ["u"]
+"Case=Acc|Number=Plur" = ["u"]
+"Case=Gen|Number=Plur" = ["wa"]
+"Case=Dat|Number=Plur" = ["wum"]
+
+# horu
+[[class]]
+id = "noun.wa.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "u"
+stem = { strip = "u" }
+rules = []
+source = "wiktionary:ang-decl-noun-wa-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["wes"]
+"Case=Dat|Number=Sing" = ["we"]
+"Case=Nom|Number=Plur" = ["was"]
+"Case=Acc|Number=Plur" = ["was"]
+"Case=Gen|Number=Plur" = ["wa"]
+"Case=Dat|Number=Plur" = ["wum"]
+
+# lār, leornung
+[[class]]
+id = "noun.o.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ang-decl-noun-o-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Gen|Number=Sing" = ["e"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["a", "e"]
+"Case=Acc|Number=Plur" = ["a", "e"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# ġiefu: nominative -u after a light syllable
+[[class]]
+id = "noun.o-u.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "u"
+stem = { strip = "u" }
+rules = []
+source = "wiktionary:ang-decl-noun-o-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Gen|Number=Sing" = ["e"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["a", "e"]
+"Case=Acc|Number=Plur" = ["a", "e"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# beorhtnes: abstract nouns in -nes, doubled before a vowel
+[[class]]
+id = "noun.o-nes.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "nes"
+stem = { strip = "nes" }
+rules = []
+source = "wiktionary:ang-decl-noun-o-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["nes"]
+"Case=Acc|Number=Sing" = ["nesse"]
+"Case=Gen|Number=Sing" = ["nesse"]
+"Case=Dat|Number=Sing" = ["nesse"]
+"Case=Nom|Number=Plur" = ["nessa", "nesse"]
+"Case=Acc|Number=Plur" = ["nessa", "nesse"]
+"Case=Gen|Number=Plur" = ["nessa"]
+"Case=Dat|Number=Plur" = ["nessum"]
+
+# nearu
+[[class]]
+id = "noun.wo.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "u"
+stem = { strip = "u" }
+rules = []
+source = "wiktionary:ang-decl-noun-wo-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["we"]
+"Case=Gen|Number=Sing" = ["we"]
+"Case=Dat|Number=Sing" = ["we"]
+"Case=Nom|Number=Plur" = ["wa", "we"]
+"Case=Acc|Number=Plur" = ["wa", "we"]
+"Case=Gen|Number=Plur" = ["wa"]
+"Case=Dat|Number=Plur" = ["wum"]
+
+# gripe, frēondsċipe
+[[class]]
+id = "noun.i.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ang-decl-noun-i-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["as"]
+"Case=Acc|Number=Plur" = ["as"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# wyrm
+[[class]]
+id = "noun.i-long.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ang-decl-noun-i-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["as"]
+"Case=Acc|Number=Plur" = ["as"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# bēn
+[[class]]
+id = "noun.i.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = ["ang.e-before-vowel"]
+source = "wiktionary:ang-decl-noun-i-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = ["", "e"]
+"Case=Gen|Number=Sing" = ["e"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["e", "a"]
+"Case=Acc|Number=Plur" = ["e", "a"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# spere
+[[class]]
+id = "noun.i.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ang-decl-noun-i-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["u"]
+"Case=Acc|Number=Plur" = ["u"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# sunu
+[[class]]
+id = "noun.u.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "u"
+stem = { strip = "u" }
+rules = []
+source = "wiktionary:ang-decl-noun-u-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["a"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Acc|Number=Plur" = ["a"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# ford
+[[class]]
+id = "noun.u-long.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ang-decl-noun-u-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["a"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Acc|Number=Plur" = ["a"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# duru
+[[class]]
+id = "noun.u.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "u"
+stem = { strip = "u" }
+rules = []
+source = "wiktionary:ang-decl-noun-u-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["u"]
+"Case=Gen|Number=Sing" = ["a"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Acc|Number=Plur" = ["a"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# hand
+[[class]]
+id = "noun.u-long.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ang-decl-noun-u-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["a"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Acc|Number=Plur" = ["a"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# guma
+[[class]]
+id = "noun.n.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "a"
+stem = { strip = "a" }
+rules = []
+source = "wiktionary:ang-decl-noun-n-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["a"]
+"Case=Acc|Number=Sing" = ["an"]
+"Case=Gen|Number=Sing" = ["an"]
+"Case=Dat|Number=Sing" = ["an"]
+"Case=Nom|Number=Plur" = ["an"]
+"Case=Acc|Number=Plur" = ["an"]
+"Case=Gen|Number=Plur" = ["ena"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# heorte
+[[class]]
+id = "noun.n.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ang-decl-noun-n-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Acc|Number=Sing" = ["an"]
+"Case=Gen|Number=Sing" = ["an"]
+"Case=Dat|Number=Sing" = ["an"]
+"Case=Nom|Number=Plur" = ["an"]
+"Case=Acc|Number=Plur" = ["an"]
+"Case=Gen|Number=Plur" = ["ena"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# ēage
+[[class]]
+id = "noun.n.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ang-decl-noun-n-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Gen|Number=Sing" = ["an"]
+"Case=Dat|Number=Sing" = ["an"]
+"Case=Nom|Number=Plur" = ["an"]
+"Case=Acc|Number=Plur" = ["an"]
+"Case=Gen|Number=Plur" = ["ena"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# fyrhtu
+[[class]]
+id = "noun.in.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "u"
+stem = { strip = "u" }
+rules = []
+source = "wiktionary:ang-decl-noun-in-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["u"]
+"Case=Acc|Number=Sing" = ["u", "e"]
+"Case=Gen|Number=Sing" = ["u", "e"]
+"Case=Dat|Number=Sing" = ["u", "e"]
+"Case=Nom|Number=Plur" = ["u", "e"]
+"Case=Acc|Number=Plur" = ["u", "e"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Plur" = ["um"]
+
+# būend: agent nouns in -end
+[[class]]
+id = "noun.nd.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "end"
+stem = { strip = "end" }
+rules = []
+source = "wiktionary:ang-decl-noun-nd-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["end"]
+"Case=Acc|Number=Sing" = ["end"]
+"Case=Gen|Number=Sing" = ["endes"]
+"Case=Dat|Number=Sing" = ["ende"]
+"Case=Nom|Number=Plur" = ["end", "ende", "endas"]
+"Case=Acc|Number=Plur" = ["end", "ende", "endas"]
+"Case=Gen|Number=Plur" = ["endra"]
+"Case=Dat|Number=Plur" = ["endum"]
+
+# mann, fōt: the vowel changes from word to word, so every table is stored
+[[class]]
+id = "noun.cons.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:ang-decl-noun-cons-m"
+
+# bōc, mūs: the vowel changes from word to word, so every table is stored
+[[class]]
+id = "noun.cons.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:ang-decl-noun-cons-f"
+
+# lamb, ċild
+[[class]]
+id = "noun.z.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ang-decl-noun-z-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["ru"]
+"Case=Acc|Number=Plur" = ["ru"]
+"Case=Gen|Number=Plur" = ["ra"]
+"Case=Dat|Number=Plur" = ["rum"]
+
+# fæder, ealu: tables given form by form
+[[class]]
+id = "noun.irreg"
+pos = "NOUN"
+stem = { full_override = true }
+rules = []
+source = "wiktionary:ang-decl-noun"

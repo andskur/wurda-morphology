@@ -122,12 +122,15 @@ fn all_seventeen_verb_classes_load_from_builtin_and_runtime_pack() {
         .iter()
         .map(ToString::to_string)
         .collect();
-    assert_eq!(all_verb_slots.len(), 83);
+    assert_eq!(all_verb_slots.len(), 90);
     let full_slots: Vec<String> = all_verb_slots
         .into_iter()
         .filter(|s| !s.contains("Voice=Mid") && !s.contains("Mood=Imp|Number=Plur|Person=1"))
         // Only Gothic has this cell.
         .filter(|s| s != "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass")
+        // Old English slots: the inflected infinitive, and finite slots that carry no person.
+        .filter(|s| s != "Case=Dat|VerbForm=Inf")
+        .filter(|s| !s.contains("VerbForm=Fin") || s.contains("Person="))
         .collect();
     assert_eq!(full_slots.len(), 51);
 
