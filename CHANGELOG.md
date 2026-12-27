@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Old Frisian (`ofs`) inflection tables: 13 noun and 3 verb classes, checked against 149 Wiktionary tables.
 
-## [0.5.0] - Unreleased
+## [0.5.0] - 2026-12-27
 
 ### Added
 
