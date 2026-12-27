@@ -5,6 +5,12 @@ All notable changes to `wurda-morphology` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-27
+
+### Added
+
+- Old Frisian (`ofs`) inflection tables: 13 noun and 3 verb classes, checked against 149 Wiktionary tables.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

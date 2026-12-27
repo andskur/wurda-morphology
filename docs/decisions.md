@@ -300,3 +300,14 @@ Earlier cross-engine and table-format decisions live in [wurda/docs/decisions.md
   - `verb.wk3` writes *ā* before a nasal (*habān*, *habām*), as Wiktionary's tables do. Its headwords have both *-ān* (*habān*) and *-an* (*slawan*), so the class takes both, and `analyse` can offer both for one form. The dictionary decides which one is a word.
   - The vocative singular of the *u* stems is *-au*, as in Wiktionary's table. The text also has *-u* (*sunu Daweidis*, Luke 18:38), which the tables do not list yet.
 - **Spec section**: Stems and principal parts, Junction rules
+
+## Old Frisian inflection tables
+
+- **Date**: 2026-12-25
+- **Question**: Which Old Frisian inflection classes does Morphology carry, and where do they come from?
+- **Options**: (1) Tables from a grammar, or (2) the noun and verb templates of English Wiktionary, checked against every table in the pinned extract.
+- **Choice**: Option (2), for 13 noun classes, two weak verb classes and one strong class with four principal parts.
+- **Reason**: Wiktionary leads for Old Frisian, and all 149 regular tables are generated exactly. Words with a second stem (*dei*, plural *degar*; *kiāsa*, *kiusth*) and irregular words have no class, and the lexicon stores their forms. Three things are left out on purpose:
+  - Adjectives have no class. The extract tags the plural cells of `ofs-adecl` as feminine singular, so the plural can't be read safely.
+  - The past participle with *e-* in front (*eāskad*) is not generated, because endings can't add a prefix.
+  - The extract drops a cell whose form repeats an earlier one with the same tags, so the weak classes have no imperative plural, and the past subjunctive plural lists only the form in *-e*.

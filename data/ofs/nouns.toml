@@ -1,0 +1,260 @@
+format_version = 1
+language = "ofs"
+
+# Old Frisian noun tables, after the ofs-decl-noun templates of the pinned English Wiktionary Old
+# Frisian extract. Words whose template carries a second stem (dei, plural degar) or an irregular
+# form have no class; the lexicon stores their forms as Wiktionary lists them.
+
+# hund
+[[class]]
+id = "noun.a.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ofs-decl-noun-a-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["ar", "a"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Acc|Number=Plur" = ["ar", "a"]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+
+# salt
+[[class]]
+id = "noun.a.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ofs-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Acc|Number=Plur" = [""]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+
+# gers
+[[class]]
+id = "noun.a-short.n"
+pos = "NOUN"
+gender = "Neut"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ofs-decl-noun-a-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["e", "u"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Acc|Number=Plur" = ["e", "u"]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+
+# tegothere
+[[class]]
+id = "noun.ja.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ofs-decl-noun-ja-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["ar", "a"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Acc|Number=Plur" = ["ar", "a"]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+
+# nose
+[[class]]
+id = "noun.o.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ofs-decl-noun-o-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Acc|Number=Plur" = ["a"]
+"Case=Gen|Number=Sing" = ["e"]
+"Case=Gen|Number=Plur" = ["a", "ena"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Dat|Number=Plur" = ["um", "em", "on"]
+
+# paschatid
+[[class]]
+id = "noun.i.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ofs-decl-noun-i-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Acc|Number=Sing" = [""]
+"Case=Acc|Number=Plur" = ["a"]
+"Case=Gen|Number=Sing" = ["e"]
+"Case=Gen|Number=Plur" = ["a", "ena"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+
+# nama
+[[class]]
+id = "noun.n.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "a"
+stem = { strip = "a" }
+rules = []
+source = "wiktionary:ofs-decl-noun-n-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["a"]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Gen|Number=Sing" = ["a"]
+"Case=Gen|Number=Plur" = ["ana", "ena"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+"Case=Acc|Number=Sing" = ["a"]
+"Case=Acc|Number=Plur" = ["a"]
+
+# tunge
+[[class]]
+id = "noun.n.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ofs-decl-noun-n-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e", "a"]
+"Case=Nom|Number=Plur" = ["a"]
+"Case=Gen|Number=Sing" = ["a"]
+"Case=Gen|Number=Plur" = ["ana", "ena"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+"Case=Acc|Number=Sing" = ["a"]
+"Case=Acc|Number=Plur" = ["a"]
+
+# are
+[[class]]
+id = "noun.n.n"
+pos = "NOUN"
+gender = "Neut"
+lemma_ending = "e"
+stem = { strip = "e" }
+rules = []
+source = "wiktionary:ofs-decl-noun-n-n"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["e"]
+"Case=Nom|Number=Plur" = ["ene", "ne"]
+"Case=Gen|Number=Sing" = ["a"]
+"Case=Gen|Number=Plur" = ["ana", "ena"]
+"Case=Dat|Number=Sing" = ["a"]
+"Case=Dat|Number=Plur" = ["um", "em", "enum", "enem"]
+"Case=Acc|Number=Sing" = ["e"]
+"Case=Acc|Number=Plur" = ["ene", "ne"]
+
+# god
+[[class]]
+id = "noun.cons.m"
+pos = "NOUN"
+gender = "Masc"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ofs-decl-noun-cons-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Acc|Number=Plur" = [""]
+"Case=Gen|Number=Sing" = ["es"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+
+# nacht
+[[class]]
+id = "noun.cons.f"
+pos = "NOUN"
+gender = "Fem"
+stem = { strip = "" }
+rules = []
+source = "wiktionary:ofs-decl-noun-cons-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = [""]
+"Case=Nom|Number=Plur" = [""]
+"Case=Acc|Number=Sing" = [""]
+"Case=Acc|Number=Plur" = [""]
+"Case=Gen|Number=Sing" = ["es", "e"]
+"Case=Gen|Number=Plur" = ["a"]
+"Case=Dat|Number=Sing" = ["e"]
+"Case=Dat|Number=Plur" = ["um", "em"]
+
+# aldafeder
+[[class]]
+id = "noun.r.m"
+pos = "NOUN"
+gender = "Masc"
+lemma_ending = "er"
+stem = { strip = "er" }
+rules = []
+source = "wiktionary:ofs-decl-noun-r-m"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["er"]
+"Case=Nom|Number=Plur" = ["er", "era"]
+"Case=Acc|Number=Sing" = ["er"]
+"Case=Acc|Number=Plur" = ["er", "era"]
+"Case=Gen|Number=Sing" = ["er", "eres"]
+"Case=Gen|Number=Plur" = ["era"]
+"Case=Dat|Number=Sing" = ["er", "ere"]
+"Case=Dat|Number=Plur" = ["rum", "rem", "erum", "erem"]
+
+# dochter
+[[class]]
+id = "noun.r.f"
+pos = "NOUN"
+gender = "Fem"
+lemma_ending = "er"
+stem = { strip = "er" }
+rules = []
+source = "wiktionary:ofs-decl-noun-r-f"
+
+[class.slots]
+"Case=Nom|Number=Sing" = ["er"]
+"Case=Nom|Number=Plur" = ["er", "era"]
+"Case=Acc|Number=Sing" = ["er"]
+"Case=Acc|Number=Plur" = ["er", "era"]
+"Case=Gen|Number=Sing" = ["er", "ere"]
+"Case=Gen|Number=Plur" = ["era"]
+"Case=Dat|Number=Sing" = ["er", "ere"]
+"Case=Dat|Number=Plur" = ["rum", "rem", "erum", "erem"]
