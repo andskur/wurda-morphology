@@ -1,6 +1,6 @@
 # wurda-morphology
 
-Pure-Rust inflection generator and reverse morphological analyser for old Germanic languages (Proto-Germanic `gem-pro`, Old Norse `non`, Gothic `got`, Old English `ang`, and Old Frisian `ofs`), part of the [Wurda](https://github.com/andskur/wurda) project. It generates full paradigms from declarative TOML tables and junction rules, and reverses inflected forms back to candidate lemmas and grammatical slots without runtime I/O, clocks, randomness, or `unsafe` code.
+Pure-Rust inflection generator and reverse morphological analyser for old Germanic languages (Proto-Germanic `gem-pro`, Old Norse `non`, Gothic `got`, Old English `ang`, and Old Frisian `ofs`), part of the [Wurda](https://github.com/wurdanet/wurda) project. It generates full paradigms from declarative TOML tables and junction rules, and reverses inflected forms back to candidate lemmas and grammatical slots without runtime I/O, clocks, randomness, or `unsafe` code.
 
 ## Example
 
