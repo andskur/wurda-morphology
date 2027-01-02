@@ -5,7 +5,7 @@
 
 ---
 
-Wurda Morphology engine. Specification, 17 December 2026. Parent: [Wurda: high-level architecture](https://github.com/andskur/wurda/blob/main/docs/architecture.md).
+Wurda Morphology engine. Specification, 17 December 2026. Parent: [Wurda: high-level architecture](https://github.com/wurdanet/wurda/blob/main/docs/architecture.md).
 
 # Summary
 
