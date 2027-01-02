@@ -436,7 +436,7 @@ Implementation stages in order, then the name builder in MS2.
 # Sources
 
 - Wiktionary, Proto-Germanic reconstruction pages and their inflection tables, through the [kaikki.org](http://kaikki.org) extract of the 2026-10-01 dump (pinned in the data repo).
-- The ProtoGermanicDictionary app ([github.com/andskur/ProtoGermanicDictionary](http://github.com/andskur/ProtoGermanicDictionary)), `Services/Inflections`, as the starting point for the tables.
+- The ProtoGermanicDictionary app ([github.com/wurdanet/ProtoGermanicDictionary](http://github.com/wurdanet/ProtoGermanicDictionary)), `Services/Inflections`, as the starting point for the tables.
 - Universal Dependencies, morphological features.
 - Gallehus horn (hlewagastiz), for the name example.
 - For the expert check: Ringe, From Proto-Indo-European to Proto-Germanic (2nd edition, 2017); Kroonen, Etymological Dictionary of Proto-Germanic (2013).
